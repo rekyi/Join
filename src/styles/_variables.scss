@@ -1,0 +1,126 @@
+:root {
+  // Brand: sidebar, primary buttons, headings
+  --color-primary: #2a3647;
+  // Active menu item, dark button hover
+  --color-primary-dark: #091931;
+  // Light blue accent: highlights, active borders
+  --color-accent: #29abe2;
+  // Dark teal: user initials in the header, contact overlay borders
+  --color-accent-dark: #124658;
+
+  // Text and surfaces on dark backgrounds
+  --color-white: #ffffff;
+  // Legal page texts, close icons
+  --color-black: #000000;
+
+  // Page background
+  --color-bg: #f6f7f8;
+  // Hover background of list items and buttons
+  --color-bg-hover: #eeeeee;
+  // Hover background of the check button
+  --color-bg-hover-light: #edf2fa;
+
+  // Form labels such as "Due date:" and "Priority:"
+  --color-text-secondary: #42526e;
+  // Email links in the contact detail view
+  --color-link: #007cee;
+
+  // Progress bar track
+  --color-grey-100: #f4f4f4;
+  // Sidebar menu text and icons
+  --color-grey-200: #e7e7e7;
+  // Dividers and borders
+  --color-grey-300: #d1d1d1;
+  // Sidebar footer links and icons
+  --color-grey-350: #cdcdcd;
+  // Secondary text: task descriptions, empty column hints
+  --color-grey-500: #a8a8a8;
+  // Input icons and placeholders
+  --color-grey-700: #686868;
+
+  // Validation messages below form fields
+  --color-error: #ff8190;
+  // Input border while typing
+  --color-focus: #005dff;
+
+  // Task priority "Urgent"
+  --color-urgent: #ff3d00;
+  // Task priority "Medium"
+  --color-medium: #ffa800;
+  // Task priority "Low"
+  --color-low: #7ae229;
+
+  // Task category label "User Story"
+  --color-user-story: #0038ff;
+  // Task category label "Technical Task"
+  --color-technical-task: #1fd7c1;
+
+  // Subtask progress bar fill
+  --color-progress: #4589ff;
+
+  // Light gradient background of secondary buttons
+  --element-button-gradient: linear-gradient(180deg, #f9f9f9, #f0f0f0);
+
+  // Default font for all texts
+  --font-primary: "Inter", sans-serif;
+  // Menu labels in the sidebar and the mobile footer
+  --font-secondary: "Open Sans", sans-serif;
+
+  // 12px: initials in small avatars, validation messages
+  --font-size-xs: 0.75rem;
+  // 14px (Figma t7): subtask counter, small labels
+  --font-size-s: 0.875rem;
+  // 16px (Figma body): body text, inputs, menu labels
+  --font-size-m: 1rem;
+  // 20px (Figma t6): contact names and emails in the list, toasts
+  --font-size-l: 1.25rem;
+  // 21px: primary button labels
+  --font-size-button: 1.3125rem;
+  // 27px (Figma t5): subtitles, initials in medium avatars
+  --font-size-xl: 1.6875rem;
+  // 36px: contact name in the detail view
+  --font-size-xxl: 2.25rem;
+  // 47px (Figma t2): large avatar initials, mobile page titles
+  --font-size-h2: 2.9375rem;
+  // 61px (Figma t1): page titles
+  --font-size-h1: 3.8125rem;
+  // 64px: big numbers on the summary page
+  --font-size-display: 4rem;
+
+  // Top header bar
+  --shadow-header: 0 0.25rem 0.25rem 0 rgba(0, 0, 0, 0.1);
+  // Mobile footer navigation
+  --shadow-footer: 0 0 0.25rem 0 rgba(0, 0, 0, 0.4);
+  // Contact list panel, shadow on its right edge
+  --shadow-panel: 0.25rem 0 0.375rem 0 rgba(0, 0, 0, 0.08);
+  // Round floating buttons and the contact options menu (mobile)
+  --shadow-button: 0 0.25rem 0.25rem 0 rgba(0, 0, 0, 0.25);
+  // Success toasts such as "Contact successfully created"
+  --shadow-toast: 0 0 0.25rem 0 rgba(0, 0, 0, 0.15);
+  // Board task cards
+  --shadow-card: 0 0 0.625rem 0.1875rem rgba(0, 0, 0, 0.08);
+  // Task overlay and empty column hints on the board
+  --shadow-soft: 0 0 0.25rem 0 rgba(0, 0, 0, 0.16);
+  // "Move to" popup menu on mobile board cards
+  --shadow-menu: 0 0 0.3125rem 0.1875rem rgba(0, 0, 0, 0.04);
+  // Log in and sign up cards
+  --shadow-form: 0 0 0.875rem 0.1875rem rgba(0, 0, 0, 0.14);
+
+  // 3px: divider lines
+  --element-radius-xs: 0.1875rem;
+  // 8px: menu buttons in the sidebar and the mobile footer
+  --element-radius-s: 0.5rem;
+  // 10px: inputs and buttons
+  --element-radius-m: 0.625rem;
+  // 16px: highlighted active menu item
+  --element-radius-l: 1rem;
+  // 20px: toasts, summary tiles, popup menus
+  --element-radius-xl: 1.25rem;
+  // 24px: board task cards
+  --element-radius-xxl: 1.5rem;
+  // 30px: add / edit contact and task overlays
+  --element-radius-overlay: 1.875rem;
+
+  // Hover and click transitions (course rule: 75–125 ms)
+  --transition: 100ms ease-in-out;
+}
