@@ -1,0 +1,76 @@
+@use 'mixins' as *;
+
+:host {
+  width: 26.25rem;
+  height: 100%;
+  padding-top: 2.0625rem;
+  padding-left: 1.5rem;
+  overflow-y: auto;
+
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-panel);
+
+  display: block;
+  flex-shrink: 0;
+}
+
+.add-button {
+  width: 22rem;
+  height: 3.5rem;
+  border-radius: var(--element-radius-m);
+
+  font-size: var(--font-size-button);
+  font-weight: 700;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+
+  @include hover {
+    background-color: var(--color-primary-dark);
+  }
+
+  @include focus-ring;
+}
+
+.contact-list {
+  width: 22rem;
+  margin-top: 1rem;
+  padding-left: 0;
+
+  list-style: none;
+}
+
+.contact-entry {
+  width: 100%;
+  padding: 0.9375rem 1.5rem;
+  border-radius: var(--element-radius-m);
+
+  text-align: left;
+  color: inherit;
+  background-color: transparent;
+
+  display: flex;
+  align-items: center;
+  gap: 2.1875rem;
+
+  @include focus-ring;
+}
+
+.contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.contact-name {
+  font-size: var(--font-size-l);
+}
+
+.contact-email {
+  font-size: var(--font-size-m);
+  color: var(--color-link);
+}
