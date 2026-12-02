@@ -61,12 +61,12 @@
   --color-progress: #4589ff;
 
   // Hover background of the contact list entries
-  --element-button-gradient: linear-gradient(180deg, #f9f9f9, #f0f0f0);
+  --element-list-hover: linear-gradient(180deg, #f9f9f9, #f0f0f0);
 
   // Default font for all texts
-  --font-primary: "Inter", sans-serif;
+  --font-primary: 'Inter', sans-serif;
   // Menu labels in the mobile footer
-  --font-secondary: "Open Sans", sans-serif;
+  --font-secondary: 'Open Sans', sans-serif;
 
   // 12px: initials in small avatars, validation messages
   --font-size-xs: 0.75rem;
@@ -78,16 +78,23 @@
   --font-size-l: 1.25rem;
   // 21px: primary button labels
   --font-size-button: 1.3125rem;
-  // 27px (Figma t5): subtitles, initials in medium avatars
+  // 27px (Figma t5): initials in medium avatars
   --font-size-xl: 1.6875rem;
-  // 36px: contact name in the detail view
+  // 36px: mobile contact name, use --font-size-name
   --font-size-xxl: 2.25rem;
-  // 47px (Figma t2): large avatar initials, mobile page titles
+  // 47px (Figma t2): large avatar initials
   --font-size-h2: 2.9375rem;
-  // 61px (Figma t1): page titles
+  // 61px (Figma t1): desktop page titles, use --font-size-title
   --font-size-h1: 3.8125rem;
   // 64px: big numbers on the summary page
   --font-size-display: 4rem;
+
+  // Fluid 20 → 27px (320 → 1440px): page and overlay subtitles
+  --font-size-subtitle: clamp(1.25rem, 1.125rem + 0.625vw, 1.6875rem);
+  // Fluid 36 → 47px (320 → 1440px): contact name in the detail view
+  --font-size-name: clamp(2.25rem, 2.05rem + 0.98vw, 2.9375rem);
+  // Fluid 47 → 61px (320 → 1440px): page and overlay titles
+  --font-size-title: clamp(2.9375rem, 2.6875rem + 1.25vw, 3.8125rem);
 
   // Top header bar
   --shadow-header: 0 0.25rem 0.25rem 0 rgba(0, 0, 0, 0.1);
@@ -123,6 +130,10 @@
   // 30px: add / edit contact and task overlays
   --element-radius-overlay: 1.875rem;
 
-  // Hover and click transitions (course rule: 75–125 ms)
+  // Hover and click transitions (course rule: 75–125 ms), off for reduced motion
   --transition: 100ms ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    --transition: 0ms;
+  }
 }

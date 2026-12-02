@@ -17,7 +17,6 @@ html {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-
   line-height: 1.2;
 }
 
@@ -50,11 +49,23 @@ h6 {
 
 button,
 summary,
-input[type="checkbox"] {
+input[type='checkbox'] {
   cursor: pointer;
 }
 
 button:disabled {
   cursor: not-allowed;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    color var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 /* #endregion */
