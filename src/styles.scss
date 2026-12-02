@@ -7,3 +7,17 @@ body {
   color: var(--color-black);
   background-color: var(--color-bg);
 }
+
+.content {
+  max-width: 90rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
