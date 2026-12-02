@@ -1,0 +1,43 @@
+:host {
+  height: 100%;
+
+  display: block;
+}
+
+.content {
+  height: 100%;
+
+  display: flex;
+}
+
+.contact-view {
+  padding-top: 7rem;
+  padding-left: 4rem;
+
+  flex-grow: 1;
+}
+
+.contact-view-title {
+  display: flex;
+  align-items: center;
+  gap: 1.875rem;
+}
+
+.contact-view-title h1 {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+}
+
+.contact-view-title p {
+  font-size: var(--font-size-subtitle);
+
+  display: flex;
+  align-items: center;
+  gap: 1.875rem;
+
+  &::before {
+    content: '';
+    height: 3.6875rem;
+    border-left: 3px solid var(--color-accent);
+  }
+}
