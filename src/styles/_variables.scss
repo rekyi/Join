@@ -3,6 +3,8 @@
   --color-primary: #2a3647;
   // Active menu item, dark button hover
   --color-primary-dark: #091931;
+  // Hover background of the sidebar menu items
+  --color-primary-hover: #2a3d59;
   // Light blue accent: highlights, active borders
   --color-accent: #29abe2;
   // Dark teal: user initials in the header, contact overlay borders
@@ -58,12 +60,12 @@
   // Subtask progress bar fill
   --color-progress: #4589ff;
 
-  // Light gradient background of secondary buttons
+  // Hover background of the contact list entries
   --element-button-gradient: linear-gradient(180deg, #f9f9f9, #f0f0f0);
 
   // Default font for all texts
   --font-primary: "Inter", sans-serif;
-  // Menu labels in the sidebar and the mobile footer
+  // Menu labels in the mobile footer
   --font-secondary: "Open Sans", sans-serif;
 
   // 12px: initials in small avatars, validation messages
