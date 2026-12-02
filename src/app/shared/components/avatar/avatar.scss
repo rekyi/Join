@@ -1,0 +1,36 @@
+@use 'mixins' as *;
+
+:host {
+  width: 2.625rem;
+  height: 2.625rem;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+
+  font-size: var(--font-size-xs);
+  color: var(--color-white);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+:host(.small) {
+  width: 2rem;
+  height: 2rem;
+}
+
+:host(.large) {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-width: 3px;
+
+  font-size: var(--font-size-h2);
+
+  @include below-tablet {
+    width: 5rem;
+    height: 5rem;
+
+    font-size: var(--font-size-xl);
+  }
+}
