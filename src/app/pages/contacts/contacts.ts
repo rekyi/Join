@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { Contact } from '../../shared/models/contact.model';
+import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
-  imports: [],
+  imports: [ContactList],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
