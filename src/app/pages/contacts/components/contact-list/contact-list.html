@@ -4,15 +4,22 @@
 </button>
 
 <ul class="contact-list">
-  @for (contact of contacts(); track contact.id) {
+  @for (group of groups(); track group.letter) {
     <li>
-      <button class="contact-entry" type="button">
-        <app-avatar [name]="contact.name" [color]="contact.color" />
-        <span class="contact-text">
-          <span class="contact-name">{{ contact.name }}</span>
-          <span class="contact-email">{{ contact.email }}</span>
-        </span>
-      </button>
+      <p class="letter">{{ group.letter }}</p>
+      <ul class="contact-group">
+        @for (contact of group.contacts; track contact.id) {
+          <li>
+            <button class="contact-entry" type="button">
+              <app-avatar [name]="contact.name" [color]="contact.color" />
+              <span class="contact-text">
+                <span class="contact-name">{{ contact.name }}</span>
+                <span class="contact-email">{{ contact.email }}</span>
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
     </li>
   }
 </ul>

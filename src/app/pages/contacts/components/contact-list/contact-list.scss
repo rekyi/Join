@@ -73,10 +73,26 @@
 
   list-style: none;
 
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
   @include below-desktop {
     width: auto;
     margin-top: 0;
   }
+}
+
+.letter {
+  margin-bottom: 0.5rem;
+  padding: 0 2.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-grey-300);
+
+  font-size: var(--font-size-l);
+}
+
+.contact-group {
+  padding-left: 0;
 }
 
 .contact-entry {
