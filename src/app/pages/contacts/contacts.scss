@@ -21,7 +21,32 @@
   flex-grow: 1;
 
   @include below-desktop {
+    position: relative;
     padding: 2.5rem 1rem 0;
+  }
+}
+
+.back-button {
+  position: absolute;
+  top: 2.5rem;
+  right: 0.5rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+
+  background-color: transparent;
+
+  display: none;
+
+  transition: background-color var(--transition);
+
+  @include hover {
+    background-color: var(--color-bg-hover);
+  }
+
+  @include focus-ring;
+
+  @include below-desktop {
+    display: flex;
   }
 }
 
