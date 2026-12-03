@@ -1,0 +1,62 @@
+@use 'mixins' as *;
+
+:host {
+  color: var(--color-black);
+
+  display: block;
+}
+
+.content {
+  padding: 7.25rem 6rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.625rem;
+
+  @include below-desktop {
+    padding: 3rem 1rem 2rem;
+
+    gap: 2rem;
+  }
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  min-width: 0;
+
+  font-size: var(--font-size-title);
+  font-weight: 700;
+}
+
+.back-button {
+  margin: -0.25rem;
+  padding: 0.25rem;
+  border-radius: 50%;
+
+  background-color: transparent;
+
+  display: none;
+  flex-shrink: 0;
+
+  transition: background-color var(--transition);
+
+  &.is-visible {
+    display: flex;
+  }
+
+  @include hover {
+    background-color: var(--color-bg-hover);
+  }
+
+  @include focus-ring;
+
+  @include below-desktop {
+    display: flex;
+  }
+}

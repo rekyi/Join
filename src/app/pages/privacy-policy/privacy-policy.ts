@@ -1,16 +1,10 @@
-import { Location } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
+import { TextPage } from '../../shared/components/text-page/text-page';
 
 @Component({
-  imports: [],
+  imports: [TextPage],
   selector: 'app-privacy-policy',
   styleUrl: './privacy-policy.scss',
   templateUrl: './privacy-policy.html',
 })
-export class PrivacyPolicy {
-  private readonly location = inject(Location);
-
-  protected navigateBack(): void {
-    this.location.back();
-  }
-}
+export class PrivacyPolicy {}
