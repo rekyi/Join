@@ -15,14 +15,17 @@
 .contact-view {
   min-width: 0;
   padding-top: 6.8125rem;
-  padding-left: 5rem;
-  overflow-x: clip;
+  padding-left: clamp(1.5rem, 13.5vw - 7.125rem, 5rem);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+
+  scrollbar-color: var(--color-grey-500) transparent;
 
   flex-grow: 1;
 
   @include below-desktop {
     position: relative;
-    padding: 3rem 1rem 0;
+    padding: 3rem 1rem 6rem;
   }
 }
 
