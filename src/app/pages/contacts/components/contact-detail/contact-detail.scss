@@ -204,11 +204,10 @@
 
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
 }
 
 .menu-item {
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem;
   border-radius: var(--element-radius-s);
 
   font-size: var(--font-size-m);
