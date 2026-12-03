@@ -10,6 +10,7 @@ import { Contact } from '../../../../shared/models/contact.model';
 })
 export class ContactList {
   readonly contacts = input.required<Contact[]>();
+  readonly selectedId = input<string>();
 
   protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
 
