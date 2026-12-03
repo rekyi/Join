@@ -1,10 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { Contact } from '../../shared/models/contact.model';
+import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
-  imports: [ContactList],
+  imports: [ContactDetail, ContactList],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -40,4 +41,10 @@ export class Contacts {
       color: AVATAR_COLORS[3],
     },
   ]);
+
+  protected readonly selectedId = signal<string | undefined>(undefined);
+
+  protected readonly selectedContact = computed(() =>
+    this.contacts().find((contact) => contact.id === this.selectedId()),
+  );
 }
