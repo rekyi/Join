@@ -32,6 +32,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/legal-notice/legal-notice').then((m) => m.LegalNotice),
     title: 'Join | Legal Notice',
   },
+  {
+    path: 'help',
+    loadComponent: () => import('./pages/help/help').then((m) => m.Help),
+    title: 'Join | Help',
+  },
   { path: '', redirectTo: 'contacts', pathMatch: 'full' },
   { path: '**', redirectTo: 'contacts' },
 ];
