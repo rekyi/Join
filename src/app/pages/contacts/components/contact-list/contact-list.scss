@@ -104,13 +104,32 @@
   align-items: center;
   gap: 2.1875rem;
 
+  @include hover {
+    background: var(--element-list-hover);
+  }
+
+  &.is-active {
+    color: var(--color-white);
+    background: var(--color-primary);
+  }
+
   @include focus-ring;
 }
 
 .contact-text {
+  min-width: 0;
+
   display: flex;
   flex-direction: column;
   gap: 0.3125rem;
+}
+
+.contact-name,
+.contact-email {
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .contact-name {
