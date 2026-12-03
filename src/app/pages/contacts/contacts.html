@@ -11,6 +11,17 @@
       <p>Better with a team</p>
     </hgroup>
 
+    @if (selectedContact()) {
+      <button
+        class="back-button"
+        type="button"
+        aria-label="Back to contact list"
+        (click)="selectedId.set(undefined)"
+      >
+        <img src="/icons/shared_arrow_back.svg" alt="" width="32" height="32" />
+      </button>
+    }
+
     @for (contact of contacts(); track contact.id) {
       @if (contact.id === selectedId()) {
         <app-contact-detail [contact]="contact" />
