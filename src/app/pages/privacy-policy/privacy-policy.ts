@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Location } from '@angular/common';
+import { Component, inject } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +7,10 @@ import { Component } from '@angular/core';
   styleUrl: './privacy-policy.scss',
   templateUrl: './privacy-policy.html',
 })
-export class PrivacyPolicy {}
+export class PrivacyPolicy {
+  private readonly location = inject(Location);
+
+  protected navigateBack(): void {
+    this.location.back();
+  }
+}
