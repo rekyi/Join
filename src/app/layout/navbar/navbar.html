@@ -1,1 +1,17 @@
-<p>navbar works!</p>
+<nav class="navbar-panel" aria-label="Main navigation">
+  <img class="navbar-logo" src="/icons/login_logo_white.svg" alt="Join logo" />
+  <ul class="menu-list">
+    @for (item of navigationItems; track item.path) {
+      <li>
+        <a class="menu-link" [routerLink]="item.path" routerLinkActive="menu-link-active">
+          <img class="menu-icon" [src]="item.icon" alt="" />
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+  <ul class="legal-list">
+    <li><a class="legal-link" routerLink="/privacy-policy" routerLinkActive="menu-link-active">Privacy Policy</a></li>
+    <li><a class="legal-link" routerLink="/legal-notice" routerLinkActive="menu-link-active">Legal notice</a></li>
+  </ul>
+</nav>
