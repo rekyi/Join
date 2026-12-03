@@ -1,0 +1,44 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  height: 100dvh;
+}
+
+.layout-navbar {
+  flex-shrink: 0;
+  width: var(--navbar-width);
+}
+
+.layout-column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.layout-main {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.layout-footer {
+  display: none;
+}
+
+@include below-desktop {
+  :host {
+    flex-direction: column;
+  }
+
+  .layout-navbar {
+    display: none;
+  }
+
+  .layout-footer {
+    display: block;
+    flex-shrink: 0;
+    height: var(--footer-height);
+  }
+}
