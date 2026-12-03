@@ -1,1 +1,12 @@
-<p>footer works!</p>
+<nav class="footer-bar" aria-label="Mobile navigation">
+  <ul class="footer-list">
+    @for (item of navigationItems; track item.path) {
+      <li class="footer-item">
+        <a class="footer-link" [routerLink]="item.path" routerLinkActive="footer-link-active">
+          <img class="footer-icon" [src]="item.icon" alt="" />
+          {{ item.label }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
