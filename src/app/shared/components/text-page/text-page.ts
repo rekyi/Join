@@ -1,0 +1,19 @@
+import { Location } from '@angular/common';
+import { Component, inject, input } from '@angular/core';
+
+@Component({
+  imports: [],
+  selector: 'app-text-page',
+  styleUrl: './text-page.scss',
+  templateUrl: './text-page.html',
+})
+export class TextPage {
+  readonly heading = input.required<string>();
+  readonly isBackVisibleOnDesktop = input(false);
+
+  private readonly location = inject(Location);
+
+  protected navigateBack(): void {
+    this.location.back();
+  }
+}
