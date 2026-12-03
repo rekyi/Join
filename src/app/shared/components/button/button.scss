@@ -1,0 +1,65 @@
+@use 'mixins' as *;
+
+$border-width: 0.125rem;
+
+/* Base */
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  border: $border-width solid transparent;
+  border-radius: var(--element-radius-m);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+
+  @include focus-ring;
+}
+
+:host(:disabled) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Primary */
+:host(.button-primary) {
+  font-size: var(--font-size-button);
+  font-weight: 700;
+  color: var(--color-white);
+  background-color: var(--color-primary);
+
+  @include hover {
+    background-color: var(--color-accent-dark);
+    box-shadow: var(--shadow-button);
+  }
+
+  &:active {
+    background-color: var(--color-primary-dark);
+    box-shadow: var(--shadow-button);
+  }
+}
+
+/* Secondary */
+:host(.button-secondary) {
+  border-color: var(--color-primary);
+  font-size: var(--font-size-l);
+  color: var(--color-primary);
+  background-color: var(--color-white);
+
+  @include hover {
+    border-color: var(--color-accent-dark);
+    color: var(--color-accent-dark);
+    box-shadow: var(--shadow-button);
+  }
+
+  &:active {
+    border-color: var(--color-primary-dark);
+    color: var(--color-primary-dark);
+    box-shadow: var(--shadow-button);
+  }
+}
