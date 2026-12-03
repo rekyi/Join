@@ -1,0 +1,83 @@
+@use 'mixins' as *;
+
+$initials-size: 3.5rem;
+$initials-size-mobile: 2.5rem;
+$initials-border: 0.1875rem;
+
+.header-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 2.5rem;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-header);
+}
+
+.header-title {
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+}
+
+.header-logo {
+  display: none;
+  height: 2.5rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.help-link {
+  display: flex;
+  border-radius: 50%;
+
+  @include focus-ring;
+}
+
+.initials-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $initials-size;
+  height: $initials-size;
+  border: $initials-border solid var(--color-primary);
+  border-radius: 50%;
+  font-size: var(--font-size-l);
+  font-weight: 700;
+  color: var(--color-accent-dark);
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: background-color var(--transition);
+
+  @include hover {
+    background-color: var(--color-bg-hover);
+  }
+
+  @include focus-ring;
+}
+
+@include below-desktop {
+  .header-bar {
+    padding: 0 1rem;
+  }
+
+  .header-title,
+  .help-link {
+    display: none;
+  }
+
+  .header-logo {
+    display: block;
+  }
+
+  .initials-button {
+    width: $initials-size-mobile;
+    height: $initials-size-mobile;
+    font-size: var(--font-size-m);
+  }
+}
