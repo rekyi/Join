@@ -1,9 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
+import { Button } from '../../../../shared/components/button/button';
 import { Contact } from '../../../../shared/models/contact.model';
 
 @Component({
-  imports: [Avatar],
+  imports: [Avatar, Button],
   selector: 'app-contact-list',
   styleUrl: './contact-list.scss',
   templateUrl: './contact-list.html',
