@@ -130,6 +130,13 @@
   // 30px: add / edit contact and task overlays
   --element-radius-overlay: 1.875rem;
 
+  // 232px: desktop sidebar width
+  --navbar-width: 14.5rem;
+  // 96px: top header bar height
+  --header-height: 6rem;
+  // 80px: mobile footer navigation height
+  --footer-height: 5rem;
+
   // Hover and click transitions (course rule: 75–125 ms), off for reduced motion
   --transition: 100ms ease-in-out;
 
