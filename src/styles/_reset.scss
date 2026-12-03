@@ -70,4 +70,15 @@ select {
     border-color var(--transition),
     box-shadow var(--transition);
 }
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
 /* #endregion */
