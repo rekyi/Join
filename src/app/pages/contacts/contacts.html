@@ -1,10 +1,20 @@
-<div class="content">
-  <app-contact-list [contacts]="contacts()" />
+<div class="content" [class.is-detail-open]="selectedContact() !== undefined">
+  <app-contact-list
+    [contacts]="contacts()"
+    [selectedId]="selectedId()"
+    (selected)="selectedId.set($event)"
+  />
 
   <section class="contact-view">
     <hgroup class="contact-view-title">
       <h1>Contacts</h1>
       <p>Better with a team</p>
     </hgroup>
+
+    @for (contact of contacts(); track contact.id) {
+      @if (contact.id === selectedId()) {
+        <app-contact-detail [contact]="contact" />
+      }
+    }
   </section>
 </div>

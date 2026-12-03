@@ -15,6 +15,7 @@
               type="button"
               [class.is-active]="contact.id === selectedId()"
               [attr.aria-current]="contact.id === selectedId() ? 'true' : null"
+              (click)="selected.emit(contact.id)"
             >
               <app-avatar [name]="contact.name" [color]="contact.color" />
               <span class="contact-text">

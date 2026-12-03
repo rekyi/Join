@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { Contact } from '../../../../shared/models/contact.model';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './contact-detail.scss',
   templateUrl: './contact-detail.html',
 })
-export class ContactDetail {}
+export class ContactDetail {
+  readonly contact = input.required<Contact>();
+}

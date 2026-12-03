@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Contact } from '../../../../shared/models/contact.model';
 
@@ -11,6 +11,7 @@ import { Contact } from '../../../../shared/models/contact.model';
 export class ContactList {
   readonly contacts = input.required<Contact[]>();
   readonly selectedId = input<string>();
+  readonly selected = output<string>();
 
   protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
 
