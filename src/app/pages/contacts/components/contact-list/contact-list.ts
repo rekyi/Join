@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Contact } from '../../../../shared/models/contact.model';
 
@@ -10,4 +10,19 @@ import { Contact } from '../../../../shared/models/contact.model';
 })
 export class ContactList {
   readonly contacts = input.required<Contact[]>();
+
+  protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
+
+  private groupByInitial(contacts: Contact[]): { letter: string; contacts: Contact[] }[] {
+    const groups = new Map<string, Contact[]>();
+    for (const contact of this.sortByName(contacts)) {
+      const letter = contact.name.charAt(0).toUpperCase();
+      groups.set(letter, [...(groups.get(letter) ?? []), contact]);
+    }
+    return [...groups].map(([letter, members]) => ({ letter, contacts: members }));
+  }
+
+  private sortByName(contacts: Contact[]): Contact[] {
+    return [...contacts].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  }
 }
