@@ -14,6 +14,7 @@ import { Contact } from '../../../../shared/models/contact.model';
 })
 export class ContactDetail {
   readonly contact = input.required<Contact>();
+  readonly editRequested = output<void>();
   readonly deleteRequested = output<void>();
 
   protected readonly isMenuOpen = signal(false);

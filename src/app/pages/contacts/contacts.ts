@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ContactService } from '../../core/services/contact.service';
 import { ContactForm } from '../../shared/components/contact-form/contact-form';
 import { Overlay } from '../../shared/components/overlay/overlay';
+import { Contact } from '../../shared/models/contact.model';
 import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
@@ -20,9 +21,25 @@ export class Contacts {
 
   protected readonly isOverlayOpen = signal(false);
 
+  protected readonly editedContact = signal<Contact | undefined>(undefined);
+
   protected readonly selectedContact = computed(() =>
     this.contacts().find((contact) => contact.id === this.selectedId()),
   );
+
+  protected readonly overlayTitle = computed(() =>
+    this.editedContact() ? 'Edit contact' : 'Add contact',
+  );
+
+  protected openAddOverlay(): void {
+    this.editedContact.set(undefined);
+    this.isOverlayOpen.set(true);
+  }
+
+  protected openEditOverlay(contact: Contact): void {
+    this.editedContact.set(contact);
+    this.isOverlayOpen.set(true);
+  }
 
   protected async deleteContact(id: number): Promise<void> {
     await this.contactService.deleteContact(id);
