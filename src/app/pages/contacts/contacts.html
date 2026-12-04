@@ -3,7 +3,7 @@
     [contacts]="contacts()"
     [selectedId]="selectedId()"
     (selected)="selectedId.set($event)"
-    (addRequested)="isOverlayOpen.set(true)"
+    (addRequested)="openAddOverlay()"
   />
 
   <section class="contact-view">
@@ -25,7 +25,11 @@
 
     @for (contact of contacts(); track contact.id) {
       @if (contact.id === selectedId()) {
-        <app-contact-detail [contact]="contact" (deleteRequested)="deleteContact(contact.id)" />
+        <app-contact-detail
+          [contact]="contact"
+          (editRequested)="openEditOverlay(contact)"
+          (deleteRequested)="deleteContact(contact.id)"
+        />
       }
     }
   </section>
