@@ -19,4 +19,9 @@ export class Contacts {
   protected readonly selectedContact = computed(() =>
     this.contacts().find((contact) => contact.id === this.selectedId()),
   );
+
+  protected async deleteContact(id: number): Promise<void> {
+    await this.contactService.deleteContact(id);
+    this.selectedId.set(undefined);
+  }
 }
