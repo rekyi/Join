@@ -1,0 +1,78 @@
+@use 'mixins' as *;
+
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 1rem;
+
+  color: var(--color-white);
+  text-align: center;
+  background-color: var(--color-primary);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  @include mobile-landscape {
+    display: flex;
+  }
+}
+
+.blocker-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: auto;
+  height: 4.875rem;
+}
+
+.rotate-icon {
+  width: 64px;
+  height: 64px;
+
+  background-color: currentColor;
+  mask-image: url('/icons/landscape_blocker_rotate.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+
+  animation: rotate-device 2s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes rotate-device {
+  0%,
+  25% {
+    transform: rotate(90deg);
+  }
+
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.title {
+  font-size: var(--font-size-xxl);
+  font-weight: 700;
+
+  &::after {
+    content: '';
+    width: 5.4375rem;
+    margin: 0.75rem auto 0;
+    border-top: 3px solid var(--color-accent);
+
+    display: block;
+  }
+}
+
+.text {
+  font-size: var(--font-size-l);
+}
