@@ -63,6 +63,7 @@ $initials-border: 0.1875rem;
 
 @include below-desktop {
   .header-bar {
+    height: var(--header-height-mobile);
     padding: 0 1rem;
   }
 
