@@ -6,7 +6,7 @@
   border: 2px solid var(--color-white);
   border-radius: 50%;
 
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-m);
   color: var(--color-white);
 
   display: inline-flex;
@@ -18,18 +18,23 @@
 :host(.small) {
   width: 2rem;
   height: 2rem;
+  border-width: 1px;
 }
 
-:host(.large) {
-  width: 7.5rem;
-  height: 7.5rem;
+:host(.large),
+:host(.detail) {
+  width: 7.875rem;
+  height: 7.875rem;
   border-width: 3px;
 
   font-size: var(--font-size-h2);
+  box-shadow: var(--shadow-footer);
+}
 
-  @include below-tablet {
-    width: 5rem;
-    height: 5rem;
+:host(.detail) {
+  @include below-desktop {
+    width: 5.375rem;
+    height: 5.375rem;
 
     font-size: var(--font-size-xl);
   }
