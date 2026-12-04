@@ -24,7 +24,7 @@
 
     @for (contact of contacts(); track contact.id) {
       @if (contact.id === selectedId()) {
-        <app-contact-detail [contact]="contact" />
+        <app-contact-detail [contact]="contact" (deleteRequested)="deleteContact(contact.id)" />
       }
     }
   </section>
