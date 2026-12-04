@@ -16,6 +16,12 @@
   }
 }
 
+@mixin mobile-landscape {
+  @media (orientation: landscape) and (height < 500px) and (pointer: coarse) {
+    @content;
+  }
+}
+
 @mixin hover {
   @media (hover: hover) {
     &:hover {
