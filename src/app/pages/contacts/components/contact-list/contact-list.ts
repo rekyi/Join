@@ -13,6 +13,7 @@ export class ContactList {
   readonly contacts = input.required<Contact[]>();
   readonly selectedId = input<number>();
   readonly selected = output<number>();
+  readonly addRequested = output<void>();
 
   protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
 

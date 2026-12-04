@@ -3,6 +3,7 @@
     [contacts]="contacts()"
     [selectedId]="selectedId()"
     (selected)="selectedId.set($event)"
+    (addRequested)="isOverlayOpen.set(true)"
   />
 
   <section class="contact-view">
@@ -29,3 +30,9 @@
     }
   </section>
 </div>
+
+@if (isOverlayOpen()) {
+  <app-overlay (closed)="isOverlayOpen.set(false)">
+    <app-contact-form (closed)="isOverlayOpen.set(false)" />
+  </app-overlay>
+}
