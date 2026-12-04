@@ -10,6 +10,12 @@ export class ContactService {
     readonly contacts = signal<Contact[]>([]);
     readonly isSaving = signal(false);
 
+    constructor() {
+        this.loadContacts().catch((error: unknown) => {
+            console.error('Failed to load contacts:', error);
+        });
+    }
+
     async loadContacts(): Promise<void> {
         const { data, error } = await this.supabaseService
             .from('contacts')
@@ -81,5 +87,5 @@ export class ContactService {
         }
     }
 
-    
+
 }
