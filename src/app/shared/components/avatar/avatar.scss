@@ -39,3 +39,18 @@
     font-size: var(--font-size-xl);
   }
 }
+
+:host(.placeholder) {
+  background-color: var(--color-grey-300);
+}
+
+.placeholder-icon {
+  width: 53%;
+  height: 53%;
+
+  background-color: currentColor;
+  mask-image: url('/icons/contact_form_person.svg');
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}

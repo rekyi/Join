@@ -1,1 +1,5 @@
-{{ initials() }}
+@if (isPlaceholder()) {
+  <span class="placeholder-icon"></span>
+} @else {
+  {{ initials() }}
+}
