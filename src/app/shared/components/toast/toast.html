@@ -1,1 +1,6 @@
-<p>toast works!</p>
+@if(toastService.message()) {
+<div role="status" aria-live="polite">
+    {{ toastService.message() }}
+
+</div>
+}
