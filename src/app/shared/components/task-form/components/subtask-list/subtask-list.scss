@@ -1,0 +1,109 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: var(--font-size-l);
+  color: var(--color-primary);
+}
+
+.field {
+  height: 3rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--element-radius-m);
+
+  background-color: var(--color-white);
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  transition: border-color var(--transition);
+
+  @include hover {
+    border-color: var(--color-grey-200);
+  }
+
+  &:focus-within {
+    border-color: var(--color-accent-dark);
+  }
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+  text-overflow: ellipsis;
+  background-color: transparent;
+
+  flex-grow: 1;
+
+  &::placeholder {
+    color: var(--color-grey-300);
+  }
+
+  &:focus-visible {
+    outline: unset;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+
+  background-color: var(--color-grey-300);
+}
+
+.icon-button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+
+  background-color: transparent;
+
+  display: flex;
+
+  @include hover {
+    background-color: var(--color-bg-hover);
+  }
+
+  @include focus-ring;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.item {
+  padding: 0.375rem 1rem;
+
+  font-size: var(--font-size-m);
+  color: var(--color-black);
+}
+
+.title {
+  margin-left: 1.5rem;
+
+  overflow-wrap: anywhere;
+
+  display: list-item;
+  list-style: disc;
+}
