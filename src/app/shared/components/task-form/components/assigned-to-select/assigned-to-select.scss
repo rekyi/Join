@@ -152,6 +152,30 @@
   }
 }
 
+.assigned {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.assigned li {
+  display: flex;
+}
+
+.more {
+  width: 2.625rem;
+  height: 2.625rem;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+
+  font-size: var(--font-size-m);
+  color: var(--color-white);
+  background-color: var(--color-grey-700);
+
+  align-items: center;
+  justify-content: center;
+}
+
 .checkbox {
   width: 16px;
   height: 16px;

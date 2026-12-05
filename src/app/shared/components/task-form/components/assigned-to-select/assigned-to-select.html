@@ -61,3 +61,16 @@
     }
   </div>
 </div>
+@if (visibleContacts().length > 0) {
+  <ul class="assigned" aria-label="Assigned contacts">
+    @for (contact of visibleContacts(); track contact.id) {
+      <li>
+        <app-avatar [name]="contact.name" [color]="contact.color" />
+        <span class="visually-hidden">{{ contact.name }}</span>
+      </li>
+    }
+    @if (hiddenCount() > 0) {
+      <li class="more">+{{ hiddenCount() }}</li>
+    }
+  </ul>
+}

@@ -1,11 +1,16 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { startWith, switchMap } from 'rxjs';
 import { ContactService } from '../../../../../core/services/contact.service';
 import { Avatar } from '../../../avatar/avatar';
 
+const MAX_VISIBLE_AVATARS = 5;
+
 @Component({
+  host: {
+    '(document:click)': 'handleDocumentClick($event)',
+  },
   imports: [Avatar],
   selector: 'app-assigned-to-select',
   styleUrl: './assigned-to-select.scss',
@@ -13,6 +18,7 @@ import { Avatar } from '../../../avatar/avatar';
 })
 export class AssignedToSelect {
   private readonly contactService = inject(ContactService);
+  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   readonly control = input.required<FormControl<number[]>>();
 
@@ -34,6 +40,25 @@ export class AssignedToSelect {
     ),
     { initialValue: [] },
   );
+
+  private readonly selectedContacts = computed(() =>
+    this.sortedContacts().filter((contact) => this.selectedIds().includes(contact.id)),
+  );
+
+  protected readonly visibleContacts = computed(() =>
+    this.selectedContacts().slice(0, MAX_VISIBLE_AVATARS),
+  );
+
+  protected readonly hiddenCount = computed(() =>
+    Math.max(this.selectedContacts().length - MAX_VISIBLE_AVATARS, 0),
+  );
+
+  protected handleDocumentClick(event: MouseEvent): void {
+    if (!this.isOpen() || this.elementRef.nativeElement.contains(event.target as Node)) {
+      return;
+    }
+    this.closeList();
+  }
 
   protected openList(): void {
     this.isOpen.set(true);
