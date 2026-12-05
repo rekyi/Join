@@ -1,25 +1,41 @@
 <label class="label" for="assigned-to-field">Assigned to</label>
 <div class="select">
   <div class="box" [class.is-open]="isOpen()">
-    <button
-      id="assigned-to-field"
-      class="field"
-      type="button"
-      aria-haspopup="listbox"
-      aria-controls="assigned-to-list"
-      [attr.aria-expanded]="isOpen()"
-      (click)="toggleList()"
-    >
-      <span class="placeholder">Select contacts to assign</span>
-      <img
-        class="arrow"
-        [src]="isOpen() ? '/icons/task_form_arrow_up.svg' : '/icons/task_form_arrow_down.svg'"
-        width="24"
-        height="24"
-        alt=""
+    <div class="field" [class.is-open]="isOpen()">
+      <input
+        #search
+        id="assigned-to-field"
+        class="search"
+        type="text"
+        name="assigned-to-search"
+        autocomplete="off"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-controls="assigned-to-list"
+        [attr.aria-expanded]="isOpen()"
+        [placeholder]="isOpen() ? '' : 'Select contacts to assign'"
+        [value]="searchTerm()"
+        (click)="openList()"
+        (input)="handleSearch(search.value)"
+        (keydown.enter)="$event.preventDefault()"
       />
-    </button>
-    @if (isOpen()) {
+      <button
+        class="arrow"
+        type="button"
+        aria-label="Toggle contact list"
+        aria-controls="assigned-to-list"
+        [attr.aria-expanded]="isOpen()"
+        (click)="toggleList()"
+      >
+        <img
+          [src]="isOpen() ? '/icons/task_form_arrow_up.svg' : '/icons/task_form_arrow_down.svg'"
+          width="24"
+          height="24"
+          alt=""
+        />
+      </button>
+    </div>
+    @if (isOpen() && filteredContacts().length > 0) {
       <div
         id="assigned-to-list"
         class="list"
@@ -27,7 +43,7 @@
         aria-multiselectable="true"
         aria-label="Contacts"
       >
-        @for (contact of contacts(); track contact.id) {
+        @for (contact of filteredContacts(); track contact.id) {
           <button
             class="option"
             type="button"

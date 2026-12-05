@@ -31,34 +31,69 @@
 }
 
 .field {
-  width: 100%;
   height: 3rem;
   padding-inline: 1rem;
   border: 1px solid var(--color-grey-300);
   border-radius: var(--element-radius-m);
 
-  font-size: var(--font-size-l);
-  color: var(--color-black);
-  text-align: left;
   background-color: var(--color-white);
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
+
+  transition: border-color var(--transition);
 
   @include hover {
     border-color: var(--color-grey-200);
   }
 
-  @include focus-ring;
-
-  &[aria-expanded='true'] {
+  &.is-open,
+  &:focus-within {
     border-color: var(--color-accent-dark);
   }
 }
 
-.placeholder,
+.search {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+  text-overflow: ellipsis;
+  background-color: transparent;
+
+  flex-grow: 1;
+
+  &::placeholder {
+    color: var(--color-black);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: unset;
+  }
+}
+
+.arrow {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+
+  background-color: transparent;
+
+  display: flex;
+  flex-shrink: 0;
+
+  @include focus-ring;
+}
+
+.arrow img {
+  object-fit: none;
+}
+
 .name {
   min-width: 0;
   overflow: hidden;
@@ -67,11 +102,6 @@
   white-space: nowrap;
 
   flex-grow: 1;
-}
-
-.arrow {
-  flex-shrink: 0;
-  object-fit: none;
 }
 
 .list {

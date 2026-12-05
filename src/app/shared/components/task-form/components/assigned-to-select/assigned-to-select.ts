@@ -17,10 +17,16 @@ export class AssignedToSelect {
   readonly control = input.required<FormControl<number[]>>();
 
   protected readonly isOpen = signal(false);
+  protected readonly searchTerm = signal('');
 
-  protected readonly contacts = computed(() =>
+  private readonly sortedContacts = computed(() =>
     [...this.contactService.contacts()].sort((a, b) => a.name.localeCompare(b.name)),
   );
+
+  protected readonly filteredContacts = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    return this.sortedContacts().filter((contact) => this.matchesSearch(contact.name, term));
+  });
 
   private readonly selectedIds = toSignal(
     toObservable(this.control).pipe(
@@ -29,8 +35,21 @@ export class AssignedToSelect {
     { initialValue: [] },
   );
 
+  protected openList(): void {
+    this.isOpen.set(true);
+  }
+
   protected toggleList(): void {
-    this.isOpen.update((isOpen) => !isOpen);
+    if (this.isOpen()) {
+      this.closeList();
+      return;
+    }
+    this.openList();
+  }
+
+  protected handleSearch(term: string): void {
+    this.searchTerm.set(term);
+    this.openList();
   }
 
   protected isSelected(id: number): boolean {
@@ -42,5 +61,15 @@ export class AssignedToSelect {
     const nextIds = ids.includes(id) ? ids.filter((selectedId) => selectedId !== id) : [...ids, id];
     this.control().setValue(nextIds);
     this.control().markAsDirty();
+  }
+
+  private closeList(): void {
+    this.isOpen.set(false);
+    this.searchTerm.set('');
+  }
+
+  private matchesSearch(name: string, term: string): boolean {
+    const lowerName = name.toLowerCase();
+    return lowerName.startsWith(term) || lowerName.includes(` ${term}`);
   }
 }
