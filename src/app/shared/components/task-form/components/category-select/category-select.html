@@ -1,0 +1,46 @@
+<label class="label" for="category-field">Category<span class="required">*</span></label>
+<div class="select">
+  <div class="box" [class.is-open]="isOpen()">
+    <button
+      id="category-field"
+      class="field"
+      type="button"
+      aria-haspopup="listbox"
+      aria-controls="category-list"
+      [class.has-error]="hasError()"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-invalid]="hasError()"
+      [attr.aria-describedby]="hasError() ? 'category-error' : null"
+      (click)="toggleList()"
+    >
+      <span class="value">{{ selectedLabel() ?? 'Select task category' }}</span>
+      <img
+        class="arrow"
+        [src]="isOpen() ? '/icons/task_form_arrow_up.svg' : '/icons/task_form_arrow_down.svg'"
+        width="24"
+        height="24"
+        alt=""
+      />
+    </button>
+    @if (isOpen()) {
+      <div id="category-list" class="list" role="listbox" aria-label="Categories">
+        @for (category of categories; track category.value) {
+          <button
+            class="option"
+            type="button"
+            role="option"
+            [attr.aria-selected]="category.value === selectedValue()"
+            (click)="selectCategory(category.value)"
+          >
+            {{ category.label }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>
+<p id="category-error" class="error">
+  @if (hasError()) {
+    This field is required
+  }
+</p>
