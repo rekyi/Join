@@ -43,6 +43,9 @@ export class Contacts {
 
   protected async deleteContact(id: number): Promise<void> {
     await this.contactService.deleteContact(id);
+    if (this.selectedContact()) {
+      return;
+    }
     this.selectedId.set(undefined);
   }
 }
