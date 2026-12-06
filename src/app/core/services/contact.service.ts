@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+﻿import { Injectable, inject, signal } from '@angular/core';
 import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { SupabaseService } from './supabase';
 import { Contact } from '../../shared/models/contact.model';
@@ -21,47 +21,24 @@ export class ContactService {
   async loadContacts(): Promise<void> {
     try {
       this.contacts.set(await this.fetchContacts());
-    } catch (error: unknown) {
-      this.showError('Failed to load contacts:', error);
+    } catch {
+      this.showError();
     }
   }
 
   async createContact(contact: Omit<Contact, 'id' | 'color'>): Promise<Contact | null> {
     return this.runSaving(async () => {
-      const normalizedContact = {
-        ...contact,
-        name: contact.name.trim(),
-        email: contact.email.trim().toLowerCase(),
-        phone: contact.phone.trim(),
-        color: this.pickAvatarColor(),
-      };
-
-      const created = await this.insertContact(normalizedContact);
+      const newContact = { ...this.normalizeContact(contact), color: this.pickAvatarColor() };
+      const created = await this.insertContact(newContact);
       this.contacts.update((contacts) => [...contacts, created]);
       this.toastService.showToast('Contact successfully created');
       return created;
     }, null);
   }
 
-  async updateContact(id: number, changes: Partial<Omit<Contact, 'id'>>): Promise<void> {
+  async updateContact(id: number, changes: Omit<Contact, 'id' | 'color'>): Promise<void> {
     return this.runSaving<void>(async () => {
-      const normalizedChanges = { ...changes };
-
-      if (normalizedChanges.name !== undefined) {
-        normalizedChanges.name = normalizedChanges.name.trim();
-      }
-      if (normalizedChanges.email !== undefined) {
-        normalizedChanges.email = normalizedChanges.email.trim().toLowerCase();
-      }
-      if (normalizedChanges.phone !== undefined) {
-        normalizedChanges.phone = normalizedChanges.phone.trim();
-      }
-      if (normalizedChanges.color !== undefined) {
-        normalizedChanges.color = normalizedChanges.color.trim();
-      }
-
-      const updated = await this.saveContactChanges(id, normalizedChanges);
-
+      const updated = await this.saveContactChanges(id, this.normalizeContact(changes));
       this.contacts.update((contacts) =>
         contacts.map((contact) => (contact.id === id ? updated : contact)),
       );
@@ -120,19 +97,28 @@ export class ContactService {
     this.isSaving.set(true);
     try {
       return await operation();
-    } catch (error: unknown) {
-      this.showError('Contact operation failed:', error);
+    } catch {
+      this.showError();
       return fallback;
     } finally {
       this.isSaving.set(false);
     }
   }
+
+  private normalizeContact(contact: Omit<Contact, 'id' | 'color'>): Omit<Contact, 'id' | 'color'> {
+    return {
+      name: contact.name.trim(),
+      email: contact.email.trim().toLowerCase(),
+      phone: contact.phone.trim(),
+    };
+  }
+
   private pickAvatarColor(): string {
     const index = Math.floor(Math.random() * AVATAR_COLORS.length);
     return AVATAR_COLORS[index];
   }
 
-  private showError(message: string, error: unknown): void {
+  private showError(): void {
     this.toastService.showToast('Something went wrong. Please try again.');
   }
 }
