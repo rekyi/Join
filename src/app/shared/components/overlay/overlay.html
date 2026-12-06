@@ -2,11 +2,14 @@
     <div class="brand-panel">
         <img src="/icons/login_logo_white.svg" alt="Join" width="50" height="60" />
 
-        <div>
+        <div class="brand-copy">
             <h2 id="overlay-title">{{ title() }}</h2>
+
             @if (subtitle()) {
             <p>{{ subtitle() }}</p>
             }
+
+            <span class="brand-underline"></span>
         </div>
     </div>
 

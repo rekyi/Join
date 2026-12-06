@@ -1,3 +1,46 @@
-<label for="email">Email</label>
-<input id="email" name="email" type="email" />
-<app-form-error [message]="emailError()" />
+<form class="contact-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    @if (contact(); as currentContact) {
+    <app-avatar [name]="currentContact.name" [color]="currentContact.color" size="large" />
+    } @else {
+    <app-avatar name="" color="" size="large" />
+    }
+
+    <div class="contact-form-fields">
+        <div class="form-field">
+            <label class="visually-hidden" for="name">Name</label>
+            <input id="name" type="text" formControlName="name" autocomplete="name" placeholder="Name"
+                [attr.aria-invalid]="!!fieldError('name')" aria-describedby="name-error" />
+            <app-form-error id="name-error" [message]="fieldError('name')" />
+        </div>
+
+        <div class="form-field">
+            <label class="visually-hidden" for="email">Email</label>
+            <input id="email" type="email" formControlName="email" autocomplete="email" placeholder="Email"
+                [attr.aria-invalid]="!!fieldError('email')" aria-describedby="email-error" />
+            <app-form-error id="email-error" [message]="fieldError('email')" />
+        </div>
+
+        <div class="form-field">
+            <label class="visually-hidden" for="phone">Phone</label>
+            <input id="phone" type="tel" formControlName="phone" autocomplete="tel" placeholder="Phone"
+                [attr.aria-invalid]="!!fieldError('phone')" aria-describedby="phone-error" />
+            <app-form-error id="phone-error" [message]="fieldError('phone')" />
+        </div>
+
+        <div class="form-actions">
+            @if (contact()) {
+            <button appButton variant="secondary" type="button" [disabled]="isSaving()" (click)="delete()">
+                Delete
+            </button>
+            } @else {
+            <button appButton variant="secondary" type="button" (click)="closed.emit()">
+                Cancel
+            </button>
+            }
+
+            <button appButton type="submit" [disabled]="isSaving()">
+                {{ contact() ? 'Save' : 'Create contact' }}
+            </button>
+        </div>
+    </div>
+</form>

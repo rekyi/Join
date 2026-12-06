@@ -36,22 +36,27 @@ export class ContactService {
     }, null);
   }
 
-  async updateContact(id: number, changes: Omit<Contact, 'id' | 'color'>): Promise<void> {
-    return this.runSaving<void>(async () => {
+  async updateContact(
+    id: number,
+    changes: Omit<Contact, 'id' | 'color'>,
+  ): Promise<Contact | null> {
+    return this.runSaving<Contact | null>(async () => {
       const updated = await this.saveContactChanges(id, this.normalizeContact(changes));
       this.contacts.update((contacts) =>
         contacts.map((contact) => (contact.id === id ? updated : contact)),
       );
       this.toastService.showToast('Contact successfully updated');
-    }, undefined);
+      return updated;
+    }, null);
   }
 
-  async deleteContact(id: number): Promise<void> {
-    return this.runSaving<void>(async () => {
+  async deleteContact(id: number): Promise<boolean> {
+    return this.runSaving<boolean>(async () => {
       await this.removeContact(id);
       this.contacts.update((contacts) => contacts.filter((contact) => contact.id !== id));
       this.toastService.showToast('Contact successfully deleted');
-    }, undefined);
+      return true;
+    }, false);
   }
 
   private async fetchContacts(): Promise<Contact[]> {

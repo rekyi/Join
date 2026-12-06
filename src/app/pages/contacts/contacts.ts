@@ -7,7 +7,7 @@ import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
-  imports: [ContactDetail, ContactForm, ContactList, Overlay ],
+  imports: [ContactDetail, ContactForm, ContactList, Overlay],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -42,10 +42,10 @@ export class Contacts {
   }
 
   protected async deleteContact(id: number): Promise<void> {
-    await this.contactService.deleteContact(id);
-    if (this.selectedContact()) {
-      return;
+    const wasDeleted = await this.contactService.deleteContact(id);
+
+    if (wasDeleted && this.selectedId() === id) {
+      this.selectedId.set(undefined);
     }
-    this.selectedId.set(undefined);
   }
 }
