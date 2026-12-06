@@ -41,6 +41,11 @@ export class Contacts {
     this.isOverlayOpen.set(true);
   }
 
+  protected handleSaved(contact: Contact): void {
+    this.selectedId.set(contact.id);
+    this.isOverlayOpen.set(false);
+  }
+
   protected async deleteContact(id: number): Promise<void> {
     const wasDeleted = await this.contactService.deleteContact(id);
 

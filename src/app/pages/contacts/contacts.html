@@ -43,7 +43,7 @@
   >
     <app-contact-form
       [contact]="editedContact()"
-      (saved)="isOverlayOpen.set(false)"
+      (saved)="handleSaved($event)"
       (deleted)="selectedId.set(undefined); isOverlayOpen.set(false)"
       (closed)="isOverlayOpen.set(false)"
     />
