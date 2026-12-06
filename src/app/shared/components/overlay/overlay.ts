@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,9 @@ import { Component } from '@angular/core';
   styleUrl: './overlay.scss',
   templateUrl: './overlay.html',
 })
-export class Overlay {}
+export class Overlay {
+  readonly title = input.required<string>();
+  readonly subtitle = input<string>();
+  readonly closed = output<void>();
+}
+
