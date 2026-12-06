@@ -1,6 +1,5 @@
-@if(toastService.message()) {
-<div role="status" aria-live="polite">
+@if (toastService.message()) {
+  <div class="toast" role="status" aria-live="polite">
     {{ toastService.message() }}
-
-</div>
+  </div>
 }

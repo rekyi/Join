@@ -2,7 +2,6 @@
 
 $border-width: 0.125rem;
 
-/* Base */
 :host {
   display: inline-flex;
   align-items: center;
@@ -26,7 +25,6 @@ $border-width: 0.125rem;
   pointer-events: none;
 }
 
-/* Primary */
 :host(.button-primary) {
   font-size: var(--font-size-button);
   font-weight: 700;
@@ -44,7 +42,6 @@ $border-width: 0.125rem;
   }
 }
 
-/* Secondary */
 :host(.button-secondary) {
   border-color: var(--color-primary);
   font-size: var(--font-size-l);
