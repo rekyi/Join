@@ -2,18 +2,8 @@ import { Component, ElementRef, computed, inject, input, signal } from '@angular
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { map, startWith, switchMap } from 'rxjs';
-
-type TaskCategory = 'technical-task' | 'user-story';
-
-interface CategoryOption {
-  value: TaskCategory;
-  label: string;
-}
-
-const CATEGORIES: readonly CategoryOption[] = [
-  { value: 'technical-task', label: 'Technical Task' },
-  { value: 'user-story', label: 'User Story' },
-];
+import { CATEGORIES } from '../../../../models/task.data';
+import { TaskCategory } from '../../../../models/task.model';
 
 @Component({
   host: {
