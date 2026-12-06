@@ -32,8 +32,6 @@ export class Overlay {
   }
 
   protected closeOnBackdropClick(event: MouseEvent): void {
-    // Only close when the click started and ended on the backdrop,
-    // not when a text selection inside the dialog ends outside of it.
     if (this.wasPressedOnBackdrop && event.target === event.currentTarget) {
       this.closed.emit();
     }

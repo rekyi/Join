@@ -1,24 +1,30 @@
-<section #dialog class="dialog" role="dialog" aria-modal="true" tabindex="-1"
-    [attr.aria-labelledby]="titleId">
-    <div class="brand-panel">
-        <img src="/icons/login_logo_white.svg" alt="Join" width="50" height="60" />
+<section
+  #dialog
+  class="dialog"
+  role="dialog"
+  aria-modal="true"
+  tabindex="-1"
+  [attr.aria-labelledby]="titleId"
+>
+  <header class="brand-panel">
+    <img class="brand-logo" src="/icons/login_logo_white.svg" alt="Join" width="50" height="60" />
 
-        <div class="brand-copy">
-            <h2 [id]="titleId">{{ title() }}</h2>
+    <div class="brand-copy">
+      <h2 [id]="titleId">{{ title() }}</h2>
 
-            @if (subtitle()) {
-            <p>{{ subtitle() }}</p>
-            }
+      @if (subtitle()) {
+        <p>{{ subtitle() }}</p>
+      }
 
-            <span class="brand-underline"></span>
-        </div>
+      <span class="brand-underline"></span>
     </div>
+  </header>
 
-    <div class="form-panel">
-        <button class="close-button" type="button" aria-label="Close" (click)="closed.emit()">
-            <img src="/icons/overlay_close.svg" alt="" width="24" height="24" />
-        </button>
+  <button class="close-button" type="button" aria-label="Close" (click)="closed.emit()">
+    <span class="close-icon"></span>
+  </button>
 
-        <ng-content />
-    </div>
+  <div class="form-panel">
+    <ng-content />
+  </div>
 </section>

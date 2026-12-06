@@ -36,10 +36,7 @@ export class ContactService {
     }, null);
   }
 
-  async updateContact(
-    id: number,
-    changes: Omit<Contact, 'id' | 'color'>,
-  ): Promise<Contact | null> {
+  async updateContact(id: number, changes: Omit<Contact, 'id' | 'color'>): Promise<Contact | null> {
     return this.runSaving<Contact | null>(async () => {
       const updated = await this.saveContactChanges(id, this.normalizeContact(changes));
       this.contacts.update((contacts) =>
