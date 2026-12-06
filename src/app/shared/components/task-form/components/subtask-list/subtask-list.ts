@@ -2,12 +2,7 @@ import { Component, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { startWith, switchMap } from 'rxjs';
-
-interface Subtask {
-  id?: number;
-  title: string;
-  isDone: boolean;
-}
+import { Subtask } from '../../../../models/subtask.model';
 
 @Component({
   imports: [],
