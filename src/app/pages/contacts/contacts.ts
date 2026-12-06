@@ -42,10 +42,10 @@ export class Contacts {
   }
 
   protected async deleteContact(id: number): Promise<void> {
-    await this.contactService.deleteContact(id);
-    if (this.selectedContact()) {
-      return;
+    const wasDeleted = await this.contactService.deleteContact(id);
+
+    if (wasDeleted && this.selectedId() === id) {
+      this.selectedId.set(undefined);
     }
-    this.selectedId.set(undefined);
   }
 }
