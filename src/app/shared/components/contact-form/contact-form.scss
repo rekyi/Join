@@ -1,60 +1,153 @@
 @use 'mixins' as *;
 
 .contact-form {
-    display: grid;
-    grid-template-columns: 7.875rem minmax(0, 1fr);
-    column-gap: 1.5rem;
-    align-items: start;
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 26.375rem);
+  column-gap: clamp(1.5rem, 11.54vw - 5.885rem, 4.5rem);
+  row-gap: 1.75rem;
+  width: 100%;
 }
 
-.contact-form>app-avatar {
-    grid-column: 1;
-    grid-row: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    align-self: center;
+.contact-form > app-avatar {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  width: 7.5rem;
+  height: 7.5rem;
 }
 
 .contact-form-fields {
-    grid-column: 2;
-    display: grid;
-    gap: 0.75rem;
-    min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.form-field app-form-error {
+  margin-top: 0.25rem;
+}
+
+.input-wrapper {
+  position: relative;
 }
 
 .form-field input {
-    display: block;
-    width: 100%;
-    min-height: 2.5rem;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-grey-300);
-    border-radius: var(--element-radius-s);
-    color: var(--color-black);
-    background-color: var(--color-white);
-}
+  display: block;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: 0.75rem 3.5rem 0.75rem 1.3125rem;
+  border: 1px solid var(--color-grey-500);
+  border-radius: var(--element-radius-m);
+  font-size: var(--font-size-l);
+  line-height: 1.2;
+  color: var(--color-black);
+  background-color: var(--color-white);
 
-.form-field input:focus {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 1px;
-}
+  &::placeholder {
+    color: var(--color-grey-700);
+  }
 
-.form-field input[aria-invalid='true'] {
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent-dark);
+  }
+
+  &[aria-invalid='true'] {
     border-color: var(--color-error);
+  }
+}
+
+.input-icon,
+.button-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  right: 1.3125rem;
+  translate: 0 -50%;
+  color: var(--color-grey-700);
+  pointer-events: none;
+}
+
+.person-icon {
+  mask-image: url('/icons/contact_form_person.svg');
+}
+
+.mail-icon {
+  mask-image: url('/icons/contact_form_mail.svg');
+}
+
+.phone-icon {
+  mask-image: url('/icons/contact_form_phone.svg');
+}
+
+.cancel-icon {
+  mask-image: url('/icons/overlay_close.svg');
+}
+
+.check-icon {
+  mask-image: url('/icons/shared_check_white.svg');
 }
 
 .form-actions {
-    display: flex;
-    gap: 1rem;
-    padding-top: 0.25rem;
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  button {
+    padding: 0.875rem 1rem;
+  }
 }
 
 @include below-desktop {
-    .contact-form {
-        grid-template-columns: minmax(0, 1fr);
-    }
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
 
-    .contact-form-fields {
-        grid-column: 1;
+  .contact-form > app-avatar {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    margin-top: -3.6875rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-form-fields {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 0.25rem;
+  }
+
+  .form-field input {
+    min-height: 2.5625rem;
+    padding-block: 0.4375rem;
+    border-color: var(--color-grey-700);
+  }
+
+  .form-actions {
+    grid-column: 1;
+    grid-row: 3;
+    justify-content: center;
+    gap: 1.25rem;
+
+    button {
+      padding: 0.6875rem 0.625rem;
     }
+  }
+
+  .cancel-button {
+    display: none;
+  }
 }
