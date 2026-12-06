@@ -3,7 +3,7 @@
     @for (item of navigationItems; track item.path) {
       <li class="footer-item">
         <a class="footer-link" [routerLink]="item.path" routerLinkActive="footer-link-active">
-          <img class="footer-icon" [src]="item.icon" alt="" />
+          <img class="footer-icon" [src]="item.icon" alt="" width="30" height="30" />
           {{ item.label }}
         </a>
       </li>
