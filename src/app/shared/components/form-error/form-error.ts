@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,7 @@ import { Component } from '@angular/core';
   styleUrl: './form-error.scss',
   templateUrl: './form-error.html',
 })
-export class FormError {}
+
+export class FormError {
+  readonly message = input('');
+}
