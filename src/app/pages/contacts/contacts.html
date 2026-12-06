@@ -24,7 +24,7 @@
 </div>
 
 @if (isOverlayOpen()) {
-<app-overlay [title]="overlayTitle()" (closed)="isOverlayOpen.set(false)">
-  <app-contact-form (closed)="isOverlayOpen.set(false)" />
-</app-overlay>
+<app-overlay [title]="overlayTitle()"  [subtitle]="editedContact() ? '' : 'Tasks are better with a team!'" (closed)="isOverlayOpen.set(false)">
+  <app-contact-form [contact]="editedContact()" (saved)="isOverlayOpen.set(false)"
+    (deleted)="selectedId.set(undefined); isOverlayOpen.set(false)" (closed)="isOverlayOpen.set(false)" /></app-overlay>
 }
