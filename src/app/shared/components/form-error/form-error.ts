@@ -6,7 +6,6 @@ import { Component, input } from '@angular/core';
   styleUrl: './form-error.scss',
   templateUrl: './form-error.html',
 })
-
 export class FormError {
   readonly message = input('');
 }

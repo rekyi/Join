@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, output } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ContactService } from '../../../core/services/contact.service';
 import { Contact } from '../../models/contact.model';
@@ -28,7 +28,7 @@ export class ContactForm {
   readonly closed = output<void>();
 
   protected readonly isSaving = this.contactService.isSaving;
-  protected submitted = false;
+  protected readonly submitted = signal(false);
 
   protected readonly form = this.formBuilder.group(
     {
@@ -48,13 +48,13 @@ export class ContactForm {
       phone: contact?.phone ?? '',
     });
 
-    this.submitted = false;
+    this.submitted.set(false);
   });
 
   protected fieldError(field: 'name' | 'email' | 'phone'): string {
     const control = this.form.controls[field];
 
-    if (!this.submitted && !control.touched) {
+    if (!this.submitted() && !control.touched) {
       return '';
     }
 
@@ -78,7 +78,7 @@ export class ContactForm {
   }
 
   protected async save(): Promise<void> {
-    this.submitted = true;
+    this.submitted.set(true);
 
     if (this.form.invalid) {
       this.form.markAllAsTouched();

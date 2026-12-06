@@ -22,6 +22,10 @@
     box-shadow: var(--shadow-form);
 }
 
+.dialog:focus {
+    outline: none;
+}
+
 .brand-panel {
     display: flex;
     flex-direction: column;
