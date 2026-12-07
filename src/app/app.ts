@@ -9,5 +9,4 @@ import { Toast } from './shared/components/toast/toast';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-}
+export class App {}

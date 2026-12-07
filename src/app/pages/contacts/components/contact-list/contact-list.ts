@@ -15,8 +15,14 @@ export class ContactList {
   readonly selected = output<number>();
   readonly addRequested = output<void>();
 
+  /** The contacts grouped by initial letter. */
   protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
 
+  /**
+   * Groups contacts by the first letter of their name.
+   * @param contacts The contacts to group.
+   * @returns The groups in alphabetical order.
+   */
   private groupByInitial(contacts: Contact[]): { letter: string; contacts: Contact[] }[] {
     const groups = new Map<string, Contact[]>();
     for (const contact of this.sortByName(contacts)) {
@@ -26,6 +32,11 @@ export class ContactList {
     return [...groups].map(([letter, members]) => ({ letter, contacts: members }));
   }
 
+  /**
+   * Sorts contacts by name without changing the original list.
+   * @param contacts The contacts to sort.
+   * @returns A sorted copy of the list.
+   */
   private sortByName(contacts: Contact[]): Contact[] {
     return [...contacts].sort((a, b) => a.name.localeCompare(b.name, 'de'));
   }

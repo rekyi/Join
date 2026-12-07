@@ -18,8 +18,10 @@ export class Avatar {
   readonly color = input<string>();
   readonly size = input<AvatarSize>('medium');
 
+  /** Whether the grey placeholder is shown because there is no name. */
   protected readonly isPlaceholder = computed(() => !this.name()?.trim());
 
+  /** The initials of the first and last name in uppercase. */
   protected readonly initials = computed(() => {
     const [first = '', ...rest] = (this.name() ?? '').trim().split(/\s+/);
     return (first.charAt(0) + (rest.at(-1) ?? '').charAt(0)).toUpperCase();
