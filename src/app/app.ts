@@ -1,7 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { LandscapeBlocker } from './layout/landscape-blocker/landscape-blocker';
 import { MainLayout } from './layout/main-layout/main-layout';
-import { SupabaseService } from './core/services/supabase';
 import { Toast } from './shared/components/toast/toast';
 
 @Component({
@@ -10,6 +9,4 @@ import { Toast } from './shared/components/toast/toast';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  dbService = inject(SupabaseService);
-}
+export class App {}

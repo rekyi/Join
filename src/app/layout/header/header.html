@@ -1,10 +1,48 @@
 <header class="header-bar">
   <p class="header-title">Kanban Project Management Tool</p>
-  <img class="header-logo" src="/icons/header_logo.svg" alt="Join logo" />
+  <img
+    class="header-logo"
+    src="/assets/icons/header_logo.svg"
+    alt="Join logo"
+    width="32"
+    height="40"
+  />
   <div class="header-actions">
     <a class="help-link" routerLink="/help" aria-label="Help">
-      <img src="/icons/header_help.svg" alt="" />
+      <img src="/assets/icons/header_help.svg" alt="" width="20" height="20" />
     </a>
-    <button class="initials-button" type="button" aria-label="Open user menu">G</button>
+    <button
+      class="initials-button"
+      type="button"
+      aria-label="Open user menu"
+      [attr.aria-expanded]="isMenuOpen()"
+      (click)="toggleMenu()"
+    >
+      G
+    </button>
+    @if (isMenuOpen()) {
+      <nav
+        class="user-menu"
+        aria-label="User menu"
+        animate.enter="user-menu-enter"
+        animate.leave="user-menu-leave"
+      >
+        <ul class="user-menu-list">
+          <li class="user-menu-help">
+            <a class="user-menu-link" routerLink="/help" (click)="closeMenu()">Help</a>
+          </li>
+          <li>
+            <a class="user-menu-link" routerLink="/legal-notice" (click)="closeMenu()"
+              >Legal Notice</a
+            >
+          </li>
+          <li>
+            <a class="user-menu-link" routerLink="/privacy-policy" (click)="closeMenu()"
+              >Privacy Policy</a
+            >
+          </li>
+        </ul>
+      </nav>
+    }
   </div>
 </header>

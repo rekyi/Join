@@ -1,138 +1,183 @@
-import { Injectable, inject, signal } from '@angular/core';
+﻿import { Injectable, inject, signal } from '@angular/core';
+import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { SupabaseService } from './supabase';
 import { Contact } from '../../shared/models/contact.model';
 import { ToastService } from './toast';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root',
 })
-
 export class ContactService {
-    private supabaseService = inject(SupabaseService).client;
-    private toastService = inject(ToastService);
+  private supabaseService = inject(SupabaseService).client;
+  private toastService = inject(ToastService);
 
-    readonly contacts = signal<Contact[]>([]);
-    readonly isSaving = signal(false);
+  readonly contacts = signal<Contact[]>([]);
+  readonly isSaving = signal(false);
 
-    constructor() {
-        void this.loadContacts();
+  /** Loads all contacts as soon as the service is created. */
+  constructor() {
+    void this.loadContacts();
+  }
+
+  /** Loads all contacts from Supabase and shows an error toast if that fails. */
+  async loadContacts(): Promise<void> {
+    try {
+      this.contacts.set(await this.fetchContacts());
+    } catch {
+      this.showError();
     }
+  }
 
-    async loadContacts(): Promise<void> {
-        try {
-            this.contacts.set(await this.fetchContacts());
-        } catch (error: unknown) {
-            this.showError('Failed to load contacts:', error);
-        }
+  /**
+   * Creates a contact with a random avatar color and adds it to the list.
+   * @param contact The name, email and phone number from the form.
+   * @returns The created contact, or `null` if saving failed.
+   */
+  async createContact(contact: Omit<Contact, 'id' | 'color'>): Promise<Contact | null> {
+    return this.runSaving(async () => {
+      const newContact = { ...this.normalizeContact(contact), color: this.pickAvatarColor() };
+      const created = await this.insertContact(newContact);
+      this.contacts.update((contacts) => [...contacts, created]);
+      this.toastService.showToast('Contact successfully created');
+      return created;
+    }, null);
+  }
+
+  /**
+   * Saves the changes of a contact and replaces it in the list.
+   * @param id The id of the contact to update.
+   * @param changes The new name, email and phone number.
+   * @returns The updated contact, or `null` if saving failed.
+   */
+  async updateContact(id: number, changes: Omit<Contact, 'id' | 'color'>): Promise<Contact | null> {
+    return this.runSaving<Contact | null>(async () => {
+      const updated = await this.saveContactChanges(id, this.normalizeContact(changes));
+      this.contacts.update((contacts) =>
+        contacts.map((contact) => (contact.id === id ? updated : contact)),
+      );
+      this.toastService.showToast('Contact successfully updated');
+      return updated;
+    }, null);
+  }
+
+  /**
+   * Deletes a contact and removes it from the list.
+   * @param id The id of the contact to delete.
+   * @returns `true` if the contact was deleted, otherwise `false`.
+   */
+  async deleteContact(id: number): Promise<boolean> {
+    return this.runSaving<boolean>(async () => {
+      await this.removeContact(id);
+      this.contacts.update((contacts) => contacts.filter((contact) => contact.id !== id));
+      this.toastService.showToast('Contact successfully deleted');
+      return true;
+    }, false);
+  }
+
+  /**
+   * Reads all contacts from Supabase, ordered by name.
+   * @returns The stored contacts.
+   * @throws The Supabase error if the request fails.
+   */
+  private async fetchContacts(): Promise<Contact[]> {
+    const { data, error } = await this.supabaseService.from('contacts').select('*').order('name');
+
+    if (error) throw error;
+    return data ?? [];
+  }
+
+  /**
+   * Inserts a new row into the contacts table.
+   * @param contact The contact without its id.
+   * @returns The stored contact including its id.
+   * @throws The Supabase error if the request fails.
+   */
+  private async insertContact(contact: Omit<Contact, 'id'>): Promise<Contact> {
+    const { data, error } = await this.supabaseService
+      .from('contacts')
+      .insert(contact)
+      .select()
+      .single();
+
+    if (error) throw error;
+    return data;
+  }
+
+  /**
+   * Updates one row of the contacts table.
+   * @param id The id of the contact to update.
+   * @param changes The fields to overwrite.
+   * @returns The stored contact after the update.
+   * @throws The Supabase error if the request fails.
+   */
+  private async saveContactChanges(
+    id: number,
+    changes: Partial<Omit<Contact, 'id'>>,
+  ): Promise<Contact> {
+    const { data, error } = await this.supabaseService
+      .from('contacts')
+      .update(changes)
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (error) throw error;
+    return data;
+  }
+
+  /**
+   * Deletes one row of the contacts table.
+   * @param id The id of the contact to delete.
+   * @throws The Supabase error if the request fails.
+   */
+  private async removeContact(id: number): Promise<void> {
+    const { error } = await this.supabaseService.from('contacts').delete().eq('id', id);
+
+    if (error) throw error;
+  }
+
+  /**
+   * Runs a write operation, sets `isSaving` meanwhile and shows an error toast if it fails.
+   * @param operation The write operation to run.
+   * @param fallback The value to return if the operation fails.
+   * @returns The result of the operation or the fallback.
+   */
+  private async runSaving<T>(operation: () => Promise<T>, fallback: T): Promise<T> {
+    this.isSaving.set(true);
+    try {
+      return await operation();
+    } catch {
+      this.showError();
+      return fallback;
+    } finally {
+      this.isSaving.set(false);
     }
+  }
 
-    async createContact(
-        contact: Omit<Contact, 'id'>,
-    ): Promise<Contact | null> {
-        return this.runSaving(
-            async () => {
-                const created = await this.insertContact(contact);
-                this.contacts.update((contacts) => [...contacts, created]);
-                this.toastService.showToast('Contact successfully created');
-                return created;
-            },
-            null,
-        );
-    }
+  /**
+   * Trims all fields and converts the email to lowercase.
+   * @param contact The contact data from the form.
+   * @returns The cleaned contact data.
+   */
+  private normalizeContact(contact: Omit<Contact, 'id' | 'color'>): Omit<Contact, 'id' | 'color'> {
+    return {
+      name: contact.name.trim(),
+      email: contact.email.trim().toLowerCase(),
+      phone: contact.phone.trim(),
+    };
+  }
 
-    async updateContact(
-        id: number,
-        changes: Partial<Omit<Contact, 'id'>>,
-    ): Promise<void> {
-        return this.runSaving<void>(
-            async () => {
-                const updated = await this.saveContactChanges(id, changes);
-                this.contacts.update((contacts) =>
-                    contacts.map((contact) => contact.id === id ? updated : contact),
-                );
-                this.toastService.showToast('Contact successfully updated');
-            },
-            undefined,
-        );
-    }
+  /**
+   * Picks a random avatar color.
+   * @returns The color as a hex value.
+   */
+  private pickAvatarColor(): string {
+    const index = Math.floor(Math.random() * AVATAR_COLORS.length);
+    return AVATAR_COLORS[index];
+  }
 
-    async deleteContact(id: number): Promise<void> {
-        return this.runSaving<void>(
-            async () => {
-                await this.removeContact(id);
-                this.contacts.update((contacts) =>
-                    contacts.filter((contact) => contact.id !== id),
-                );
-                this.toastService.showToast('Contact successfully deleted');
-            },
-            undefined,
-        );
-    }
-
-    private async fetchContacts(): Promise<Contact[]> {
-        const { data, error } = await this.supabaseService
-            .from('contacts')
-            .select('*')
-            .order('name');
-
-        if (error) throw error;
-        return data ?? [];
-    }
-
-    private async insertContact(
-        contact: Omit<Contact, 'id'>,
-    ): Promise<Contact> {
-        const { data, error } = await this.supabaseService
-            .from('contacts')
-            .insert(contact)
-            .select()
-            .single();
-
-        if (error) throw error;
-        return data;
-    }
-
-    private async saveContactChanges(
-        id: number,
-        changes: Partial<Omit<Contact, 'id'>>,
-    ): Promise<Contact> {
-        const { data, error } = await this.supabaseService
-            .from('contacts')
-            .update(changes)
-            .eq('id', id)
-            .select()
-            .single();
-
-        if (error) throw error;
-        return data;
-    }
-
-    private async removeContact(id: number): Promise<void> {
-        const { error } = await this.supabaseService
-            .from('contacts')
-            .delete()
-            .eq('id', id);
-
-        if (error) throw error;
-    }
-
-    private async runSaving<T>(
-        operation: () => Promise<T>,
-        fallback: T,
-    ): Promise<T> {
-        this.isSaving.set(true);
-        try {
-            return await operation();
-        } catch (error: unknown) {
-            this.showError('Contact operation failed:', error);
-            return fallback;
-        } finally {
-            this.isSaving.set(false);
-        }
-    }
-
-    private showError(message: string, error: unknown): void {
-        console.error(message, error);
-        this.toastService.showToast('Something went wrong. Please try again.');
-    }
+  /** Shows the general error toast. */
+  private showError(): void {
+    this.toastService.showToast('Something went wrong. Please try again.');
+  }
 }
