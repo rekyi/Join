@@ -19,11 +19,16 @@ export class ContactDetail {
 
   protected readonly isMenuOpen = signal(false);
 
+  /**
+   * Opens or closes the mobile options menu.
+   * @param event The click event, stopped so that the document click does not close the menu again.
+   */
   protected toggleMenu(event: MouseEvent): void {
     event.stopPropagation();
     this.isMenuOpen.update((isOpen) => !isOpen);
   }
 
+  /** Closes the mobile options menu. */
   protected closeMenu(): void {
     this.isMenuOpen.set(false);
   }

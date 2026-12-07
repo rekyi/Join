@@ -45,6 +45,7 @@ export class ContactForm {
     phone: ['', [requiredTrimmed, contactPhoneValidator]],
   });
 
+  /** Fills or clears the form whenever the `contact` input changes. */
   private readonly resetFormWhenContactChanges = effect(() => {
     const contact = this.contact();
 
@@ -57,6 +58,10 @@ export class ContactForm {
     this.errors.set(NO_ERRORS);
   });
 
+  /**
+   * Updates the error message of a field. Runs on blur, so messages never change while typing.
+   * @param field The name of the form field.
+   */
   protected updateError(field: 'name' | 'email' | 'phone'): void {
     const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
     const message = errorKey ? ERROR_MESSAGES[errorKey] : '';
@@ -64,6 +69,7 @@ export class ContactForm {
     this.errors.update((errors) => ({ ...errors, [field]: message }));
   }
 
+  /** Saves the form if it is valid and emits the saved contact. */
   protected async save(): Promise<void> {
     if (this.form.invalid) {
       return;
@@ -77,6 +83,10 @@ export class ContactForm {
     }
   }
 
+  /**
+   * Collects the emails of all other contacts.
+   * @returns The emails in lowercase, without the email of the edited contact.
+   */
   private getTakenEmails(): string[] {
     const currentId = this.contact()?.id;
 
@@ -86,6 +96,10 @@ export class ContactForm {
       .map((contact) => contact.email.toLowerCase());
   }
 
+  /**
+   * Updates the edited contact or creates a new one.
+   * @returns The saved contact, or `null` if saving failed.
+   */
   private saveContact(): Promise<Contact | null> {
     const values = this.form.getRawValue();
     const currentContact = this.contact();
@@ -95,6 +109,7 @@ export class ContactForm {
       : this.contactService.createContact(values);
   }
 
+  /** Deletes the edited contact and emits `deleted` on success. */
   protected async delete(): Promise<void> {
     const currentContact = this.contact();
 
