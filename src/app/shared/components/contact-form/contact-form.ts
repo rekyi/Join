@@ -11,6 +11,7 @@ import {
 import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
 import { FormError } from '../form-error/form-error';
+import { ERROR_MESSAGES } from './contact-form.data';
 
 @Component({
   imports: [ReactiveFormsModule, Avatar, Button, FormError],
@@ -53,28 +54,10 @@ export class ContactForm {
 
   protected fieldError(field: 'name' | 'email' | 'phone'): string {
     const control = this.form.controls[field];
+    const isErrorVisible = this.submitted() || control.touched;
+    const [errorKey] = Object.keys(control.errors ?? {});
 
-    if (!this.submitted() && !control.touched) {
-      return '';
-    }
-
-    if (control.hasError('required')) {
-      return 'This field is required.';
-    }
-
-    if (control.hasError('nameFormat')) {
-      return 'Enter first and last name without numbers.';
-    }
-
-    if (control.hasError('emailFormat')) {
-      return 'Enter a valid email address.';
-    }
-
-    if (control.hasError('phoneFormat')) {
-      return 'Use digits, with an optional + at the beginning.';
-    }
-
-    return '';
+    return isErrorVisible && errorKey ? ERROR_MESSAGES[errorKey] : '';
   }
 
   protected async save(): Promise<void> {
@@ -85,16 +68,20 @@ export class ContactForm {
       return;
     }
 
+    const savedContact = await this.saveContact();
+
+    if (savedContact) {
+      this.saved.emit(savedContact);
+    }
+  }
+
+  private saveContact(): Promise<Contact | null> {
     const values = this.form.getRawValue();
     const currentContact = this.contact();
 
-    const result = currentContact
-      ? await this.contactService.updateContact(currentContact.id, values)
-      : await this.contactService.createContact(values);
-
-    if (result) {
-      this.saved.emit(result);
-    }
+    return currentContact
+      ? this.contactService.updateContact(currentContact.id, values)
+      : this.contactService.createContact(values);
   }
 
   protected async delete(): Promise<void> {
