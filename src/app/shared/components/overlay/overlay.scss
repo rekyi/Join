@@ -105,12 +105,27 @@
   padding: 3rem 3rem 3rem clamp(3rem, 8.41vw - 2.38rem, 5.1875rem);
 }
 
+@keyframes slide-up {
+  from {
+    transform: translateY(100dvh);
+  }
+}
+
 @include below-desktop {
+  :host {
+    overflow: hidden;
+  }
+
   .dialog {
     grid-template-columns: minmax(0, 1fr);
     width: min(24.75rem, 100%);
     min-height: 0;
     box-shadow: var(--shadow-footer);
+    animation: slide-up 300ms ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 
   .brand-panel {
