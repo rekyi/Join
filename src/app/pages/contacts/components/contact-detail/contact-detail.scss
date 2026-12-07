@@ -129,6 +129,7 @@
 }
 
 .info-list {
+  padding-bottom: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.375rem;
@@ -145,7 +146,6 @@
 }
 
 .info-link {
-  padding-bottom: 2rem;
   overflow-wrap: anywhere;
 
   color: inherit;
