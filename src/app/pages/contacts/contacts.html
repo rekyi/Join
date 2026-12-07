@@ -19,7 +19,7 @@
         aria-label="Back to contact list"
         (click)="selectedId.set(undefined)"
       >
-        <img src="/icons/shared_arrow_back.svg" alt="" width="32" height="32" />
+        <img src="/assets/icons/shared_arrow_back.svg" alt="" width="32" height="32" />
       </button>
     }
 
@@ -36,7 +36,16 @@
 </div>
 
 @if (isOverlayOpen()) {
-  <app-overlay (closed)="isOverlayOpen.set(false)">
-    <app-contact-form (closed)="isOverlayOpen.set(false)" />
+  <app-overlay
+    [title]="overlayTitle()"
+    [subtitle]="editedContact() ? '' : 'Tasks are better with a team!'"
+    (closed)="isOverlayOpen.set(false)"
+  >
+    <app-contact-form
+      [contact]="editedContact()"
+      (saved)="handleSaved($event)"
+      (deleted)="selectedId.set(undefined); isOverlayOpen.set(false)"
+      (closed)="isOverlayOpen.set(false)"
+    />
   </app-overlay>
 }

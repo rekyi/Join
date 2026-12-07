@@ -19,8 +19,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
-    expect(
-      fixture.nativeElement.querySelector('app-main-layout'),
-    ).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-main-layout')).not.toBeNull();
   });
 });
