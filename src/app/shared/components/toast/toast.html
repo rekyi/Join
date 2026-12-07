@@ -1,5 +1,11 @@
 @if (toastService.message()) {
-  <div class="toast" role="status" aria-live="polite">
+  <div
+    class="toast"
+    role="status"
+    aria-live="polite"
+    animate.enter="toast-enter"
+    animate.leave="toast-leave"
+  >
     {{ toastService.message() }}
   </div>
 }
