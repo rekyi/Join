@@ -24,7 +24,7 @@ export class Overlay {
   private wasPressedOnBackdrop = false;
 
   constructor() {
-    afterNextRender(() => this.dialog().nativeElement.focus());
+    afterNextRender(() => this.dialog().nativeElement.focus({ preventScroll: true }));
   }
 
   protected rememberBackdropPress(event: MouseEvent): void {
