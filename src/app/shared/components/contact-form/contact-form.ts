@@ -59,7 +59,7 @@ export class ContactForm {
   });
 
   /**
-   * Updates the error message of a field. Runs on blur, so messages never change while typing.
+   * Updates the error message of a field. Runs on blur, so new messages never appear while typing.
    * @param field The name of the form field.
    */
   protected updateError(field: 'name' | 'email' | 'phone'): void {
@@ -67,6 +67,14 @@ export class ContactForm {
     const message = errorKey ? ERROR_MESSAGES[errorKey] : '';
 
     this.errors.update((errors) => ({ ...errors, [field]: message }));
+  }
+
+  /**
+   * Removes the error message of a field as soon as the field is valid.
+   * @param field The name of the form field.
+   */
+  protected clearError(field: 'name' | 'email' | 'phone'): void {
+    if (this.form.controls[field].valid) this.updateError(field);
   }
 
   /** Saves the form if it is valid and emits the saved contact. */
