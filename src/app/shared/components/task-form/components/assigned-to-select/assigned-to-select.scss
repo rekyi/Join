@@ -1,0 +1,198 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: var(--font-size-l);
+  color: var(--color-primary);
+}
+
+.select {
+  position: relative;
+  height: 3rem;
+}
+
+.box {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  border-radius: var(--element-radius-m);
+
+  background-color: var(--color-white);
+
+  &.is-open {
+    z-index: 1;
+    box-shadow: var(--shadow-form);
+  }
+}
+
+.field {
+  height: 3rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--element-radius-m);
+
+  background-color: var(--color-white);
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  transition: border-color var(--transition);
+
+  @include hover {
+    border-color: var(--color-grey-200);
+  }
+
+  &.is-open,
+  &:focus-within {
+    border-color: var(--color-accent-dark);
+  }
+}
+
+.search {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+  text-overflow: ellipsis;
+  background-color: transparent;
+
+  flex-grow: 1;
+
+  &::placeholder {
+    color: var(--color-black);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: unset;
+  }
+}
+
+.arrow {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+
+  background-color: transparent;
+
+  display: flex;
+  flex-shrink: 0;
+
+  @include focus-ring;
+}
+
+.arrow img {
+  object-fit: none;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  flex-grow: 1;
+}
+
+.list {
+  max-height: 18.5rem;
+  padding-bottom: 0.5rem;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-grey-500) transparent;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.option {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.4375rem 1rem;
+  border-radius: var(--element-radius-m);
+
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+  text-align: left;
+  background-color: transparent;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1rem;
+
+  @include hover {
+    background-color: var(--color-bg-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+
+  &.is-selected {
+    color: var(--color-white);
+    background-color: var(--color-primary);
+
+    @include hover {
+      background-color: var(--color-primary-dark);
+    }
+  }
+}
+
+.assigned {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.assigned li {
+  display: flex;
+}
+
+.more {
+  width: 2.625rem;
+  height: 2.625rem;
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+
+  font-size: var(--font-size-m);
+  color: var(--color-white);
+  background-color: var(--color-grey-700);
+
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0.25rem;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--element-radius-xs);
+
+  flex-shrink: 0;
+
+  &.is-checked {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: unset;
+    border-radius: 0;
+
+    background-color: var(--color-white);
+    mask: url('/assets/icons/shared_checkbox_checked.svg') center / contain no-repeat;
+  }
+}
