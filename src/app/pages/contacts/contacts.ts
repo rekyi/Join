@@ -23,29 +23,44 @@ export class Contacts {
 
   protected readonly editedContact = signal<Contact | undefined>(undefined);
 
+  /** The contact shown in the detail view, if one is selected. */
   protected readonly selectedContact = computed(() =>
     this.contacts().find((contact) => contact.id === this.selectedId()),
   );
 
+  /** The overlay title, depending on whether a contact is added or edited. */
   protected readonly overlayTitle = computed(() =>
     this.editedContact() ? 'Edit contact' : 'Add contact',
   );
 
+  /** Opens the overlay with an empty form. */
   protected openAddOverlay(): void {
     this.editedContact.set(undefined);
     this.isOverlayOpen.set(true);
   }
 
+  /**
+   * Opens the overlay with the data of an existing contact.
+   * @param contact The contact to edit.
+   */
   protected openEditOverlay(contact: Contact): void {
     this.editedContact.set(contact);
     this.isOverlayOpen.set(true);
   }
 
+  /**
+   * Selects the saved contact and closes the overlay.
+   * @param contact The created or updated contact.
+   */
   protected handleSaved(contact: Contact): void {
     this.selectedId.set(contact.id);
     this.isOverlayOpen.set(false);
   }
 
+  /**
+   * Deletes a contact and clears the selection if that contact was open.
+   * @param id The id of the contact to delete.
+   */
   protected async deleteContact(id: number): Promise<void> {
     const wasDeleted = await this.contactService.deleteContact(id);
 
