@@ -8,15 +8,17 @@
         <input
           id="name"
           type="text"
+          name="name"
           formControlName="name"
           autocomplete="name"
           placeholder="Name"
-          [attr.aria-invalid]="!!fieldError('name')"
+          [attr.aria-invalid]="!!errors().name"
           aria-describedby="name-error"
+          (blur)="updateError('name')"
         />
         <span class="input-icon person-icon"></span>
       </div>
-      <app-form-error id="name-error" [message]="fieldError('name')" />
+      <app-form-error id="name-error" [message]="errors().name" />
     </div>
 
     <div class="form-field">
@@ -25,15 +27,17 @@
         <input
           id="email"
           type="email"
+          name="email"
           formControlName="email"
           autocomplete="email"
           placeholder="Email"
-          [attr.aria-invalid]="!!fieldError('email')"
+          [attr.aria-invalid]="!!errors().email"
           aria-describedby="email-error"
+          (blur)="updateError('email')"
         />
         <span class="input-icon mail-icon"></span>
       </div>
-      <app-form-error id="email-error" [message]="fieldError('email')" />
+      <app-form-error id="email-error" [message]="errors().email" />
     </div>
 
     <div class="form-field">
@@ -42,15 +46,17 @@
         <input
           id="phone"
           type="tel"
+          name="phone"
           formControlName="phone"
           autocomplete="tel"
           placeholder="Phone"
-          [attr.aria-invalid]="!!fieldError('phone')"
+          [attr.aria-invalid]="!!errors().phone"
           aria-describedby="phone-error"
+          (blur)="updateError('phone')"
         />
         <span class="input-icon phone-icon"></span>
       </div>
-      <app-form-error id="phone-error" [message]="fieldError('phone')" />
+      <app-form-error id="phone-error" [message]="errors().phone" />
     </div>
   </div>
 
@@ -78,7 +84,7 @@
       </button>
     }
 
-    <button appButton type="submit" [disabled]="isSaving()">
+    <button appButton type="submit" [disabled]="form.invalid || isSaving()">
       {{ contact() ? 'Save' : 'Create contact' }}
       <span class="button-icon check-icon"></span>
     </button>

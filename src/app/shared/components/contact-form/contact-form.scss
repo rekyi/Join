@@ -56,6 +56,12 @@
   &[aria-invalid='true'] {
     border-color: var(--color-error);
   }
+
+  &:-webkit-autofill {
+    box-shadow: inset 0 0 0 4rem var(--color-white);
+    -webkit-text-fill-color: var(--color-black);
+    filter: none;
+  }
 }
 
 .input-icon,
