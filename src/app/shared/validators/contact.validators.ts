@@ -1,4 +1,4 @@
-import { AbstractControl, ValidationErrors } from '@angular/forms';
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 const EMAIL_PATTERN = /^[^\s@.]+(\.[^\s@.]+)*@([^\s@.]+\.)+[a-z]{2,}$/i;
 
@@ -34,4 +34,12 @@ export function contactEmailValidator(control: AbstractControl): ValidationError
   const email = getText(control);
 
   return !email || EMAIL_PATTERN.test(email) ? null : { emailFormat: true };
+}
+
+export function uniqueEmailValidator(getTakenEmails: () => string[]): ValidatorFn {
+  return (control) => {
+    const email = getText(control).trim().toLowerCase();
+
+    return getTakenEmails().includes(email) ? { emailTaken: true } : null;
+  };
 }

@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ContactService } from '../../../core/services/contact.service';
 import { Contact } from '../../models/contact.model';
@@ -7,6 +7,7 @@ import {
   contactPhoneValidator,
   fullNameValidator,
   requiredTrimmed,
+  uniqueEmailValidator,
 } from '../../validators/contact.validators';
 import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
@@ -33,7 +34,14 @@ export class ContactForm {
 
   protected readonly form = this.formBuilder.group({
     name: ['', [requiredTrimmed, fullNameValidator]],
-    email: ['', [requiredTrimmed, contactEmailValidator]],
+    email: [
+      '',
+      [
+        requiredTrimmed,
+        contactEmailValidator,
+        uniqueEmailValidator(() => untracked(() => this.getTakenEmails())),
+      ],
+    ],
     phone: ['', [requiredTrimmed, contactPhoneValidator]],
   });
 
@@ -67,6 +75,15 @@ export class ContactForm {
     if (savedContact) {
       this.saved.emit(savedContact);
     }
+  }
+
+  private getTakenEmails(): string[] {
+    const currentId = this.contact()?.id;
+
+    return this.contactService
+      .contacts()
+      .filter((contact) => contact.id !== currentId)
+      .map((contact) => contact.email.toLowerCase());
   }
 
   private saveContact(): Promise<Contact | null> {
