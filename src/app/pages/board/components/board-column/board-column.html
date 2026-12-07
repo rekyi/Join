@@ -1,1 +1,22 @@
-<p>board-column works!</p>
+<div class="column-header">
+  <h2>{{ column().label }}</h2>
+
+  @if (column().value !== 'done') {
+    <button
+      class="add-button"
+      type="button"
+      [attr.aria-label]="'Add task to ' + column().label"
+      (click)="addRequested.emit()"
+    ></button>
+  }
+</div>
+
+<ul class="card-list">
+  @for (task of tasks(); track task.id) {
+    <li class="card-item">
+      <app-task-card />
+    </li>
+  } @empty {
+    <li class="empty-hint">No tasks {{ column().label }}</li>
+  }
+</ul>

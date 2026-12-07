@@ -1,0 +1,157 @@
+@use 'mixins' as *;
+
+:host {
+  height: 100%;
+
+  display: block;
+
+  @include below-desktop {
+    height: auto;
+  }
+}
+
+.content {
+  max-width: 75.5rem;
+  height: 100%;
+  padding: 5rem clamp(1rem, 11.54vw - 6.385rem, 4rem) 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+
+  @include below-desktop {
+    max-width: none;
+    height: auto;
+    padding: 3rem 1rem 2rem;
+
+    gap: 1.5rem;
+  }
+}
+
+.board-header {
+  min-height: 5rem;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2rem;
+
+  @include below-desktop {
+    min-height: 0;
+
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2.5rem 1rem;
+  }
+}
+
+.board-header h1 {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+
+  flex-grow: 1;
+
+  @include below-desktop {
+    flex-grow: 0;
+  }
+}
+
+.search {
+  position: relative;
+  width: 19.5rem;
+  height: 3rem;
+  padding-left: 1rem;
+  border: 1px solid var(--color-grey-700);
+  border-radius: var(--element-radius-m);
+
+  background-color: var(--color-white);
+
+  display: flex;
+  align-items: center;
+
+  cursor: text;
+  transition: border-color var(--transition);
+
+  @include hover {
+    border-color: var(--color-grey-200);
+  }
+
+  &:focus-within {
+    border-color: var(--color-accent-dark);
+  }
+
+  @include below-desktop {
+    width: 100%;
+
+    order: 1;
+  }
+}
+
+.search-input {
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+  text-overflow: ellipsis;
+  background-color: transparent;
+
+  flex-grow: 1;
+
+  &::placeholder {
+    color: var(--color-grey-700);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: unset;
+  }
+}
+
+.search-icon {
+  height: 2rem;
+  padding-inline: 1.4375rem;
+  border-left: 1px solid var(--color-grey-700);
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+:host .add-button {
+  width: 10rem;
+  height: 3rem;
+  padding: 0;
+
+  white-space: nowrap;
+
+  flex-shrink: 0;
+
+  @include below-desktop {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.add-button-label {
+  @include below-desktop {
+    display: none;
+  }
+}
+
+.columns {
+  min-height: 0;
+
+  display: grid;
+  flex-grow: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(1rem, 1.92vw - 0.23rem, 1.5rem);
+
+  @include below-desktop {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 1.625rem;
+  }
+}
