@@ -11,7 +11,7 @@ import {
 import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
 import { FormError } from '../form-error/form-error';
-import { ERROR_MESSAGES } from './contact-form.data';
+import { ERROR_MESSAGES, NO_ERRORS } from './contact-form.data';
 
 @Component({
   imports: [ReactiveFormsModule, Avatar, Button, FormError],
@@ -29,16 +29,13 @@ export class ContactForm {
   readonly closed = output<void>();
 
   protected readonly isSaving = this.contactService.isSaving;
-  protected readonly submitted = signal(false);
+  protected readonly errors = signal(NO_ERRORS);
 
-  protected readonly form = this.formBuilder.group(
-    {
-      name: ['', [requiredTrimmed, fullNameValidator]],
-      email: ['', [requiredTrimmed, contactEmailValidator]],
-      phone: ['', [requiredTrimmed, contactPhoneValidator]],
-    },
-    { updateOn: 'blur' },
-  );
+  protected readonly form = this.formBuilder.group({
+    name: ['', [requiredTrimmed, fullNameValidator]],
+    email: ['', [requiredTrimmed, contactEmailValidator]],
+    phone: ['', [requiredTrimmed, contactPhoneValidator]],
+  });
 
   private readonly resetFormWhenContactChanges = effect(() => {
     const contact = this.contact();
@@ -49,25 +46,22 @@ export class ContactForm {
       phone: contact?.phone ?? '',
     });
 
-    this.submitted.set(false);
+    this.errors.set(NO_ERRORS);
   });
 
-  protected fieldError(field: 'name' | 'email' | 'phone'): string {
-    const control = this.form.controls[field];
-    const isErrorVisible = this.submitted() || control.touched;
-    const [errorKey] = Object.keys(control.errors ?? {});
+  protected updateError(field: 'name' | 'email' | 'phone'): void {
+    const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
+    const message = errorKey ? ERROR_MESSAGES[errorKey] : '';
 
-    return isErrorVisible && errorKey ? ERROR_MESSAGES[errorKey] : '';
+    this.errors.update((errors) => ({ ...errors, [field]: message }));
   }
 
   protected async save(): Promise<void> {
-    this.submitted.set(true);
-
     if (this.form.invalid) {
-      this.form.markAllAsTouched();
       return;
     }
 
+    this.errors.set(NO_ERRORS);
     const savedContact = await this.saveContact();
 
     if (savedContact) {
