@@ -152,3 +152,37 @@
     padding: 0 1rem 3.875rem;
   }
 }
+
+.plain {
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  box-shadow: var(--shadow-soft);
+
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.plain .close-button {
+  right: 2.5rem;
+
+  color: var(--color-primary);
+
+  @include hover {
+    background-color: var(--color-bg-hover);
+  }
+
+  @include below-desktop {
+    top: 2rem;
+    right: 1.5rem;
+  }
+}
+
+.plain .form-panel {
+  padding: 3rem 2.5rem;
+
+  display: block;
+
+  @include below-desktop {
+    padding: 2rem 1.5rem;
+  }
+}

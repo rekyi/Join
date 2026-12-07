@@ -1,9 +1,10 @@
 import { Component, ElementRef, afterNextRender, input, output, viewChild } from '@angular/core';
 
-let nextOverlayId = 0;
+export type OverlayVariant = 'contact' | 'plain';
 
 @Component({
   host: {
+    '[attr.title]': 'null',
     '(mousedown)': 'rememberBackdropPress($event)',
     '(click)': 'closeOnBackdropClick($event)',
     '(document:keydown.escape)': 'closed.emit()',
@@ -16,9 +17,8 @@ let nextOverlayId = 0;
 export class Overlay {
   readonly title = input.required<string>();
   readonly subtitle = input<string>();
+  readonly variant = input<OverlayVariant>('contact');
   readonly closed = output<void>();
-
-  protected readonly titleId = `overlay-title-${nextOverlayId++}`;
 
   private readonly dialog = viewChild.required<ElementRef<HTMLElement>>('dialog');
   private wasPressedOnBackdrop = false;
