@@ -1,1 +1,41 @@
-<p>task-form works!</p>
+<form class="task-form" [formGroup]="form" novalidate>
+  <div class="form-field">
+    <label class="form-label" for="task-title">Title<span class="required-mark">*</span></label>
+    <input
+      class="form-input"
+      id="task-title"
+      type="text"
+      name="title"
+      formControlName="title"
+      autocomplete="off"
+      placeholder="Enter a title"
+    />
+  </div>
+
+  <div class="form-field">
+    <label class="form-label" for="task-description">Description</label>
+    <textarea
+      class="form-input form-textarea"
+      id="task-description"
+      name="description"
+      formControlName="description"
+      autocomplete="off"
+      placeholder="Enter a Description"
+    ></textarea>
+  </div>
+
+  <div class="form-field">
+    <label class="form-label" for="task-due-date"
+      >Due date<span class="required-mark">*</span></label
+    >
+    <input
+      class="form-input"
+      id="task-due-date"
+      type="text"
+      name="dueDate"
+      formControlName="dueDate"
+      autocomplete="off"
+      placeholder="dd/mm/yyyy"
+    />
+  </div>
+</form>
