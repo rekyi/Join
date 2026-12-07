@@ -14,6 +14,7 @@
           placeholder="Name"
           [attr.aria-invalid]="!!errors().name"
           aria-describedby="name-error"
+          (input)="clearError('name')"
           (blur)="updateError('name')"
         />
         <span class="input-icon person-icon"></span>
@@ -33,6 +34,7 @@
           placeholder="Email"
           [attr.aria-invalid]="!!errors().email"
           aria-describedby="email-error"
+          (input)="clearError('email')"
           (blur)="updateError('email')"
         />
         <span class="input-icon mail-icon"></span>
@@ -52,6 +54,7 @@
           placeholder="Phone"
           [attr.aria-invalid]="!!errors().phone"
           aria-describedby="phone-error"
+          (input)="clearError('phone')"
           (blur)="updateError('phone')"
         />
         <span class="input-icon phone-icon"></span>
