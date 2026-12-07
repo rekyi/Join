@@ -1,0 +1,59 @@
+@use 'mixins' as *;
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-size: var(--font-size-l);
+  color: var(--color-primary);
+}
+
+.required-mark {
+  color: var(--color-error);
+}
+
+.form-input {
+  width: 100%;
+  height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--element-radius-m);
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+  background-color: var(--color-white);
+
+  &::placeholder {
+    color: var(--color-grey-700);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-accent-dark);
+  }
+
+  &:-webkit-autofill {
+    box-shadow: inset 0 0 0 4rem var(--color-white);
+    -webkit-text-fill-color: var(--color-black);
+    filter: none;
+  }
+}
+
+.form-textarea {
+  height: 7.5rem;
+  resize: vertical;
+}
+
+@include below-desktop {
+  .form-input {
+    font-size: var(--font-size-m);
+  }
+}
