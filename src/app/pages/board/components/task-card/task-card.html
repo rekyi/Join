@@ -1,1 +1,42 @@
-<p>task-card works!</p>
+<span class="category" [class.is-technical]="task().category === 'technical-task'">
+  {{ categoryLabel() }}
+</span>
+
+<div class="text">
+  <h3>{{ task().title }}</h3>
+
+  @if (task().description) {
+    <p class="description">{{ task().description }}</p>
+  }
+</div>
+
+@if (task().subtasks.length > 0) {
+  <div class="progress">
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="(doneCount() / task().subtasks.length) * 100"
+      ></div>
+    </div>
+    <span>{{ doneCount() }}/{{ task().subtasks.length }} Subtasks</span>
+    <span class="progress-tooltip" aria-hidden="true">
+      {{ doneCount() }} of {{ task().subtasks.length }} subtasks done
+    </span>
+  </div>
+}
+
+<div class="card-footer">
+  <div class="avatars">
+    @for (contact of assignedContacts(); track contact.id) {
+      <app-avatar class="avatar" size="small" [name]="contact.name" [color]="contact.color" />
+    }
+  </div>
+
+  <img
+    class="priority"
+    width="32"
+    height="32"
+    [src]="'/assets/icons/shared_prio_' + task().priority + '.svg'"
+    [alt]="'Priority ' + task().priority"
+  />
+</div>
