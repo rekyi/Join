@@ -121,7 +121,7 @@
     width: min(24.75rem, 100%);
     min-height: 0;
     box-shadow: var(--shadow-footer);
-    animation: slide-up 300ms ease-out;
+    animation: slide-up 500ms ease-out;
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;
