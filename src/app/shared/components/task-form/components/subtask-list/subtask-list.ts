@@ -13,6 +13,7 @@ import { Subtask } from '../../../../models/subtask.model';
 export class SubtaskList {
   readonly control = input.required<FormControl<Subtask[]>>();
   protected readonly draft = signal('');
+  /** The subtasks stored in the form control. */
   protected readonly subtasks = toSignal(
     toObservable(this.control).pipe(
       switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
@@ -20,11 +21,16 @@ export class SubtaskList {
     { initialValue: [] },
   );
 
+  /**
+   * Adds the subtask on Enter without submitting the task form.
+   * @param event The keydown event.
+   */
   protected handleEnter(event: Event): void {
     event.preventDefault();
     this.addSubtask();
   }
 
+  /** Adds the typed text as a new subtask and clears the field. */
   protected addSubtask(): void {
     const title = this.draft().trim();
     if (!title) {
@@ -35,6 +41,7 @@ export class SubtaskList {
     this.clearDraft();
   }
 
+  /** Clears the input field. */
   protected clearDraft(): void {
     this.draft.set('');
   }
