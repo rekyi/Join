@@ -24,7 +24,9 @@
     <div class="info-item">
       <dt class="info-label">Email</dt>
       <dd>
-        <a class="info-link email-link" [href]="'mailto:' + contact().email">{{ contact().email }}</a>
+        <a class="info-link email-link" [href]="'mailto:' + contact().email">{{
+          contact().email
+        }}</a>
       </dd>
     </div>
 
@@ -45,7 +47,7 @@
     [attr.aria-expanded]="isMenuOpen()"
     (click)="toggleMenu($event)"
   >
-    <img src="/icons/contact_detail_options.svg" alt="" width="32" height="32" />
+    <img src="/assets/icons/contact_detail_options.svg" alt="" width="32" height="32" />
   </button>
 
   @if (isMenuOpen()) {

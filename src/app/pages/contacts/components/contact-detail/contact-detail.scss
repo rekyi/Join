@@ -95,11 +95,11 @@
 }
 
 .edit-icon {
-  mask-image: url('/icons/shared_edit.svg');
+  mask-image: url('/assets/icons/shared_edit.svg');
 }
 
 .delete-icon {
-  mask-image: url('/icons/shared_delete.svg');
+  mask-image: url('/assets/icons/shared_delete.svg');
 }
 
 .action-label {
@@ -129,6 +129,7 @@
 }
 
 .info-list {
+  padding-bottom: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.375rem;

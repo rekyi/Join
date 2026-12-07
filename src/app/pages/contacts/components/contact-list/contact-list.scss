@@ -3,9 +3,9 @@
 :host {
   width: 26.5rem;
   height: 100%;
-  padding-top: 2rem;
   padding-left: 1.5rem;
   overflow-y: auto;
+  scroll-padding-top: 6.5rem;
   scrollbar-width: thin;
 
   background-color: var(--color-white);
@@ -18,8 +18,22 @@
   @include below-desktop {
     width: 100%;
     padding: 1.5rem clamp(1rem, 9vw, 2.375rem) 6rem;
+    scroll-padding-top: 0;
 
     box-shadow: none;
+  }
+}
+
+.add-bar {
+  position: sticky;
+  top: 0;
+  margin-bottom: -1rem;
+  padding-block: 2rem 1rem;
+
+  background-color: var(--color-white);
+
+  @include below-desktop {
+    display: contents;
   }
 }
 

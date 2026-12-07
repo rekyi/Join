@@ -13,6 +13,7 @@ export class TextPage {
 
   private readonly location = inject(Location);
 
+  /** Goes back to the previous page. */
   protected navigateBack(): void {
     this.location.back();
   }

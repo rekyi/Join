@@ -27,6 +27,7 @@ $initials-border: 0.1875rem;
 }
 
 .header-actions {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -61,7 +62,67 @@ $initials-border: 0.1875rem;
   @include focus-ring;
 }
 
+.user-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 2;
+  padding: 0.625rem;
+  border-radius: var(--element-radius-xl) 0 var(--element-radius-xl) var(--element-radius-xl);
+  background-color: var(--color-primary);
+  box-shadow: var(--shadow-button);
+}
+
+.user-menu-enter {
+  animation: slide-in-right 200ms ease-out;
+}
+
+.user-menu-leave {
+  animation: slide-in-right 200ms ease-in reverse;
+}
+
+.user-menu-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--element-radius-s);
+  font-size: var(--font-size-m);
+  white-space: nowrap;
+  color: var(--color-grey-200);
+  transition: background-color var(--transition);
+
+  @include hover {
+    background-color: var(--color-primary-hover);
+  }
+
+  @include focus-ring;
+}
+
+.user-menu-help {
+  display: none;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(calc(100% + 1rem));
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-menu-enter,
+  .user-menu-leave {
+    animation: none;
+  }
+}
+
 @include below-desktop {
+  .user-menu-help {
+    display: block;
+  }
+
   .header-bar {
     height: var(--header-height-mobile);
     padding: 0 1rem;
