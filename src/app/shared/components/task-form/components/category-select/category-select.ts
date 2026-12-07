@@ -22,6 +22,7 @@ export class CategorySelect {
   protected readonly categories = CATEGORIES;
   protected readonly isOpen = signal(false);
 
+  /** The value and error state of the form control. */
   private readonly controlState = toSignal(
     toObservable(this.control).pipe(
       switchMap((control) =>
@@ -37,10 +38,15 @@ export class CategorySelect {
   protected readonly selectedValue = computed(() => this.controlState().value);
   protected readonly hasError = computed(() => this.controlState().hasError);
 
+  /** The label of the selected category, if there is one. */
   protected readonly selectedLabel = computed(
     () => CATEGORIES.find((category) => category.value === this.selectedValue())?.label,
   );
 
+  /**
+   * Closes the list when the click target lies outside the component.
+   * @param event The document click event.
+   */
   protected handleDocumentClick(event: MouseEvent): void {
     if (!this.isOpen() || this.elementRef.nativeElement.contains(event.target as Node)) {
       return;
@@ -48,6 +54,7 @@ export class CategorySelect {
     this.closeList();
   }
 
+  /** Opens or closes the category list. */
   protected toggleList(): void {
     if (this.isOpen()) {
       this.closeList();
@@ -56,12 +63,17 @@ export class CategorySelect {
     this.isOpen.set(true);
   }
 
+  /**
+   * Stores the category in the form control and closes the list.
+   * @param value The selected category.
+   */
   protected selectCategory(value: TaskCategory): void {
     this.control().setValue(value);
     this.control().markAsDirty();
     this.closeList();
   }
 
+  /** Closes the list and marks the control as touched, so that errors become visible. */
   private closeList(): void {
     this.isOpen.set(false);
     this.control().markAsTouched();

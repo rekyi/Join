@@ -16,7 +16,11 @@
       <span class="value">{{ selectedLabel() ?? 'Select task category' }}</span>
       <img
         class="arrow"
-        [src]="isOpen() ? '/icons/task_form_arrow_up.svg' : '/icons/task_form_arrow_down.svg'"
+        [src]="
+          isOpen()
+            ? '/assets/icons/task_form_arrow_up.svg'
+            : '/assets/icons/task_form_arrow_down.svg'
+        "
         width="24"
         height="24"
         alt=""
