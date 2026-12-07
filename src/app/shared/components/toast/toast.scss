@@ -9,6 +9,7 @@
   @include below-desktop {
     bottom: calc(var(--footer-height) + 6.5rem);
     left: 50%;
+    width: max-content;
     transform: translateX(-50%);
   }
 }
@@ -27,5 +28,28 @@
     max-width: calc(100vw - 2rem);
 
     text-align: center;
+  }
+}
+
+.toast-enter {
+  animation: toast-slide 400ms ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.toast-leave {
+  animation: toast-slide 300ms ease-out reverse forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes toast-slide {
+  from {
+    opacity: 0;
+    transform: translateX(6rem);
   }
 }
