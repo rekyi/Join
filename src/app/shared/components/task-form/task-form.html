@@ -65,4 +65,16 @@
     </div>
     <app-form-error id="due-date-error" [message]="errors().dueDate" />
   </div>
+
+  <div class="form-field">
+    <app-assigned-to-select [control]="form.controls.assignedTo" />
+  </div>
+
+  <div class="form-field">
+    <app-category-select [control]="form.controls.category" />
+  </div>
+
+  <div class="form-field">
+    <app-subtask-list [control]="form.controls.subtasks" />
+  </div>
 </form>
