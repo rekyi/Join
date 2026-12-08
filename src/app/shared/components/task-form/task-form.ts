@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Subtask } from '../../models/subtask.model';
-import { TaskCategory, TaskPriority } from '../../models/task.model';
+import { TaskCategory, TaskPriority, TaskStatus } from '../../models/task.model';
 import { requiredTrimmed } from '../../validators/contact.validators';
 import {
   dueDateFormatValidator,
@@ -29,6 +29,9 @@ import { NO_TASK_ERRORS, TASK_ERROR_MESSAGES, TaskErrorField } from './task-form
   templateUrl: './task-form.html',
 })
 export class TaskForm {
+  readonly status = input<TaskStatus>('todo');
+  readonly saved = output<void>();
+
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
   protected readonly errors = signal(NO_TASK_ERRORS);

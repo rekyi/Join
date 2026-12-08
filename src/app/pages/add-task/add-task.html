@@ -1,4 +1,4 @@
 <section class="content add-task-page">
   <h1 class="add-task-title">Add Task</h1>
-  <app-task-form />
+  <app-task-form [status]="status()" (saved)="openBoard()" />
 </section>
