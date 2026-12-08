@@ -21,3 +21,5 @@ export interface TaskRow {
   subtasks: SubtaskRow[];
   task_assignees: TaskAssigneeRow[];
 }
+
+export type TaskColumns = Partial<Omit<TaskRow, 'id' | 'subtasks' | 'task_assignees'>>;
