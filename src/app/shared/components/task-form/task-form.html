@@ -9,7 +9,12 @@
       formControlName="title"
       autocomplete="off"
       placeholder="Enter a title"
+      [attr.aria-invalid]="!!errors().title"
+      aria-describedby="title-error"
+      (input)="clearError('title')"
+      (blur)="updateError('title')"
     />
+    <app-form-error id="title-error" [message]="errors().title" />
   </div>
 
   <div class="form-field">
@@ -28,14 +33,36 @@
     <label class="form-label" for="task-due-date"
       >Due date<span class="required-mark">*</span></label
     >
-    <input
-      class="form-input"
-      id="task-due-date"
-      type="text"
-      name="dueDate"
-      formControlName="dueDate"
-      autocomplete="off"
-      placeholder="dd/mm/yyyy"
-    />
+    <div class="input-wrapper">
+      <input
+        class="form-input date-input"
+        id="task-due-date"
+        type="text"
+        name="dueDate"
+        formControlName="dueDate"
+        autocomplete="off"
+        placeholder="dd/mm/yyyy"
+        [attr.aria-invalid]="!!errors().dueDate"
+        aria-describedby="due-date-error"
+        (input)="clearError('dueDate')"
+        (blur)="updateError('dueDate')"
+      />
+      <button
+        class="calendar-button"
+        type="button"
+        aria-label="Open calendar"
+        (click)="datePicker.showPicker()"
+      ></button>
+      <input
+        #datePicker
+        class="date-picker"
+        type="date"
+        tabindex="-1"
+        aria-hidden="true"
+        [min]="today"
+        (change)="applyPickedDate(datePicker.value)"
+      />
+    </div>
+    <app-form-error id="due-date-error" [message]="errors().dueDate" />
   </div>
 </form>
