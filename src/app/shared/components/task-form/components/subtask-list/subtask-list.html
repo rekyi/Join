@@ -49,7 +49,7 @@
             [value]="editDraft()"
             (input)="editDraft.set(editField.value)"
             (keydown.enter)="handleEditEnter($event, $index)"
-            (keydown.escape)="cancelEdit()"
+            (keydown.escape)="$event.stopPropagation(); cancelEdit()"
           />
           <div class="actions">
             <button

@@ -10,6 +10,7 @@ const MAX_VISIBLE_AVATARS = 5;
 @Component({
   host: {
     '(document:click)': 'handleDocumentClick($event)',
+    '(keydown.escape)': 'handleEscape($event)',
   },
   imports: [Avatar],
   selector: 'app-assigned-to-select',
@@ -67,6 +68,14 @@ export class AssignedToSelect {
     if (!this.isOpen() || this.elementRef.nativeElement.contains(event.target as Node)) {
       return;
     }
+    this.closeList();
+  }
+
+  protected handleEscape(event: Event): void {
+    if (!this.isOpen()) {
+      return;
+    }
+    event.stopPropagation();
     this.closeList();
   }
 
