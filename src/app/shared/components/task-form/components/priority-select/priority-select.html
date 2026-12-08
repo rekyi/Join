@@ -1,0 +1,15 @@
+<div class="priority-group" role="group" aria-labelledby="priority-label">
+  @for (priority of priorities; track priority.value) {
+    <button
+      class="priority-button"
+      [class]="'priority-' + priority.value"
+      [class.priority-button-active]="selectedValue() === priority.value"
+      type="button"
+      [attr.aria-pressed]="selectedValue() === priority.value"
+      (click)="selectPriority(priority.value)"
+    >
+      <span class="priority-label" [attr.data-label]="priority.label">{{ priority.label }}</span>
+      <img [src]="getIconPath(priority.value)" alt="" width="20" height="20" />
+    </button>
+  }
+</div>

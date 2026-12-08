@@ -1,0 +1,78 @@
+@use 'mixins' as *;
+
+.priority-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.priority-button {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  max-width: 8.5rem;
+  height: 3.5rem;
+  border: unset;
+  border-radius: var(--element-radius-m);
+  font-size: var(--font-size-l);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-footer);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
+
+  @include hover {
+    box-shadow: var(--shadow-button);
+  }
+
+  @include focus-ring;
+}
+
+.priority-label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+
+  &::after {
+    content: attr(data-label);
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-size: var(--font-size-button);
+    font-weight: 700;
+  }
+}
+
+.priority-button-active {
+  font-size: var(--font-size-button);
+  font-weight: 700;
+  color: var(--color-white);
+
+  &.priority-urgent {
+    background-color: var(--color-urgent);
+  }
+
+  &.priority-medium {
+    background-color: var(--color-medium);
+  }
+
+  &.priority-low {
+    background-color: var(--color-low);
+  }
+}
+
+@include below-tablet {
+  .priority-group {
+    gap: 0.5rem;
+  }
+
+  .priority-button,
+  .priority-button-active,
+  .priority-label::after {
+    font-size: var(--font-size-m);
+  }
+}
