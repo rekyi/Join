@@ -18,7 +18,14 @@
       </span>
     </label>
 
-    <button appButton class="add-button" type="button" variant="primary" aria-label="Add task">
+    <button
+      appButton
+      class="add-button"
+      type="button"
+      variant="primary"
+      aria-label="Add task"
+      (click)="openAddTask('todo')"
+    >
       <span class="add-button-label">Add task</span>
       <img src="/assets/icons/board_add.svg" alt="" width="32" height="32" />
     </button>
@@ -27,10 +34,23 @@
   @if (hasNoResults()) {
     <p class="no-results" role="status">No results found</p>
   } @else {
-    <div class="columns" cdkDropListGroup [cdkDropListGroupDisabled]="isDragDisabled()">
+    <div class="columns" cdkDropListGroup [cdkDropListGroupDisabled]="isBelowDesktop()">
       @for (column of columns(); track column.value) {
-        <app-board-column [column]="column" [tasks]="column.tasks" />
+        <app-board-column
+          [column]="column"
+          [tasks]="column.tasks"
+          (addRequested)="openAddTask(column.value)"
+        />
       }
     </div>
   }
 </div>
+
+@if (newTaskStatus()) {
+  <app-overlay variant="plain" title="Add Task" (closed)="newTaskStatus.set(undefined)">
+    <div class="add-task">
+      <h2>Add Task</h2>
+      <app-task-form />
+    </div>
+  </app-overlay>
+}
