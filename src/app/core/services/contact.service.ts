@@ -2,6 +2,7 @@
 import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { SupabaseService } from './supabase';
 import { Contact } from '../../shared/models/contact.model';
+import { TaskService } from './task.service';
 import { ToastService } from './toast';
 
 @Injectable({
@@ -10,6 +11,7 @@ import { ToastService } from './toast';
 export class ContactService {
   private supabaseService = inject(SupabaseService).client;
   private toastService = inject(ToastService);
+  private readonly taskService = inject(TaskService);
 
   readonly contacts = signal<Contact[]>([]);
   readonly isSaving = signal(false);
@@ -69,6 +71,7 @@ export class ContactService {
     return this.runSaving<boolean>(async () => {
       await this.removeContact(id);
       this.contacts.update((contacts) => contacts.filter((contact) => contact.id !== id));
+      this.taskService.removeAssignee(id);
       this.toastService.showToast('Contact successfully deleted');
       return true;
     }, false);
