@@ -140,6 +140,12 @@
   }
 }
 
+.no-results {
+  font-size: var(--font-size-l);
+  text-align: center;
+  color: var(--color-grey-700);
+}
+
 .columns {
   min-height: 0;
 
