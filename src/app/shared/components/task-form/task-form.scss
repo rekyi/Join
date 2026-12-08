@@ -6,6 +6,24 @@
   gap: 1.5rem;
 }
 
+.form-columns {
+  display: flex;
+  gap: 3rem;
+}
+
+.form-column {
+  display: flex;
+  flex: 0 1 27.5rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.form-column-side {
+  padding-left: 3rem;
+  border-left: 1px solid var(--color-grey-700);
+}
+
 .form-field {
   display: flex;
   flex-direction: column;
@@ -99,6 +117,20 @@
 }
 
 @include below-desktop {
+  .form-columns {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-column {
+    flex-basis: auto;
+  }
+
+  .form-column-side {
+    padding-left: 0;
+    border-left: unset;
+  }
+
   .form-label,
   .form-input {
     font-size: var(--font-size-m);

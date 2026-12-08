@@ -1,85 +1,91 @@
 <form class="task-form" [formGroup]="form" novalidate>
-  <div class="form-field">
-    <label class="form-label" for="task-title">Title<span class="required-mark">*</span></label>
-    <input
-      class="form-input"
-      id="task-title"
-      type="text"
-      name="title"
-      formControlName="title"
-      autocomplete="off"
-      placeholder="Enter a title"
-      [attr.aria-invalid]="!!errors().title"
-      aria-describedby="title-error"
-      (input)="clearError('title')"
-      (blur)="updateError('title')"
-    />
-    <app-form-error id="title-error" [message]="errors().title" />
-  </div>
+  <div class="form-columns">
+    <div class="form-column">
+      <div class="form-field">
+        <label class="form-label" for="task-title">Title<span class="required-mark">*</span></label>
+        <input
+          class="form-input"
+          id="task-title"
+          type="text"
+          name="title"
+          formControlName="title"
+          autocomplete="off"
+          placeholder="Enter a title"
+          [attr.aria-invalid]="!!errors().title"
+          aria-describedby="title-error"
+          (input)="clearError('title')"
+          (blur)="updateError('title')"
+        />
+        <app-form-error id="title-error" [message]="errors().title" />
+      </div>
 
-  <div class="form-field">
-    <label class="form-label" for="task-description">Description</label>
-    <textarea
-      class="form-input form-textarea"
-      id="task-description"
-      name="description"
-      formControlName="description"
-      autocomplete="off"
-      placeholder="Enter a Description"
-    ></textarea>
-  </div>
+      <div class="form-field">
+        <label class="form-label" for="task-description">Description</label>
+        <textarea
+          class="form-input form-textarea"
+          id="task-description"
+          name="description"
+          formControlName="description"
+          autocomplete="off"
+          placeholder="Enter a Description"
+        ></textarea>
+      </div>
 
-  <div class="form-field">
-    <label class="form-label" for="task-due-date"
-      >Due date<span class="required-mark">*</span></label
-    >
-    <div class="input-wrapper">
-      <input
-        class="form-input date-input"
-        id="task-due-date"
-        type="text"
-        name="dueDate"
-        formControlName="dueDate"
-        autocomplete="off"
-        placeholder="dd/mm/yyyy"
-        [attr.aria-invalid]="!!errors().dueDate"
-        aria-describedby="due-date-error"
-        (input)="clearError('dueDate')"
-        (blur)="updateError('dueDate')"
-      />
-      <button
-        class="calendar-button"
-        type="button"
-        aria-label="Open calendar"
-        (click)="datePicker.showPicker()"
-      ></button>
-      <input
-        #datePicker
-        class="date-picker"
-        type="date"
-        tabindex="-1"
-        aria-hidden="true"
-        [min]="today"
-        (change)="applyPickedDate(datePicker.value)"
-      />
+      <div class="form-field">
+        <label class="form-label" for="task-due-date"
+          >Due date<span class="required-mark">*</span></label
+        >
+        <div class="input-wrapper">
+          <input
+            class="form-input date-input"
+            id="task-due-date"
+            type="text"
+            name="dueDate"
+            formControlName="dueDate"
+            autocomplete="off"
+            placeholder="dd/mm/yyyy"
+            [attr.aria-invalid]="!!errors().dueDate"
+            aria-describedby="due-date-error"
+            (input)="clearError('dueDate')"
+            (blur)="updateError('dueDate')"
+          />
+          <button
+            class="calendar-button"
+            type="button"
+            aria-label="Open calendar"
+            (click)="datePicker.showPicker()"
+          ></button>
+          <input
+            #datePicker
+            class="date-picker"
+            type="date"
+            tabindex="-1"
+            aria-hidden="true"
+            [min]="today"
+            (change)="applyPickedDate(datePicker.value)"
+          />
+        </div>
+        <app-form-error id="due-date-error" [message]="errors().dueDate" />
+      </div>
     </div>
-    <app-form-error id="due-date-error" [message]="errors().dueDate" />
-  </div>
 
-  <div class="form-field">
-    <p class="form-label" id="priority-label">Priority</p>
-    <app-priority-select [control]="form.controls.priority" />
-  </div>
+    <div class="form-column form-column-side">
+      <div class="form-field">
+        <p class="form-label" id="priority-label">Priority</p>
+        <app-priority-select [control]="form.controls.priority" />
+      </div>
 
-  <div class="form-field">
-    <app-assigned-to-select [control]="form.controls.assignedTo" />
-  </div>
+      <div class="form-field">
+        <app-assigned-to-select [control]="form.controls.assignedTo" />
+      </div>
 
-  <div class="form-field">
-    <app-category-select [control]="form.controls.category" />
-  </div>
+      <div class="form-field">
+        <app-category-select [control]="form.controls.category" />
+      </div>
 
-  <div class="form-field">
-    <app-subtask-list [control]="form.controls.subtasks" />
+      <div class="form-field">
+        <app-subtask-list [control]="form.controls.subtasks" />
+      </div>
+    </div>
   </div>
 </form>
