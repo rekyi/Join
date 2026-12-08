@@ -1,0 +1,24 @@
+@use 'mixins' as *;
+
+.add-task-page {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 5rem clamp(1rem, 11.54vw - 6.385rem, 4rem) 2rem;
+}
+
+.add-task-title {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+}
+
+@include below-desktop {
+  .add-task-page {
+    gap: 1.5rem;
+    padding: 3rem 1rem 2rem;
+  }
+
+  .add-task-title {
+    font-size: var(--font-size-h2);
+  }
+}
