@@ -8,6 +8,7 @@ import { TaskCategory } from '../../../../models/task.model';
 @Component({
   host: {
     '(document:click)': 'handleDocumentClick($event)',
+    '(keydown.escape)': 'handleEscape($event)',
   },
   imports: [],
   selector: 'app-category-select',
@@ -51,6 +52,14 @@ export class CategorySelect {
     if (!this.isOpen() || this.elementRef.nativeElement.contains(event.target as Node)) {
       return;
     }
+    this.closeList();
+  }
+
+  protected handleEscape(event: Event): void {
+    if (!this.isOpen()) {
+      return;
+    }
+    event.stopPropagation();
     this.closeList();
   }
 

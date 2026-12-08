@@ -161,3 +161,24 @@
     gap: 1.625rem;
   }
 }
+
+.add-task {
+  width: 64.75rem;
+  max-width: 100%;
+  padding: 1.25rem 1.875rem 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+
+  @include below-desktop {
+    padding: 0;
+
+    gap: 1.5rem;
+  }
+}
+
+.add-task h2 {
+  font-size: var(--font-size-title);
+  font-weight: 700;
+}
