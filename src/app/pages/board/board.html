@@ -27,7 +27,7 @@
   @if (hasNoResults()) {
     <p class="no-results" role="status">No results found</p>
   } @else {
-    <div class="columns">
+    <div class="columns" cdkDropListGroup [cdkDropListGroupDisabled]="isDragDisabled()">
       @for (column of columns(); track column.value) {
         <app-board-column [column]="column" [tasks]="column.tasks" />
       }

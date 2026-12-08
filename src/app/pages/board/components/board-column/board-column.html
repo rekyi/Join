@@ -11,10 +11,21 @@
   }
 </div>
 
-<ul class="card-list">
+<ul
+  class="card-list"
+  cdkDropList
+  [cdkDropListSortingDisabled]="true"
+  (cdkDropListDropped)="moveTask($event)"
+>
   @for (task of tasks(); track task.id) {
-    <li class="card-item">
-      <app-task-card [task]="task" />
+    <li
+      class="card-item"
+      cdkDrag
+      [cdkDragData]="task"
+      [cdkDragStartDelay]="dragDelay"
+      [style.order]="task.id"
+    >
+      <app-task-card class="card" [task]="task" />
     </li>
   } @empty {
     <li class="empty-hint">No tasks {{ column().label }}</li>
