@@ -9,10 +9,13 @@ import {
   toIsoDate,
 } from '../../validators/task.validators';
 import { FormError } from '../form-error/form-error';
+import { AssignedToSelect } from './components/assigned-to-select/assigned-to-select';
+import { CategorySelect } from './components/category-select/category-select';
+import { SubtaskList } from './components/subtask-list/subtask-list';
 import { NO_TASK_ERRORS, TASK_ERROR_MESSAGES, TaskErrorField } from './task-form.data';
 
 @Component({
-  imports: [ReactiveFormsModule, FormError],
+  imports: [ReactiveFormsModule, FormError, AssignedToSelect, CategorySelect, SubtaskList],
   selector: 'app-task-form',
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
