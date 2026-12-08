@@ -99,6 +99,7 @@
 }
 
 @include below-desktop {
+  .form-label,
   .form-input {
     font-size: var(--font-size-m);
   }
