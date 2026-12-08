@@ -5,11 +5,13 @@
     <label class="search">
       <span class="visually-hidden">Find task</span>
       <input
+        #search
         class="search-input"
         type="text"
         name="search"
         placeholder="Find Task"
         autocomplete="off"
+        (input)="searchTerm.set(search.value)"
       />
       <span class="search-icon">
         <img src="/assets/icons/board_search.svg" alt="" width="18" height="18" />
@@ -22,9 +24,13 @@
     </button>
   </header>
 
-  <div class="columns">
-    @for (column of columns(); track column.value) {
-      <app-board-column [column]="column" [tasks]="column.tasks" />
-    }
-  </div>
+  @if (hasNoResults()) {
+    <p class="no-results" role="status">No results found</p>
+  } @else {
+    <div class="columns">
+      @for (column of columns(); track column.value) {
+        <app-board-column [column]="column" [tasks]="column.tasks" />
+      }
+    </div>
+  }
 </div>
