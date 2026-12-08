@@ -1,14 +1,19 @@
 @use 'mixins' as *;
 
 :host {
+  font-size: var(--font-size-l);
+
   display: flex;
   flex-direction: column;
+
+  @include below-desktop {
+    font-size: var(--font-size-m);
+  }
 }
 
 .label {
   margin-bottom: 0.5rem;
 
-  font-size: var(--font-size-l);
   color: var(--color-primary);
 }
 
@@ -42,7 +47,6 @@
   border: 1px solid var(--color-grey-300);
   border-radius: var(--element-radius-m);
 
-  font-size: var(--font-size-l);
   color: var(--color-black);
   text-align: left;
   background-color: var(--color-white);
@@ -87,7 +91,6 @@
   padding-inline: 1rem;
   border-radius: var(--element-radius-m);
 
-  font-size: var(--font-size-l);
   color: var(--color-black);
   text-align: left;
   background-color: transparent;
