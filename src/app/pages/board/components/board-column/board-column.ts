@@ -1,15 +1,27 @@
-import { Component, input, output } from '@angular/core';
+import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
+import { Component, inject, input, output } from '@angular/core';
+import { TaskService } from '../../../../core/services/task.service';
 import { Task, TaskOption, TaskStatus } from '../../../../shared/models/task.model';
 import { TaskCard } from '../task-card/task-card';
 
+const DRAG_DELAY = { mouse: 0, touch: 250 };
+
 @Component({
-  imports: [TaskCard],
+  imports: [CdkDrag, CdkDropList, TaskCard],
   selector: 'app-board-column',
   styleUrl: './board-column.scss',
   templateUrl: './board-column.html',
 })
 export class BoardColumn {
+  private readonly taskService = inject(TaskService);
+
   readonly column = input.required<TaskOption<TaskStatus>>();
   readonly tasks = input.required<readonly Task[]>();
   readonly addRequested = output<void>();
+
+  protected readonly dragDelay = DRAG_DELAY;
+
+  protected moveTask({ item }: CdkDragDrop<unknown, unknown, Task>): void {
+    void this.taskService.updateStatus(item.data.id, this.column().value);
+  }
 }

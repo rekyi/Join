@@ -90,6 +90,7 @@ $card-shadow-space: 0.75rem;
 
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
   gap: 1rem;
 
   @include below-desktop {
@@ -105,9 +106,31 @@ $card-shadow-space: 0.75rem;
 .card-item {
   flex-shrink: 0;
 
+  cursor: grab;
+
+  &.cdk-drag-placeholder {
+    border-radius: var(--element-radius-overlay);
+    outline: 1px dashed var(--color-grey-500);
+    outline-offset: -1px;
+  }
+
+  &.cdk-drag-animating {
+    transition: transform var(--transition);
+  }
+
   @include below-desktop {
     width: 15.75rem;
+
+    cursor: auto;
   }
+}
+
+.cdk-drag-preview .card {
+  rotate: 5deg;
+}
+
+.cdk-drag-placeholder .card {
+  visibility: hidden;
 }
 
 .empty-hint {
@@ -130,4 +153,8 @@ $card-shadow-space: 0.75rem;
   @include below-desktop {
     width: 100%;
   }
+}
+
+.cdk-drop-list-dragging .empty-hint {
+  display: none;
 }

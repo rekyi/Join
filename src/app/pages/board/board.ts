@@ -1,18 +1,26 @@
+import { CdkDropListGroup } from '@angular/cdk/drag-drop';
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TaskService } from '../../core/services/task.service';
 import { Button } from '../../shared/components/button/button';
 import { TASK_STATUSES } from '../../shared/models/task.data';
 import { Task } from '../../shared/models/task.model';
 import { BoardColumn } from './components/board-column/board-column';
 
+const BELOW_DESKTOP = '(width < 1024px)';
+
 @Component({
-  imports: [BoardColumn, Button],
+  imports: [BoardColumn, Button, CdkDropListGroup],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
 })
 export class Board {
   private readonly tasks = inject(TaskService).tasks;
+  private readonly belowDesktop = toSignal(inject(BreakpointObserver).observe(BELOW_DESKTOP));
+
+  protected readonly isDragDisabled = computed(() => this.belowDesktop()?.matches ?? false);
 
   protected readonly searchTerm = signal('');
 
