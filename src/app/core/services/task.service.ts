@@ -80,6 +80,15 @@ export class TaskService {
     }, false);
   }
 
+  removeAssignee(contactId: number): void {
+    this.tasks.update((tasks) =>
+      tasks.map((task) => ({
+        ...task,
+        assignedTo: task.assignedTo.filter((id) => id !== contactId),
+      })),
+    );
+  }
+
   private getTask(id: number): Task | undefined {
     return this.tasks().find((task) => task.id === id);
   }
