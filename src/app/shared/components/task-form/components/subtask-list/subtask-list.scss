@@ -1,13 +1,18 @@
 @use 'mixins' as *;
 
 :host {
+  font-size: var(--font-size-l);
+
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+
+  @include below-desktop {
+    font-size: var(--font-size-m);
+  }
 }
 
 .label {
-  font-size: var(--font-size-l);
   color: var(--color-primary);
 }
 
@@ -38,8 +43,8 @@
   width: 100%;
   min-width: 0;
   height: 100%;
+  padding: 0;
 
-  font-size: var(--font-size-l);
   color: var(--color-black);
   text-overflow: ellipsis;
   background-color: transparent;
