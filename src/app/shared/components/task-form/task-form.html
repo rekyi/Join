@@ -67,6 +67,11 @@
   </div>
 
   <div class="form-field">
+    <p class="form-label" id="priority-label">Priority</p>
+    <app-priority-select [control]="form.controls.priority" />
+  </div>
+
+  <div class="form-field">
     <app-assigned-to-select [control]="form.controls.assignedTo" />
   </div>
 
