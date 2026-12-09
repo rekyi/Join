@@ -92,23 +92,30 @@
   </div>
 
   <div class="form-actions">
-    <p class="required-hint"><span class="required-mark">*</span>This field is required</p>
-    <div class="action-buttons">
-      @if (isOverlay()) {
-        <button appButton variant="secondary" type="button" (click)="closed.emit()">
-          Cancel
-          <span class="button-icon clear-icon"></span>
-        </button>
-      } @else {
-        <button appButton variant="secondary" type="button" (click)="clearForm()">
-          Clear
-          <span class="button-icon clear-icon"></span>
-        </button>
-      }
-      <button appButton type="submit" [disabled]="form.invalid || isSaving()">
-        Create Task
+    @if (isEditMode()) {
+      <button class="ok-button" appButton type="submit" [disabled]="form.invalid || isSaving()">
+        Ok
         <span class="button-icon check-icon"></span>
       </button>
-    </div>
+    } @else {
+      <p class="required-hint"><span class="required-mark">*</span>This field is required</p>
+      <div class="action-buttons">
+        @if (isOverlay()) {
+          <button appButton variant="secondary" type="button" (click)="closed.emit()">
+            Cancel
+            <span class="button-icon clear-icon"></span>
+          </button>
+        } @else {
+          <button appButton variant="secondary" type="button" (click)="clearForm()">
+            Clear
+            <span class="button-icon clear-icon"></span>
+          </button>
+        }
+        <button appButton type="submit" [disabled]="form.invalid || isSaving()">
+          Create Task
+          <span class="button-icon check-icon"></span>
+        </button>
+      </div>
+    }
   </div>
 </form>

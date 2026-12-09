@@ -108,10 +108,36 @@ export class TaskForm {
    */
   protected async submitForm(): Promise<void> {
     if (this.form.invalid || this.isSaving()) return;
-    const createdTask = await this.taskService.createTask(this.buildTask());
-    if (!createdTask) return;
-    this.clearForm();
+    const savedTask = await this.saveTask();
+    if (!savedTask) return;
+    if (!this.isEditMode()) this.clearForm();
     this.saved.emit();
+  }
+
+  /**
+   * Updates the task in edit mode, otherwise creates a new one.
+   * @returns The saved task, or `null` if saving failed.
+   */
+  private saveTask(): Promise<Task | null> {
+    const task = this.task();
+    if (task) return this.taskService.updateTask(task.id, this.buildChanges());
+    return this.taskService.createTask(this.buildTask());
+  }
+
+  /**
+   * Builds the editable task values from the form.
+   * @returns The values without id, category and status.
+   */
+  private buildChanges(): Omit<Task, 'id' | 'category' | 'status'> {
+    const values = this.form.getRawValue();
+    return {
+      title: values.title.trim(),
+      description: values.description.trim(),
+      dueDate: toIsoDate(parseDueDate(values.dueDate) as Date),
+      priority: values.priority,
+      assignedTo: values.assignedTo,
+      subtasks: values.subtasks,
+    };
   }
 
   /**
@@ -119,16 +145,8 @@ export class TaskForm {
    * @returns The task without an id.
    */
   private buildTask(): Omit<Task, 'id'> {
-    const values = this.form.getRawValue();
-    const dueDate = parseDueDate(values.dueDate) as Date;
-    return {
-      ...values,
-      title: values.title.trim(),
-      description: values.description.trim(),
-      dueDate: toIsoDate(dueDate),
-      category: values.category as TaskCategory,
-      status: this.status(),
-    };
+    const category = this.form.controls.category.value as TaskCategory;
+    return { ...this.buildChanges(), category, status: this.status() };
   }
 
   /**
