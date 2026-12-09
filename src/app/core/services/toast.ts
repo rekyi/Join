@@ -5,18 +5,22 @@ import { Injectable, signal } from '@angular/core';
 })
 export class ToastService {
   readonly message = signal('');
+  readonly icon = signal<string | undefined>(undefined);
   private timeoutId: ReturnType<typeof setTimeout> | null = null;
 
   /**
    * Shows a toast message for 1.5 seconds and replaces a message that is still visible.
    * @param text The message to show.
+   * @param icon Optional path of an icon shown to the right of the text.
    */
-  showToast(text: string): void {
+  showToast(text: string, icon?: string): void {
     if (this.timeoutId !== null) clearTimeout(this.timeoutId);
 
     this.message.set(text);
+    this.icon.set(icon);
     this.timeoutId = setTimeout(() => {
       this.message.set('');
+      this.icon.set(undefined);
       this.timeoutId = null;
     }, 1500);
   }

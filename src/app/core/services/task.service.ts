@@ -32,7 +32,7 @@ export class TaskService {
       const id = await this.insertTask(task);
       const created = await this.completeNewTask(id, task);
       this.tasks.update((tasks) => [...tasks, created]);
-      this.toastService.showToast('Task added to board');
+      this.toastService.showToast('Task added to board', '/assets/icons/navbar_board.svg');
       return created;
     }, null);
   }
