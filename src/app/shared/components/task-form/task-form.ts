@@ -1,11 +1,13 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TaskService } from '../../../core/services/task.service';
 import { Subtask } from '../../models/subtask.model';
-import { TaskCategory, TaskPriority, TaskStatus } from '../../models/task.model';
+import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../models/task.model';
 import { requiredTrimmed } from '../../validators/contact.validators';
 import {
   dueDateFormatValidator,
   notPastDateValidator,
+  parseDueDate,
   toIsoDate,
 } from '../../validators/task.validators';
 import { Button } from '../button/button';
@@ -35,6 +37,9 @@ export class TaskForm {
   readonly saved = output<void>();
 
   private readonly formBuilder = inject(FormBuilder).nonNullable;
+  private readonly taskService = inject(TaskService);
+
+  protected readonly isSaving = this.taskService.isSaving;
 
   protected readonly errors = signal(NO_TASK_ERRORS);
   protected readonly today = toIsoDate(new Date());
@@ -84,5 +89,33 @@ export class TaskForm {
   protected clearForm(): void {
     this.form.reset();
     this.errors.set(NO_TASK_ERRORS);
+  }
+
+  /**
+   * Saves the task and reports it to the parent when it worked.
+   */
+  protected async submitForm(): Promise<void> {
+    if (this.form.invalid || this.isSaving()) return;
+    const createdTask = await this.taskService.createTask(this.buildTask());
+    if (!createdTask) return;
+    this.clearForm();
+    this.saved.emit();
+  }
+
+  /**
+   * Builds a new task from the form values.
+   * @returns The task without an id.
+   */
+  private buildTask(): Omit<Task, 'id'> {
+    const values = this.form.getRawValue();
+    const dueDate = parseDueDate(values.dueDate) as Date;
+    return {
+      ...values,
+      title: values.title.trim(),
+      description: values.description.trim(),
+      dueDate: toIsoDate(dueDate),
+      category: values.category as TaskCategory,
+      status: this.status(),
+    };
   }
 }
