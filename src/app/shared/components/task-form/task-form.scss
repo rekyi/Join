@@ -116,6 +116,26 @@
   pointer-events: none;
 }
 
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.button-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.clear-icon {
+  mask-image: url('/assets/icons/overlay_close.svg');
+}
+
 @include below-desktop {
   .form-columns {
     flex-direction: column;

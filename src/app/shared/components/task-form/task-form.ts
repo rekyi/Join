@@ -8,6 +8,7 @@ import {
   notPastDateValidator,
   toIsoDate,
 } from '../../validators/task.validators';
+import { Button } from '../button/button';
 import { FormError } from '../form-error/form-error';
 import { AssignedToSelect } from './components/assigned-to-select/assigned-to-select';
 import { CategorySelect } from './components/category-select/category-select';
@@ -18,6 +19,7 @@ import { NO_TASK_ERRORS, TASK_ERROR_MESSAGES, TaskErrorField } from './task-form
 @Component({
   imports: [
     ReactiveFormsModule,
+    Button,
     FormError,
     AssignedToSelect,
     CategorySelect,
@@ -74,5 +76,13 @@ export class TaskForm {
     const [year, month, day] = isoDate.split('-');
     this.form.controls.dueDate.setValue(`${day}/${month}/${year}`);
     this.updateError('dueDate');
+  }
+
+  /**
+   * Resets all fields to their start values and removes all error messages.
+   */
+  protected clearForm(): void {
+    this.form.reset();
+    this.errors.set(NO_TASK_ERRORS);
   }
 }
