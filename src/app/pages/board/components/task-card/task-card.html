@@ -1,6 +1,25 @@
-<span class="category" [class.is-technical]="task().category === 'technical-task'">
-  {{ categoryLabel() }}
-</span>
+<div class="card-header">
+  <span class="category" [class.is-technical]="task().category === 'technical-task'">
+    {{ categoryLabel() }}
+  </span>
+
+  <button
+    class="move-button"
+    type="button"
+    aria-label="Move task to another column"
+    [attr.aria-expanded]="isMoveMenuOpen()"
+    (click)="toggleMoveMenu($event)"
+  ></button>
+</div>
+
+@if (isMoveMenuOpen()) {
+  <app-move-menu
+    class="move-menu"
+    [status]="task().status"
+    (moved)="moveTask($event)"
+    (click)="$event.stopPropagation()"
+  />
+}
 
 <div class="text">
   <h3>{{ task().title }}</h3>
