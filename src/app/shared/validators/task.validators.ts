@@ -50,3 +50,13 @@ export function notPastDateValidator(control: AbstractControl): ValidationErrors
   today.setHours(0, 0, 0, 0);
   return date < today ? { pastDate: true } : null;
 }
+
+/**
+ * Formats a date from yyyy-mm-dd as dd/mm/yyyy.
+ * @param isoDate The date as yyyy-mm-dd.
+ * @returns The date as dd/mm/yyyy.
+ */
+export function toDisplayDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-');
+  return `${day}/${month}/${year}`;
+}

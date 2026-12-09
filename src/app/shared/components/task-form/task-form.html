@@ -1,5 +1,5 @@
 <form class="task-form" [formGroup]="form" novalidate (ngSubmit)="submitForm()">
-  <div class="form-columns">
+  <div class="form-columns" [class.form-columns-single]="isEditMode()">
     <div class="form-column">
       <div class="form-field">
         <label class="form-label" for="task-title">Title<span class="required-mark">*</span></label>
@@ -79,9 +79,11 @@
         <app-assigned-to-select [control]="form.controls.assignedTo" />
       </div>
 
-      <div class="form-field">
-        <app-category-select [control]="form.controls.category" />
-      </div>
+      @if (!isEditMode()) {
+        <div class="form-field">
+          <app-category-select [control]="form.controls.category" />
+        </div>
+      }
 
       <div class="form-field">
         <app-subtask-list [control]="form.controls.subtasks" />
