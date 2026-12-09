@@ -171,6 +171,26 @@
   mask-image: url('/assets/icons/shared_check_white.svg');
 }
 
+.ok-button {
+  margin-left: auto;
+}
+
+.form-columns-single {
+  min-height: 0;
+
+  flex-direction: column;
+  gap: 1.5rem;
+
+  .form-column {
+    flex-basis: auto;
+  }
+
+  .form-column-side {
+    padding-left: 0;
+    border-left: unset;
+  }
+}
+
 @include below-desktop {
   .task-form {
     min-height: 0;
