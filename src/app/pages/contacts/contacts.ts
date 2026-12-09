@@ -2,12 +2,13 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ContactService } from '../../core/services/contact.service';
 import { ContactForm } from '../../shared/components/contact-form/contact-form';
 import { Overlay } from '../../shared/components/overlay/overlay';
+import { PageTitle } from '../../shared/components/page-title/page-title';
 import { Contact } from '../../shared/models/contact.model';
 import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
-  imports: [ContactDetail, ContactForm, ContactList, Overlay],
+  imports: [ContactDetail, ContactForm, ContactList, Overlay, PageTitle],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
