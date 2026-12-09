@@ -24,11 +24,29 @@
   background-color: var(--color-primary);
   box-shadow: var(--shadow-toast);
 
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
   @include below-desktop {
     max-width: calc(100vw - 2rem);
 
     text-align: center;
+
+    justify-content: center;
   }
+}
+
+.toast-icon {
+  width: 26px;
+  height: 26px;
+
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+
+  flex-shrink: 0;
 }
 
 .toast-enter {
