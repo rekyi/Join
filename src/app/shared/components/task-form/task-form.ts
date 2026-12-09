@@ -34,7 +34,9 @@ import { NO_TASK_ERRORS, TASK_ERROR_MESSAGES, TaskErrorField } from './task-form
 })
 export class TaskForm {
   readonly status = input<TaskStatus>('todo');
+  readonly isOverlay = input(false);
   readonly saved = output<void>();
+  readonly closed = output<void>();
 
   private readonly formBuilder = inject(FormBuilder).nonNullable;
   private readonly taskService = inject(TaskService);

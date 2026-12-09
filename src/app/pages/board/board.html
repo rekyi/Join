@@ -51,7 +51,12 @@
   <app-overlay variant="plain" title="Add Task" (closed)="newTaskStatus.set(undefined)">
     <div class="add-task">
       <h2>Add Task</h2>
-      <app-task-form [status]="status" (saved)="newTaskStatus.set(undefined)" />
+      <app-task-form
+        [status]="status"
+        [isOverlay]="true"
+        (saved)="newTaskStatus.set(undefined)"
+        (closed)="newTaskStatus.set(undefined)"
+      />
     </div>
   </app-overlay>
 }
