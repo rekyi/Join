@@ -1,1 +1,17 @@
-<p>move-menu works!</p>
+<p class="menu-title">Move to</p>
+
+<ul class="menu-list">
+  @for (target of targets(); track target.value) {
+    <li>
+      <button class="menu-item" type="button" (click)="moved.emit(target.value)">
+        <img
+          width="20"
+          height="20"
+          alt=""
+          [src]="'/assets/icons/board_move_' + target.direction + '.svg'"
+        />
+        {{ target.label }}
+      </button>
+    </li>
+  }
+</ul>
