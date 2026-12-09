@@ -10,11 +10,11 @@ import { TaskForm } from '../../shared/components/task-form/task-form';
 import { TASK_STATUSES } from '../../shared/models/task.data';
 import { Task, TaskStatus } from '../../shared/models/task.model';
 import { BoardColumn } from './components/board-column/board-column';
-
+import { TaskDetail } from './components/task-detail/task-detail';
 const BELOW_DESKTOP = '(width < 1024px)';
 
 @Component({
-  imports: [BoardColumn, Button, CdkDropListGroup, Overlay, TaskForm],
+  imports: [BoardColumn, Button, CdkDropListGroup, Overlay, TaskForm, TaskDetail],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
@@ -30,6 +30,12 @@ export class Board {
 
   protected readonly searchTerm = signal('');
 
+  protected readonly selectedTaskId = signal<number | undefined>(undefined);
+
+  protected readonly selectedTask = computed(() =>
+    this.tasks().find((task) => task.id === this.selectedTaskId()),
+  );
+  
   private readonly filteredTasks = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     return this.tasks().filter((task) => this.matchesSearch(task, term));
