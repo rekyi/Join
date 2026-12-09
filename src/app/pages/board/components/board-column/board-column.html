@@ -25,7 +25,7 @@
       [cdkDragStartDelay]="dragDelay"
       [style.order]="task.id"
     >
-      <app-task-card class="card" [task]="task" />
+      <app-task-card class="card" [task]="task" (click)="taskSelected.emit(task.id)" />
     </li>
   } @empty {
     <li class="empty-hint">No tasks {{ column().label }}</li>

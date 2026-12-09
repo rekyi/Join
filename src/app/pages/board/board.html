@@ -40,6 +40,7 @@
           [column]="column"
           [tasks]="column.tasks"
           (addRequested)="openAddTask(column.value)"
+          (taskSelected)="selectedTaskId.set($event)"
         />
       }
     </div>
@@ -53,4 +54,8 @@
       <app-task-form [status]="status" (saved)="newTaskStatus.set(undefined)" />
     </div>
   </app-overlay>
+}
+
+@if (selectedTask(); as task) {
+  <app-task-detail [task]="task" (closed)="selectedTaskId.set(undefined)" />
 }
