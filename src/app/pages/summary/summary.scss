@@ -1,0 +1,11 @@
+@use 'mixins' as *;
+
+.content {
+  padding-top: 6.875rem;
+  padding-left: 6rem;
+
+  @include below-desktop {
+    padding-top: 3rem;
+    padding-left: 1rem;
+  }
+}
