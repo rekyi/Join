@@ -138,7 +138,18 @@
   margin-top: auto;
 
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.required-hint {
+  font-size: var(--font-size-m);
+}
+
+.action-buttons {
+  display: flex;
   gap: 1rem;
 }
 
@@ -154,6 +165,10 @@
 
 .clear-icon {
   mask-image: url('/assets/icons/overlay_close.svg');
+}
+
+.check-icon {
+  mask-image: url('/assets/icons/shared_check_white.svg');
 }
 
 @include below-desktop {
