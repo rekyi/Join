@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { LandscapeBlocker } from './layout/landscape-blocker/landscape-blocker';
-import { MainLayout } from './layout/main-layout/main-layout';
 import { Toast } from './shared/components/toast/toast';
 
 @Component({
-  imports: [LandscapeBlocker, MainLayout, Toast],
+  imports: [RouterOutlet, LandscapeBlocker, Toast],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
