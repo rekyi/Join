@@ -99,8 +99,8 @@
 
 @if (isDeleteConfirmOpen()) {
   <app-confirm-dialog
-    heading="Delete contact"
     [itemName]="contact()?.name ?? ''"
+    consequence="The contact will also be removed from all tasks."
     (confirmed)="delete()"
     (cancelled)="isDeleteConfirmOpen.set(false)"
   />

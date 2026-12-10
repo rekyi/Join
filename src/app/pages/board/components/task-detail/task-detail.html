@@ -141,8 +141,8 @@
 
 @if (isDeleteConfirmOpen()) {
   <app-confirm-dialog
-    heading="Delete task"
     [itemName]="task().title"
+    consequence="The task and its subtasks will be removed for everyone."
     (confirmed)="deleteTask()"
     (cancelled)="isDeleteConfirmOpen.set(false)"
   />
