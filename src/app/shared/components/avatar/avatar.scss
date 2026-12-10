@@ -3,11 +3,11 @@
 :host {
   width: 2.625rem;
   height: 2.625rem;
-  border: 2px solid var(--color-white);
+  border: 2px solid var(--color-surface);
   border-radius: 50%;
 
   font-size: var(--font-size-m);
-  color: var(--color-white);
+  color: var(--color-text-inverse);
 
   display: inline-flex;
   flex-shrink: 0;

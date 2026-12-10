@@ -27,7 +27,7 @@
   inset-inline: 0;
   border-radius: var(--element-radius-m);
 
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 
   &.is-open {
     z-index: 1;
@@ -41,7 +41,7 @@
   border: 1px solid var(--color-grey-300);
   border-radius: var(--element-radius-m);
 
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 
   display: flex;
   align-items: center;
@@ -145,7 +145,7 @@
   }
 
   &.is-selected {
-    color: var(--color-white);
+    color: var(--color-text-inverse);
     background-color: var(--color-primary);
 
     @include hover {
@@ -167,11 +167,11 @@
 .more {
   width: 2.625rem;
   height: 2.625rem;
-  border: 2px solid var(--color-white);
+  border: 2px solid var(--color-surface);
   border-radius: 50%;
 
   font-size: var(--font-size-m);
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   background-color: var(--color-grey-700);
 
   align-items: center;
@@ -194,7 +194,7 @@
     border: unset;
     border-radius: 0;
 
-    background-color: var(--color-white);
+    background-color: var(--color-text-inverse);
     mask: url('/assets/icons/shared_checkbox_checked.svg') center / contain no-repeat;
   }
 }

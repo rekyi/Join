@@ -9,7 +9,7 @@ $avatar-overlap: 0.5rem;
   border-radius: var(--element-radius-xxl);
 
   font-size: var(--font-size-m);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   box-shadow: var(--shadow-card);
 
   display: flex;
@@ -27,7 +27,7 @@ $avatar-overlap: 0.5rem;
   padding: 0.25rem clamp(0.625rem, 4vw - 1.935rem, 1rem);
   border-radius: var(--element-radius-s);
 
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   background-color: var(--color-category-story);
 
   &.is-technical {
@@ -195,7 +195,7 @@ $avatar-overlap: 0.5rem;
 
   font-size: var(--font-size-s);
   white-space: normal;
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   background-color: var(--color-primary);
   opacity: 0;
 
@@ -233,11 +233,11 @@ $avatar-overlap: 0.5rem;
 .more {
   width: 2rem;
   height: 2rem;
-  border: 1px solid var(--color-white);
+  border: 1px solid var(--color-surface);
   border-radius: 50%;
 
   font-size: var(--font-size-m);
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   background-color: var(--color-grey-700);
 
   display: flex;

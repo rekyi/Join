@@ -42,7 +42,7 @@
   font-size: var(--font-size-l);
   line-height: 1.2;
   color: var(--color-text);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 
   &::placeholder {
     color: var(--color-grey-700);
@@ -58,7 +58,7 @@
   }
 
   &:-webkit-autofill {
-    box-shadow: inset 0 0 0 4rem var(--color-white);
+    box-shadow: inset 0 0 0 4rem var(--color-surface);
     -webkit-text-fill-color: var(--color-text);
     filter: none;
   }

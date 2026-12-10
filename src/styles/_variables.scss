@@ -10,8 +10,10 @@
   // Hover and focus color of buttons, inputs and links, header initials
   --color-interactive: #124658;
 
-  // Text and surfaces on dark backgrounds
-  --color-white: #ffffff;
+  // Background of cards, inputs, dropdowns, overlays and the header; ring around avatars
+  --color-surface: #ffffff;
+  // Text and icons on brand or colored fills
+  --color-text-inverse: #ffffff;
   // Default text: legal pages, inputs, dropdown entries
   --color-text: #000000;
 

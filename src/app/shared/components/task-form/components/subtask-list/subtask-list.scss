@@ -22,7 +22,7 @@
   border: 1px solid var(--color-grey-300);
   border-radius: var(--element-radius-m);
 
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 
   display: flex;
   align-items: center;
@@ -99,7 +99,7 @@
 
 .item-button {
   @include hover {
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
   }
 }
 
@@ -130,7 +130,7 @@
   &.is-editing {
     border-bottom-color: var(--color-border-focus);
     border-radius: 0;
-    background-color: var(--color-white);
+    background-color: var(--color-surface);
   }
 }
 
