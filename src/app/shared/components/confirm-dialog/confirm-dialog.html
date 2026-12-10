@@ -1,0 +1,31 @@
+<dialog
+  #dialog
+  class="dialog"
+  role="alertdialog"
+  aria-labelledby="confirm-title"
+  aria-describedby="confirm-text"
+  (cancel)="handleCancel($event)"
+  (keydown.escape)="$event.stopPropagation()"
+  (mousedown)="rememberBackdropPress($event)"
+  (click)="closeOnBackdropClick($event)"
+>
+  <div class="content">
+    <h2 id="confirm-title" class="title">{{ heading() }}</h2>
+
+    <p id="confirm-text" class="text">
+      Do you really want to delete <strong>{{ itemName() }}</strong>? This cannot be undone.
+    </p>
+
+    <div class="actions">
+      <button appButton variant="secondary" type="button" autofocus (click)="cancelled.emit()">
+        Cancel
+        <span class="button-icon cancel-icon"></span>
+      </button>
+
+      <button appButton type="button" (click)="confirmed.emit()">
+        Delete
+        <span class="button-icon delete-icon"></span>
+      </button>
+    </div>
+  </div>
+</dialog>

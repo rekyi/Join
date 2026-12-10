@@ -26,7 +26,7 @@
         <app-contact-detail
           [contact]="contact"
           (editRequested)="openEditOverlay(contact)"
-          (deleteRequested)="deleteContact(contact.id)"
+          (deleteRequested)="contactToDelete.set(contact)"
         />
       }
     }
@@ -46,4 +46,13 @@
       (closed)="closeOverlay()"
     />
   </app-overlay>
+}
+
+@if (contactToDelete(); as contact) {
+  <app-confirm-dialog
+    heading="Delete contact"
+    [itemName]="contact.name"
+    (confirmed)="confirmDelete(contact.id)"
+    (cancelled)="contactToDelete.set(undefined)"
+  />
 }

@@ -9,6 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ContactService } from '../../core/services/contact.service';
+import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
 import { ContactForm } from '../../shared/components/contact-form/contact-form';
 import { Overlay } from '../../shared/components/overlay/overlay';
 import { PageTitle } from '../../shared/components/page-title/page-title';
@@ -17,7 +18,7 @@ import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
-  imports: [ContactDetail, ContactForm, ContactList, Overlay, PageTitle],
+  imports: [ConfirmDialog, ContactDetail, ContactForm, ContactList, Overlay, PageTitle],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -35,6 +36,8 @@ export class Contacts {
   protected readonly isOverlayOpen = signal(false);
 
   protected readonly editedContact = signal<Contact | undefined>(undefined);
+
+  protected readonly contactToDelete = signal<Contact | undefined>(undefined);
 
   /** The contact shown in the detail view, if one is selected. */
   protected readonly selectedContact = computed(() =>
@@ -99,11 +102,16 @@ export class Contacts {
     this.closeOverlay();
   }
 
+  protected confirmDelete(id: number): void {
+    this.contactToDelete.set(undefined);
+    void this.deleteContact(id);
+  }
+
   /**
    * Deletes a contact and clears the selection if that contact was open.
    * @param id The id of the contact to delete.
    */
-  protected async deleteContact(id: number): Promise<void> {
+  private async deleteContact(id: number): Promise<void> {
     const wasDeleted = await this.contactService.deleteContact(id);
 
     if (wasDeleted && this.selectedId() === id) {

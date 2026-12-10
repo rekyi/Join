@@ -11,11 +11,12 @@ import {
 } from '../../validators/contact.validators';
 import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { FormError } from '../form-error/form-error';
 import { ERROR_MESSAGES, NO_ERRORS } from './contact-form.data';
 
 @Component({
-  imports: [ReactiveFormsModule, Avatar, Button, FormError],
+  imports: [ReactiveFormsModule, Avatar, Button, ConfirmDialog, FormError],
   selector: 'app-contact-form',
   styleUrl: './contact-form.scss',
   templateUrl: './contact-form.html',
@@ -31,6 +32,7 @@ export class ContactForm {
 
   protected readonly isSaving = this.contactService.isSaving;
   protected readonly errors = signal(NO_ERRORS);
+  protected readonly isDeleteConfirmOpen = signal(false);
 
   protected readonly form = this.formBuilder.group({
     name: ['', [requiredTrimmed, fullNameValidator]],
@@ -120,6 +122,7 @@ export class ContactForm {
   /** Deletes the edited contact and emits `deleted` on success. */
   protected async delete(): Promise<void> {
     const currentContact = this.contact();
+    this.isDeleteConfirmOpen.set(false);
 
     if (!currentContact) {
       return;

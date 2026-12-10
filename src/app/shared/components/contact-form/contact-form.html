@@ -73,7 +73,7 @@
         variant="secondary"
         type="button"
         [disabled]="isSaving()"
-        (click)="delete()"
+        (click)="isDeleteConfirmOpen.set(true)"
       >
         Delete
       </button>
@@ -96,3 +96,12 @@
     </button>
   </div>
 </form>
+
+@if (isDeleteConfirmOpen()) {
+  <app-confirm-dialog
+    heading="Delete contact"
+    [itemName]="contact()?.name ?? ''"
+    (confirmed)="delete()"
+    (cancelled)="isDeleteConfirmOpen.set(false)"
+  />
+}

@@ -36,6 +36,12 @@ export class ContactDetail {
     this.isMenuOpen.set(false);
   }
 
+  protected requestDeleteFromMenu(): void {
+    this.closeMenu();
+    this.optionsButton().nativeElement.focus();
+    this.deleteRequested.emit();
+  }
+
   /** Closes the open options menu and moves the focus back to the options button. */
   protected handleEscape(): void {
     if (!this.isMenuOpen()) return;
