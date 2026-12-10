@@ -2,7 +2,7 @@ import { Component, ElementRef, computed, inject, input, signal } from '@angular
 import { ContactService } from '../../../../core/services/contact.service';
 import { TaskService } from '../../../../core/services/task.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
-import { CATEGORIES } from '../../../../shared/models/task.data';
+import { CATEGORIES, MAX_VISIBLE_AVATARS } from '../../../../shared/models/task.data';
 import { Task, TaskStatus } from '../../../../shared/models/task.model';
 import { MoveMenu } from '../move-menu/move-menu';
 
@@ -32,6 +32,14 @@ export class TaskCard {
 
   protected readonly assignedContacts = computed(() =>
     this.contacts().filter((contact) => this.task().assignedTo.includes(contact.id)),
+  );
+
+  protected readonly visibleContacts = computed(() =>
+    this.assignedContacts().slice(0, MAX_VISIBLE_AVATARS),
+  );
+
+  protected readonly hiddenCount = computed(() =>
+    Math.max(this.assignedContacts().length - MAX_VISIBLE_AVATARS, 0),
   );
 
   protected readonly doneCount = computed(

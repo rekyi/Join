@@ -3,9 +3,8 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { startWith, switchMap } from 'rxjs';
 import { ContactService } from '../../../../../core/services/contact.service';
+import { MAX_VISIBLE_AVATARS } from '../../../../models/task.data';
 import { Avatar } from '../../../avatar/avatar';
-
-const MAX_VISIBLE_AVATARS = 5;
 
 @Component({
   host: {
