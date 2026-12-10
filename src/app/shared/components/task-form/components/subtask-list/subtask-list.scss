@@ -19,7 +19,7 @@
 .field {
   height: 3rem;
   padding-inline: 1rem;
-  border: 1px solid var(--color-grey-300);
+  border: 1px solid var(--color-border);
   border-radius: var(--element-radius-m);
 
   background-color: var(--color-surface);
@@ -31,7 +31,7 @@
   transition: border-color var(--transition);
 
   @include hover {
-    border-color: var(--color-grey-200);
+    border-color: var(--color-border-subtle);
   }
 
   &:focus-within {
@@ -52,7 +52,7 @@
   flex-grow: 1;
 
   &::placeholder {
-    color: var(--color-grey-300);
+    color: var(--color-text-faint);
   }
 
   &:focus-visible {
@@ -71,11 +71,11 @@
   width: 1px;
   height: 24px;
 
-  background-color: var(--color-grey-300);
+  background-color: var(--color-border);
 }
 
 .item-divider {
-  background-color: var(--color-grey-500);
+  background-color: var(--color-border-muted);
 }
 
 .icon-button {

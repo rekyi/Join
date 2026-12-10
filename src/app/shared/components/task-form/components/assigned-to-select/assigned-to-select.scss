@@ -38,7 +38,7 @@
 .field {
   height: 3rem;
   padding-inline: 1rem;
-  border: 1px solid var(--color-grey-300);
+  border: 1px solid var(--color-border);
   border-radius: var(--element-radius-m);
 
   background-color: var(--color-surface);
@@ -50,7 +50,7 @@
   transition: border-color var(--transition);
 
   @include hover {
-    border-color: var(--color-grey-200);
+    border-color: var(--color-border-subtle);
   }
 
   &.is-open,
@@ -113,7 +113,7 @@
   overflow-y: auto;
 
   scrollbar-width: thin;
-  scrollbar-color: var(--color-grey-500) transparent;
+  scrollbar-color: var(--color-scrollbar) transparent;
 
   display: flex;
   flex-direction: column;
@@ -172,7 +172,7 @@
 
   font-size: var(--font-size-m);
   color: var(--color-text-inverse);
-  background-color: var(--color-grey-700);
+  background-color: var(--color-text-muted);
 
   align-items: center;
   justify-content: center;
