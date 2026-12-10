@@ -29,7 +29,7 @@ $border-width: 0.125rem;
   pointer-events: none;
 }
 
-:host(.button-primary) {
+:host(:not([variant='secondary'])) {
   font-size: var(--font-size-button);
   font-weight: 700;
   color: var(--color-white);
@@ -46,7 +46,7 @@ $border-width: 0.125rem;
   }
 }
 
-:host(.button-secondary) {
+:host([variant='secondary']) {
   border-color: var(--color-primary);
   font-size: var(--font-size-button-secondary);
   color: var(--color-primary);
