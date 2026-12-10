@@ -74,14 +74,16 @@
       }
 
       <div class="task-actions">
-        <button class="delete-button" type="button" [disabled]="isSaving()" (click)="deleteTask()">
-          <img src="/assets/icons/shared_delete.svg" alt="" width="20" height="20" />
-          Delete
+        <button class="action-button" type="button" [disabled]="isSaving()" (click)="deleteTask()">
+          <span class="action-icon delete-icon"></span>
+          <span class="action-label" data-label="Delete">Delete</span>
         </button>
 
-        <button class="edit-button" type="button" (click)="isEditing.set(true)">
-          <img src="/assets/icons/shared_edit.svg" alt="" width="20" height="20" />
-          Edit
+        <span class="divider" aria-hidden="true"></span>
+
+        <button class="action-button" type="button" (click)="isEditing.set(true)">
+          <span class="action-icon edit-icon"></span>
+          <span class="action-label" data-label="Edit">Edit</span>
         </button>
       </div>
     </article>
