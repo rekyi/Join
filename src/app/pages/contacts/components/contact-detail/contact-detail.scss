@@ -189,7 +189,7 @@
   transition: background-color var(--transition);
 
   @include hover {
-    background-color: var(--color-interactive);
+    background-color: var(--color-interactive-fill);
   }
 
   @include focus-ring;

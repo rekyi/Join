@@ -63,7 +63,7 @@
     box-shadow: var(--shadow-button);
 
     @include hover {
-      background-color: var(--color-interactive);
+      background-color: var(--color-interactive-fill);
     }
   }
 }

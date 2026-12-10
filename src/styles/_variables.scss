@@ -1,4 +1,7 @@
 :root {
+  // Native controls (scrollbars, date picker, autofill) follow the theme
+  color-scheme: light;
+
   // Brand fill: sidebar, mobile footer, user menu, primary buttons, toasts, overlay side panel
   --color-brand: #2a3647;
   // Strong text on surfaces: titles, form labels, secondary buttons, close icons, checkboxes
@@ -9,8 +12,12 @@
   --color-brand-hover: #2a3d59;
   // Light blue accent: highlights, active borders
   --color-accent: #29abe2;
-  // Hover and focus color of buttons, inputs and links, header initials
+  // Hover and focus color of text, borders and icons on surfaces, header initials
   --color-interactive: #124658;
+  // Hover background of brand buttons with white content
+  --color-interactive-fill: #124658;
+  // Pressed text and border on surfaces: secondary buttons, column add icons
+  --color-interactive-active: #091931;
 
   // Background of cards, inputs, dropdowns, overlays and the header; ring around avatars
   --color-surface: #ffffff;
@@ -35,13 +42,15 @@
   --color-text-nav: #e7e7e7;
   // Link text in the user menu on the brand fill
   --color-text-menu: #cdcdcd;
-  // Muted text: placeholders, task descriptions, field icons, "+N" avatar
+  // Muted text: placeholders, task descriptions, field icons
   --color-text-muted: #686868;
   // Faint text: subtask input placeholder
   --color-text-faint: #d1d1d1;
 
   // Background of the empty column hint
   --color-surface-muted: #e7e7e7;
+  // Fill of the "+N" avatar for hidden assignees
+  --color-avatar-more: #686868;
 
   // Default border: inputs, selects, dividers, avatar placeholder
   --color-border: #d1d1d1;
@@ -168,4 +177,55 @@
   @media (prefers-reduced-motion: reduce) {
     --transition: 0ms;
   }
+}
+
+// Dark theme: overrides only the values that differ from :root
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-brand: #34445c;
+  --color-text-strong: #dfe6f0;
+  --color-brand-hover: #41557a;
+  --color-interactive: #29abe2;
+  --color-interactive-fill: #1a6585;
+  --color-interactive-active: #8fd3f2;
+
+  --color-surface: #1c222c;
+  --color-text: #e8eaed;
+
+  --color-page: #12161d;
+  --color-surface-hover: #273040;
+  --color-backdrop: #000000a6;
+
+  --color-text-secondary: #9fb0c8;
+  --color-text-link: #5aa9ff;
+
+  --color-text-muted: #9aa3b0;
+  --color-text-faint: #5b6472;
+
+  --color-surface-muted: #232a35;
+
+  --color-border: #3a4452;
+  --color-border-subtle: #2c3441;
+  --color-border-muted: #556070;
+  --color-border-strong: #7d8794;
+
+  --color-scrollbar: #4b5563;
+
+  --color-error-strong: #ff4d67;
+  --color-border-focus: #4d8dff;
+
+  --color-progress-track: #2c3440;
+
+  --element-list-hover: linear-gradient(180deg, #252d39, #212833);
+
+  --shadow-header: 0 0.25rem 0.25rem 0 rgba(0, 0, 0, 0.3);
+  --shadow-footer: 0 0 0.25rem 0 rgba(0, 0, 0, 0.6);
+  --shadow-panel: 0.25rem 0 0.375rem 0 rgba(0, 0, 0, 0.24);
+  --shadow-button: 0 0.25rem 0.25rem 0 rgba(0, 0, 0, 0.6);
+  --shadow-toast: 0 0 0.25rem 0 rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 0 0.625rem 0.1875rem rgba(0, 0, 0, 0.24);
+  --shadow-soft: 0 0 0.25rem 0 rgba(0, 0, 0, 0.48);
+  --shadow-menu: 0 0 0.3125rem 0.1875rem rgba(0, 0, 0, 0.12);
+  --shadow-form: 0 0 0.875rem 0.1875rem rgba(0, 0, 0, 0.42);
 }

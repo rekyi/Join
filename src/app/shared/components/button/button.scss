@@ -36,7 +36,7 @@ $border-width: 0.125rem;
   background-color: var(--color-brand);
 
   @include hover {
-    background-color: var(--color-interactive);
+    background-color: var(--color-interactive-fill);
     box-shadow: var(--shadow-button);
   }
 
@@ -59,8 +59,8 @@ $border-width: 0.125rem;
   }
 
   &:active {
-    border-color: var(--color-brand-active);
-    color: var(--color-brand-active);
+    border-color: var(--color-interactive-active);
+    color: var(--color-interactive-active);
     box-shadow: var(--shadow-button);
   }
 }

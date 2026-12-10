@@ -68,7 +68,7 @@ $card-shadow-space: 0.75rem;
   }
 
   &:active {
-    color: var(--color-brand-active);
+    color: var(--color-interactive-active);
   }
 
   @include focus-ring;
