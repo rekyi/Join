@@ -158,8 +158,43 @@
   max-width: 100%;
   min-height: 0;
   box-shadow: var(--shadow-soft);
+  animation: slide-in-right 300ms ease-out;
 
   grid-template-columns: minmax(0, 1fr);
+}
+
+:host(.is-closing) {
+  animation: fade-out-backdrop 300ms ease-in forwards;
+}
+
+:host(.is-closing) .plain {
+  animation: slide-out-right 300ms ease-in forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plain,
+  :host(.is-closing),
+  :host(.is-closing) .plain {
+    animation-duration: 1ms;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes fade-out-backdrop {
+  to {
+    background-color: transparent;
+  }
 }
 
 .plain .close-button {
