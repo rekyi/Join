@@ -24,6 +24,7 @@ $initials-border: 0.1875rem;
 .header-logo {
   display: none;
   height: 2.5rem;
+  object-fit: contain;
 }
 
 .header-actions {
@@ -78,6 +79,18 @@ $initials-border: 0.1875rem;
   border-radius: var(--element-radius-xl) 0 var(--element-radius-xl) var(--element-radius-xl);
   background-color: var(--color-brand);
   box-shadow: var(--shadow-button);
+  display: grid;
+}
+
+.menu-view {
+  grid-area: 1 / 1;
+
+  &.is-hidden {
+    height: 0;
+    overflow: clip;
+
+    visibility: hidden;
+  }
 }
 
 .user-menu-enter {
@@ -106,6 +119,73 @@ $initials-border: 0.1875rem;
 
 .user-menu-help {
   display: none;
+}
+
+.menu-row {
+  width: 100%;
+
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-list {
+  margin: 0;
+  padding: 0;
+  border: unset;
+}
+
+.menu-choice {
+  position: relative;
+
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+
+  &:has(:checked) {
+    color: var(--color-text-inverse);
+    background-color: var(--color-brand-active);
+  }
+
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.back-icon {
+  width: 18px;
+  height: 18px;
+
+  background-color: currentColor;
+  mask: url('/assets/icons/shared_arrow_back.svg') center / contain no-repeat;
+}
+
+.chevron-icon {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  rotate: -90deg;
+
+  background-color: currentColor;
+  mask: url('/assets/icons/task_form_arrow_down.svg') center / contain no-repeat;
+}
+
+.check-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+
+  background-color: transparent;
+  mask: url('/assets/icons/shared_check_white.svg') center / contain no-repeat;
+}
+
+.menu-choice:has(:checked) .check-icon {
+  background-color: currentColor;
 }
 
 @keyframes slide-in-right {

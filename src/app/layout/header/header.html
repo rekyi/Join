@@ -2,7 +2,7 @@
   <p class="header-title">Kanban Project Management Tool</p>
   <img
     class="header-logo"
-    src="/assets/icons/header_logo.svg"
+    [src]="logoSrc()"
     alt="Join"
     width="32"
     height="40"
@@ -28,7 +28,7 @@
         animate.enter="user-menu-enter"
         animate.leave="user-menu-leave"
       >
-        <ul class="user-menu-list">
+        <ul class="user-menu-list menu-view" [class.is-hidden]="isAppearanceOpen()">
           <li class="user-menu-help">
             <a class="user-menu-link" routerLink="/help" (click)="closeMenu()">Help</a>
           </li>
@@ -42,7 +42,42 @@
               >Privacy Policy</a
             >
           </li>
+          <li>
+            <button
+              #appearanceButton
+              class="user-menu-link menu-row"
+              type="button"
+              (click)="openAppearance()"
+            >
+              Appearance
+              <span class="chevron-icon" aria-hidden="true"></span>
+            </button>
+          </li>
         </ul>
+        <div class="menu-view" [class.is-hidden]="!isAppearanceOpen()">
+          <button class="user-menu-link menu-row" type="button" (click)="closeAppearance()">
+            <span class="back-icon" aria-hidden="true"></span>
+            Appearance
+          </button>
+          <fieldset class="theme-list">
+            <legend class="visually-hidden">Appearance</legend>
+            @for (option of themeOptions; track option.value) {
+              <label class="user-menu-link menu-row menu-choice">
+                <input
+                  #themeInput
+                  class="visually-hidden"
+                  type="radio"
+                  name="theme"
+                  [value]="option.value"
+                  [checked]="theme.mode() === option.value"
+                  (change)="theme.setMode(option.value)"
+                />
+                {{ option.label }}
+                <span class="check-icon" aria-hidden="true"></span>
+              </label>
+            }
+          </fieldset>
+        </div>
       </nav>
     }
   </div>
