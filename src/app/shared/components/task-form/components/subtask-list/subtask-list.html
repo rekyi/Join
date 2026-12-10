@@ -39,13 +39,14 @@
     @for (subtask of subtasks(); track $index) {
       @if (editingIndex() === $index) {
         <li class="item is-editing">
+          <label class="visually-hidden" [for]="'subtask-edit-' + $index">Edit subtask</label>
           <input
             #editField
             class="edit-input"
+            [id]="'subtask-edit-' + $index"
             type="text"
             name="subtask-edit"
             autocomplete="off"
-            aria-label="Edit subtask"
             [value]="editDraft()"
             (input)="editDraft.set(editField.value)"
             (keydown.enter)="handleEditEnter($event, $index)"
