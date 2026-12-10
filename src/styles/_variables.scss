@@ -1,6 +1,8 @@
 :root {
-  // Brand: sidebar, primary buttons, headings
-  --color-primary: #2a3647;
+  // Brand fill: sidebar, mobile footer, user menu, primary buttons, toasts, overlay side panel
+  --color-brand: #2a3647;
+  // Strong text on surfaces: titles, form labels, secondary buttons, close icons, checkboxes
+  --color-text-strong: #2a3647;
   // Active menu item, pressed brand buttons
   --color-brand-active: #091931;
   // Hover background of the sidebar and footer menu items

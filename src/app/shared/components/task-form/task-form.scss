@@ -50,7 +50,7 @@
 
 .form-label {
   font-size: var(--font-size-l);
-  color: var(--color-primary);
+  color: var(--color-text-strong);
 }
 
 .required-mark {
@@ -112,7 +112,7 @@
   height: 1.5rem;
   translate: 0 -50%;
   border: unset;
-  background-color: var(--color-primary);
+  background-color: var(--color-text-strong);
   mask: url('/assets/icons/task_form_calendar.svg') center / contain no-repeat;
   cursor: pointer;
   transition: background-color var(--transition);

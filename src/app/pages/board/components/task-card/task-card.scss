@@ -55,7 +55,7 @@ $avatar-overlap: 0.5rem;
   border: 1.5px solid currentColor;
   border-radius: var(--element-radius-s);
 
-  color: var(--color-primary);
+  color: var(--color-text-strong);
   background-color: transparent;
   opacity: 0;
 
@@ -110,7 +110,7 @@ $avatar-overlap: 0.5rem;
 .text h3 {
   font-size: inherit;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-text-strong);
 }
 
 .open-button {
@@ -196,7 +196,7 @@ $avatar-overlap: 0.5rem;
   font-size: var(--font-size-s);
   white-space: normal;
   color: var(--color-text-inverse);
-  background-color: var(--color-primary);
+  background-color: var(--color-brand);
   opacity: 0;
 
   pointer-events: none;

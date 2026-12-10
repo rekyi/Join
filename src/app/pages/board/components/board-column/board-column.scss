@@ -36,7 +36,7 @@ $card-shadow-space: 0.75rem;
 
   @include below-desktop {
     font-size: var(--font-size-xl);
-    color: var(--color-primary);
+    color: var(--color-text-strong);
   }
 }
 
@@ -47,7 +47,7 @@ $card-shadow-space: 0.75rem;
   border: 2px solid currentColor;
   border-radius: var(--element-radius-s);
 
-  color: var(--color-primary);
+  color: var(--color-text-strong);
   background-color: transparent;
 
   display: grid;
