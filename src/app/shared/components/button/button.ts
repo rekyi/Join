@@ -5,8 +5,7 @@ export type ButtonVariant = 'primary' | 'secondary';
 
 @Component({
   host: {
-    '[class.button-primary]': "variant() === 'primary'",
-    '[class.button-secondary]': "variant() === 'secondary'",
+    '[attr.variant]': 'variant()',
   },
   selector: 'button[appButton]',
   styleUrl: './button.scss',
