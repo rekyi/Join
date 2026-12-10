@@ -1,4 +1,12 @@
-import { Component, computed, input, output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  computed,
+  input,
+  output,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Button } from '../../../../shared/components/button/button';
 import { Contact } from '../../../../shared/models/contact.model';
@@ -15,8 +23,23 @@ export class ContactList {
   readonly selected = output<number>();
   readonly addRequested = output<void>();
 
+  private readonly addButton = viewChild.required('addButton', {
+    read: ElementRef<HTMLButtonElement>,
+  });
+  private readonly entries = viewChildren<ElementRef<HTMLButtonElement>>('entry');
+
   /** The contacts grouped by initial letter. */
   protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
+
+  focusEntry(id: number): void {
+    const contacts = this.groups().flatMap((group) => group.contacts);
+    const index = contacts.findIndex((contact) => contact.id === id);
+    this.entries()[index]?.nativeElement.focus();
+  }
+
+  focusAddButton(): void {
+    this.addButton().nativeElement.focus();
+  }
 
   /**
    * Groups contacts by the first letter of their name.

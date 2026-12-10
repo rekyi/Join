@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { ContactService } from '../../../../core/services/contact.service';
 import { TaskService } from '../../../../core/services/task.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
@@ -10,7 +10,7 @@ import { MoveMenu } from '../move-menu/move-menu';
   host: {
     '(click)': 'closeMoveMenu()',
     '(document:pointerdown)': 'handleDocumentPointerDown($event)',
-    '(document:keydown.escape)': 'closeMoveMenu()',
+    '(document:keydown.escape)': 'handleEscape()',
   },
   imports: [Avatar, MoveMenu],
   selector: 'app-task-card',
@@ -23,6 +23,7 @@ export class TaskCard {
   private readonly contacts = inject(ContactService).contacts;
   private readonly taskService = inject(TaskService);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly moveButton = viewChild.required<ElementRef<HTMLButtonElement>>('moveButton');
 
   protected readonly isMoveMenuOpen = signal(false);
 
@@ -64,6 +65,12 @@ export class TaskCard {
 
   protected closeMoveMenu(): void {
     this.isMoveMenuOpen.set(false);
+  }
+
+  protected handleEscape(): void {
+    if (!this.isMoveMenuOpen()) return;
+    this.closeMoveMenu();
+    this.moveButton().nativeElement.focus();
   }
 
   protected handleDocumentPointerDown(event: PointerEvent): void {

@@ -2,7 +2,7 @@
   <app-contact-list
     [contacts]="contacts()"
     [selectedId]="selectedId()"
-    (selected)="selectedId.set($event)"
+    (selected)="selectContact($event)"
     (addRequested)="openAddOverlay()"
   />
 
@@ -11,10 +11,11 @@
 
     @if (selectedContact()) {
       <button
+        #backButton
         class="back-button"
         type="button"
         aria-label="Back to contact list"
-        (click)="selectedId.set(undefined)"
+        (click)="showList()"
       >
         <img src="/assets/icons/shared_arrow_back.svg" alt="" width="32" height="32" />
       </button>
@@ -36,13 +37,13 @@
   <app-overlay
     [title]="overlayTitle()"
     [subtitle]="editedContact() ? '' : 'Tasks are better with a team!'"
-    (closed)="isOverlayOpen.set(false)"
+    (closed)="closeOverlay()"
   >
     <app-contact-form
       [contact]="editedContact()"
       (saved)="handleSaved($event)"
-      (deleted)="selectedId.set(undefined); isOverlayOpen.set(false)"
-      (closed)="isOverlayOpen.set(false)"
+      (deleted)="handleDeleted()"
+      (closed)="closeOverlay()"
     />
   </app-overlay>
 }

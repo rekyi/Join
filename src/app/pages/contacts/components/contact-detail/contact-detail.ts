@@ -1,11 +1,11 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Contact } from '../../../../shared/models/contact.model';
 
 @Component({
   host: {
     '(document:click)': 'closeMenu()',
-    '(document:keydown.escape)': 'closeMenu()',
+    '(document:keydown.escape)': 'handleEscape()',
   },
   imports: [Avatar],
   selector: 'app-contact-detail',
@@ -19,6 +19,9 @@ export class ContactDetail {
 
   protected readonly isMenuOpen = signal(false);
 
+  private readonly optionsButton =
+    viewChild.required<ElementRef<HTMLButtonElement>>('optionsButton');
+
   /**
    * Opens or closes the mobile options menu.
    * @param event The click event, stopped so that the document click does not close the menu again.
@@ -31,5 +34,11 @@ export class ContactDetail {
   /** Closes the mobile options menu. */
   protected closeMenu(): void {
     this.isMenuOpen.set(false);
+  }
+
+  protected handleEscape(): void {
+    if (!this.isMenuOpen()) return;
+    this.closeMenu();
+    this.optionsButton().nativeElement.focus();
   }
 }

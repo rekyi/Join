@@ -1,7 +1,11 @@
+import { CdkTrapFocus } from '@angular/cdk/a11y';
 import {
   Component,
+  DOCUMENT,
+  DestroyRef,
   ElementRef,
   afterNextRender,
+  inject,
   input,
   output,
   signal,
@@ -19,7 +23,7 @@ export type OverlayVariant = 'contact' | 'plain';
     '(document:keydown.escape)': 'requestClose()',
     '(animationend)': 'finishClosing($event)',
   },
-  imports: [],
+  imports: [CdkTrapFocus],
   selector: 'app-overlay',
   styleUrl: './overlay.scss',
   templateUrl: './overlay.html',
@@ -31,13 +35,19 @@ export class Overlay {
   readonly closed = output<void>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLElement>>('dialog');
+  private readonly previousFocus = inject(DOCUMENT).activeElement;
   private wasPressedOnBackdrop = false;
 
   protected readonly isClosing = signal(false);
 
-  /** Moves the focus into the dialog after it is rendered. */
+  /** Moves the focus into the dialog after it is rendered and back to the opener when closed. */
   constructor() {
     afterNextRender(() => this.dialog().nativeElement.focus({ preventScroll: true }));
+    inject(DestroyRef).onDestroy(() => this.restoreFocus());
+  }
+
+  private restoreFocus(): void {
+    if (this.previousFocus instanceof HTMLElement) this.previousFocus.focus();
   }
 
   /**

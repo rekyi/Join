@@ -16,6 +16,11 @@ $avatar-overlap: 0.5rem;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
+
+  &:has(.open-button:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 }
 
 .category {
@@ -52,10 +57,12 @@ $avatar-overlap: 0.5rem;
 
   color: var(--color-primary);
   background-color: transparent;
+  opacity: 0;
 
-  display: none;
+  display: grid;
   flex-shrink: 0;
   place-items: center;
+  pointer-events: none;
 
   &::before {
     content: '';
@@ -73,8 +80,16 @@ $avatar-overlap: 0.5rem;
   @include focus-ring;
 
   @include below-desktop {
-    display: grid;
+    opacity: 1;
+
+    pointer-events: auto;
   }
+}
+
+:host(:has(:focus-visible)) .move-button {
+  opacity: 1;
+
+  pointer-events: auto;
 }
 
 .move-menu {
@@ -93,11 +108,31 @@ $avatar-overlap: 0.5rem;
 }
 
 .text h3 {
-  overflow: hidden;
-
   font-size: inherit;
   font-weight: 700;
   color: var(--color-primary);
+}
+
+.open-button {
+  width: 100%;
+  padding: 0;
+  border: unset;
+
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background-color: transparent;
+
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: unset;
+  }
+}
+
+.title {
+  overflow: hidden;
+
   overflow-wrap: anywhere;
 
   display: -webkit-box;
