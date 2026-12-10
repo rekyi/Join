@@ -135,35 +135,76 @@
 }
 
 .task-actions {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-grey-300);
+  padding-right: 0.25rem;
 
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.5rem;
 }
 
-.delete-button {
-  padding: 0.5rem;
-  border: 0;
-  border-radius: var(--element-radius-s);
+.action-button {
+  padding: 0;
+
+  font-size: var(--font-size-m);
+  color: var(--color-primary);
+  background-color: transparent;
 
   display: flex;
   align-items: center;
   gap: 0.5rem;
 
-  color: var(--color-primary);
-  background: transparent;
-  cursor: pointer;
-
   @include hover {
-    color: var(--color-urgent);
-    background-color: var(--color-bg-hover);
+    font-weight: 700;
+    color: var(--color-accent-dark);
   }
 
   &:disabled {
-    cursor: wait;
     opacity: 0.5;
   }
+
+  @include focus-ring;
+}
+
+.action-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.delete-icon {
+  mask-image: url('/assets/icons/shared_delete.svg');
+}
+
+.edit-icon {
+  mask-image: url('/assets/icons/shared_edit.svg');
+}
+
+.action-label {
+  display: inline-flex;
+  flex-direction: column;
+
+  &::after {
+    content: attr(data-label);
+    height: 0;
+    overflow: hidden;
+
+    font-weight: 700;
+
+    visibility: hidden;
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 1.5rem;
+
+  background-color: var(--color-grey-300);
 }
 
 .checkbox {
