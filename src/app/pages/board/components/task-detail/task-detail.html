@@ -1,15 +1,75 @@
-<app-overlay
-  variant="plain"
-  title="Task details"
-  (closed)="closed.emit()"
->
-  <h2>{{ task().title }}</h2>
+<app-overlay variant="plain" title="Task details" (closed)="closed.emit()">
+  <article class="task-detail">
+    <span class="category" [class.is-technical]="task().category === 'technical-task'">
+      {{ categoryLabel() }}
+    </span>
 
-  @if (task().description) {
-    <p>{{ task().description }}</p>
-  }
+    <h2 class="title">{{ task().title }}</h2>
 
-  <p>Status: {{ task().status }}</p>
-  <p>Due date: {{ task().dueDate }}</p>
-  <p>Priority: {{ task().priority }}</p>
+    @if (task().description) {
+      <p class="description">{{ task().description }}</p>
+    }
+
+    <div class="detail-row">
+      <span class="detail-label">Due date:</span>
+      <time>{{ formattedDueDate() }}</time>
+    </div>
+
+    <div class="detail-row">
+      <span class="detail-label">Priority:</span>
+      <span class="priority">
+        <img
+          [src]="'/assets/icons/shared_prio_' + task().priority + '.svg'"
+          alt=""
+          width="20"
+          height="20"
+        />
+        {{ priorityLabel() }}
+      </span>
+    </div>
+
+    @if (assignedContacts().length > 0) {
+      <section class="section">
+        <h3>Assigned to</h3>
+        <ul class="contacts">
+          @for (contact of assignedContacts(); track contact.id) {
+            <li class="contact">
+              <app-avatar [name]="contact.name" [color]="contact.color" size="medium" />
+              <span>{{ contact.name }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (task().subtasks.length > 0) {
+      <section class="section">
+        <h3>Subtasks</h3>
+        <ul class="subtasks">
+          @for (subtask of task().subtasks; track $index) {
+            <li>
+              <button
+                class="subtask"
+                type="button"
+                [disabled]="subtask.id === undefined"
+                [attr.aria-pressed]="subtask.isDone"
+                (click)="toggleSubtask(subtask.id)"
+              >
+                <span class="checkbox" [class.is-done]="subtask.isDone" aria-hidden="true"></span>
+                <span [class.completed]="subtask.isDone">{{ subtask.title }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <div class="task-actions">
+      <button class="delete-button" type="button" [disabled]="isSaving()" (click)="deleteTask()">
+        <img src="/assets/icons/shared_delete.svg" alt="" width="20" height="20" />
+        Delete
+      </button>
+    </div>
+    
+  </article>
 </app-overlay>
