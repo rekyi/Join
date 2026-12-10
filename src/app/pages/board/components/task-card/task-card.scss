@@ -93,9 +93,17 @@ $avatar-overlap: 0.5rem;
 }
 
 .text h3 {
+  overflow: hidden;
+
   font-size: inherit;
   font-weight: 700;
   color: var(--color-primary);
+  overflow-wrap: anywhere;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .description {

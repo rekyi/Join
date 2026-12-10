@@ -11,10 +11,11 @@
           formControlName="title"
           autocomplete="off"
           placeholder="Enter a title"
+          [attr.maxlength]="maxLengths.title"
           [attr.aria-invalid]="!!errors().title"
           aria-describedby="title-error"
-          (input)="clearError('title')"
-          (blur)="updateError('title')"
+          (input)="handleTextInput('title')"
+          (blur)="updateTextError('title')"
         />
         <app-form-error id="title-error" [message]="errors().title" />
       </div>
@@ -28,7 +29,13 @@
           formControlName="description"
           autocomplete="off"
           placeholder="Enter a Description"
+          [attr.maxlength]="maxLengths.description"
+          [attr.aria-invalid]="!!errors().description"
+          aria-describedby="description-error"
+          (input)="handleTextInput('description')"
+          (blur)="updateTextError('description')"
         ></textarea>
+        <app-form-error id="description-error" [message]="errors().description" />
       </div>
 
       <div class="form-field">
