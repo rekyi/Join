@@ -45,8 +45,7 @@
 .description,
 .details,
 .section-title,
-.contact,
-.subtask {
+.contact {
   font-size: var(--font-size-l);
 }
 
@@ -84,61 +83,73 @@
 .subtasks {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
 }
 
 .contacts {
   padding-left: 1rem;
+
+  gap: 0.5rem;
 }
 
 .subtasks {
-  padding-left: 0.5rem;
+  padding-inline: 0.25rem;
+
+  align-items: flex-start;
+  gap: 0.25rem;
 }
 
-.contact,
-.subtask {
+.contact {
   min-height: 3.5rem;
+
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.subtasks li {
-  display: flex;
-}
-
 .subtask {
-  width: 100%;
-  min-height: 3.5rem;
-  padding: 0.5rem;
-  border: 0;
+  max-width: 100%;
+  padding: 0.25rem 0.75rem;
   border-radius: var(--element-radius-m);
 
-  font: inherit;
+  font-size: var(--font-size-m);
   color: inherit;
   text-align: left;
-  background: transparent;
+  background-color: transparent;
 
   display: flex;
   align-items: center;
   gap: 1rem;
 
-  cursor: pointer;
+  &::before {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 50%;
 
-  &:not(:disabled) {
-    @include hover {
-      background-color: var(--color-bg-hover);
+    content: '';
+    background: url('/assets/icons/shared_checkbox_unchecked.svg') center / contain no-repeat;
+    transition: background-color var(--transition);
+  }
+
+  &.is-done::before {
+    background-image: url('/assets/icons/shared_checkbox_checked.svg');
+  }
+
+  @include hover {
+    background-color: var(--color-bg-hover);
+
+    &::before {
+      background-color: var(--color-grey-300);
     }
   }
 
-  &:disabled {
-    cursor: not-allowed;
-  }
+  @include focus-ring;
+}
 
-  &:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
+.subtask-title {
+  min-width: 0;
+
+  overflow-wrap: anywhere;
 }
 
 .task-actions {
@@ -214,35 +225,6 @@
   background-color: var(--color-grey-300);
 }
 
-.checkbox {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex: 0 0 1.5rem;
-  border: 1px solid var(--color-accent-dark);
-  border-radius: var(--element-radius-xs);
-  display: grid;
-  place-items: center;
-
-  &.is-done {
-    color: var(--color-white);
-    background-color: var(--color-accent-dark);
-
-    &::after {
-      width: 0.4rem;
-      height: 0.7rem;
-      border-right: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      content: '';
-      transform: translateY(-0.1rem) rotate(45deg);
-    }
-  }
-}
-
-.completed {
-  text-decoration: line-through;
-  color: var(--color-grey-700);
-}
-
 @include below-desktop {
   .task-detail {
     max-height: calc(100dvh - 6rem);
@@ -259,8 +241,7 @@
   .description,
   .details,
   .section-title,
-  .contact,
-  .subtask {
+  .contact {
     font-size: var(--font-size-m);
   }
 }

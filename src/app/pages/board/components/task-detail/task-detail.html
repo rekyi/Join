@@ -60,12 +60,12 @@
                 <button
                   class="subtask"
                   type="button"
+                  [class.is-done]="subtask.isDone"
                   [disabled]="subtask.id === undefined"
                   [attr.aria-pressed]="subtask.isDone"
                   (click)="toggleSubtask(subtask.id)"
                 >
-                  <span class="checkbox" [class.is-done]="subtask.isDone" aria-hidden="true"></span>
-                  <span [class.completed]="subtask.isDone">{{ subtask.title }}</span>
+                  <span class="subtask-title">{{ subtask.title }}</span>
                 </button>
               </li>
             }
