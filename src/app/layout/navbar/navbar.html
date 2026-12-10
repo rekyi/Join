@@ -2,14 +2,19 @@
   <img
     class="navbar-logo"
     src="/assets/icons/login_logo_white.svg"
-    alt="Join logo"
+    alt="Join"
     width="100"
     height="120"
   />
   <ul class="menu-list">
     @for (item of navigationItems; track item.path) {
       <li>
-        <a class="menu-link" [routerLink]="item.path" routerLinkActive="menu-link-active">
+        <a
+          class="menu-link"
+          [routerLink]="item.path"
+          routerLinkActive="menu-link-active"
+          ariaCurrentWhenActive="page"
+        >
           <img class="menu-icon" [src]="item.icon" alt="" width="30" height="30" />
           {{ item.label }}
         </a>
@@ -18,12 +23,20 @@
   </ul>
   <ul class="legal-list">
     <li>
-      <a class="legal-link" routerLink="/privacy-policy" routerLinkActive="menu-link-active"
+      <a
+        class="legal-link"
+        routerLink="/privacy-policy"
+        routerLinkActive="menu-link-active"
+        ariaCurrentWhenActive="page"
         >Privacy Policy</a
       >
     </li>
     <li>
-      <a class="legal-link" routerLink="/legal-notice" routerLinkActive="menu-link-active"
+      <a
+        class="legal-link"
+        routerLink="/legal-notice"
+        routerLinkActive="menu-link-active"
+        ariaCurrentWhenActive="page"
         >Legal notice</a
       >
     </li>

@@ -2,7 +2,7 @@ import { Component, ElementRef, computed, inject, input, signal } from '@angular
 import { ContactService } from '../../../../core/services/contact.service';
 import { TaskService } from '../../../../core/services/task.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
-import { CATEGORIES, MAX_VISIBLE_AVATARS } from '../../../../shared/models/task.data';
+import { CATEGORIES, MAX_VISIBLE_AVATARS, PRIORITIES } from '../../../../shared/models/task.data';
 import { Task, TaskStatus } from '../../../../shared/models/task.model';
 import { MoveMenu } from '../move-menu/move-menu';
 
@@ -28,6 +28,12 @@ export class TaskCard {
 
   protected readonly categoryLabel = computed(
     () => CATEGORIES.find((category) => category.value === this.task().category)?.label,
+  );
+
+  protected readonly priorityLabel = computed(
+    () =>
+      PRIORITIES.find((priority) => priority.value === this.task().priority)?.label ??
+      this.task().priority,
   );
 
   protected readonly assignedContacts = computed(() =>

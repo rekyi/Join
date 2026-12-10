@@ -2,7 +2,12 @@
   <ul class="footer-list">
     @for (item of navigationItems; track item.path) {
       <li class="footer-item">
-        <a class="footer-link" [routerLink]="item.path" routerLinkActive="footer-link-active">
+        <a
+          class="footer-link"
+          [routerLink]="item.path"
+          routerLinkActive="footer-link-active"
+          ariaCurrentWhenActive="page"
+        >
           <img class="footer-icon" [src]="item.icon" alt="" width="30" height="30" />
           {{ item.label }}
         </a>
