@@ -20,7 +20,7 @@
   max-height: calc(100dvh - 2rem);
   overflow: auto;
   border-radius: var(--element-radius-overlay);
-  background: var(--color-white);
+  background: var(--color-surface);
   box-shadow: var(--shadow-form);
   animation: slide-in-right 300ms ease-out;
 
@@ -38,7 +38,7 @@
   grid-template-rows: 1fr auto 1fr;
   justify-items: start;
   padding: 4.125rem clamp(1.5rem, 5.77vw - 2.19rem, 3rem);
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   background: var(--color-primary);
 }
 
@@ -145,7 +145,7 @@
   .close-button {
     top: 1.5rem;
     right: 1rem;
-    color: var(--color-white);
+    color: var(--color-text-inverse);
 
     @include hover {
       background-color: var(--color-brand-hover);

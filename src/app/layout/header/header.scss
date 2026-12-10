@@ -12,7 +12,7 @@ $initials-border: 0.1875rem;
   justify-content: space-between;
   height: var(--header-height);
   padding: 0 2.5rem;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   box-shadow: var(--shadow-header);
 }
 
@@ -51,7 +51,7 @@ $initials-border: 0.1875rem;
   font-size: var(--font-size-l);
   font-weight: 700;
   color: var(--color-interactive);
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   cursor: pointer;
   transition: background-color var(--transition);
 

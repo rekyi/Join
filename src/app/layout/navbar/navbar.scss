@@ -52,7 +52,7 @@
 }
 
 .menu-link-active {
-  color: var(--color-white);
+  color: var(--color-text-inverse);
   background-color: var(--color-brand-active);
 
   @include hover {

@@ -32,7 +32,7 @@
   inset-inline: 0;
   border-radius: var(--element-radius-m);
 
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 
   &.is-open {
     z-index: 1;
@@ -49,7 +49,7 @@
 
   color: var(--color-text);
   text-align: left;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
 
   display: flex;
   align-items: center;
