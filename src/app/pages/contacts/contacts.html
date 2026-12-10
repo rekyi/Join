@@ -50,8 +50,8 @@
 
 @if (contactToDelete(); as contact) {
   <app-confirm-dialog
-    heading="Delete contact"
     [itemName]="contact.name"
+    consequence="The contact will also be removed from all tasks."
     (confirmed)="confirmDelete(contact.id)"
     (cancelled)="contactToDelete.set(undefined)"
   />
