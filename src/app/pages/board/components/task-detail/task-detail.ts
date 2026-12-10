@@ -2,6 +2,7 @@ import {
   Component,
   ElementRef,
   computed,
+  effect,
   inject,
   input,
   output,
@@ -38,6 +39,7 @@ export class TaskDetail {
   protected readonly isEditing = signal(false);
   protected readonly isContactsOpen = signal(false);
   private readonly contactsSelect = viewChild<ElementRef<HTMLElement>>('contactsSelect');
+  private readonly contactsList = viewChild<ElementRef<HTMLElement>>('contactsList');
 
   protected readonly categoryLabel = computed(
     () =>
@@ -59,6 +61,11 @@ export class TaskDetail {
     this.contacts().filter((contact) => this.task().assignedTo.includes(contact.id)),
   );
 
+  protected readonly soleContact = computed(() => {
+    const contacts = this.assignedContacts();
+    return contacts.length === 1 ? contacts[0] : null;
+  });
+
   protected readonly visibleContacts = computed(() =>
     this.assignedContacts().slice(0, MAX_VISIBLE_AVATARS),
   );
@@ -66,6 +73,10 @@ export class TaskDetail {
   protected readonly hiddenCount = computed(() =>
     Math.max(this.assignedContacts().length - MAX_VISIBLE_AVATARS, 0),
   );
+
+  constructor() {
+    effect(() => this.contactsList()?.nativeElement.scrollIntoView({ block: 'nearest' }));
+  }
 
   protected toggleContacts(): void {
     this.isContactsOpen.update((isOpen) => !isOpen);
