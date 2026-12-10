@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'contacts', pathMatch: 'full' },
+  { path: '', redirectTo: 'board', pathMatch: 'full' },
   {
     path: '',
     component: MainLayout,
@@ -45,5 +45,5 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '**', redirectTo: 'contacts' },
+  { path: '**', redirectTo: 'board' },
 ];
