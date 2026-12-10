@@ -18,6 +18,10 @@ $border-width: 0.125rem;
     box-shadow var(--transition);
 
   @include focus-ring;
+
+  @include below-tablet {
+    padding-inline: 0.75rem;
+  }
 }
 
 :host(:disabled) {
@@ -44,7 +48,7 @@ $border-width: 0.125rem;
 
 :host(.button-secondary) {
   border-color: var(--color-primary);
-  font-size: var(--font-size-l);
+  font-size: var(--font-size-button-secondary);
   color: var(--color-primary);
   background-color: var(--color-white);
 
