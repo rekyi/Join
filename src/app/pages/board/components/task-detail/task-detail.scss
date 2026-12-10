@@ -43,7 +43,8 @@
 }
 
 .description,
-.detail-row,
+.details,
+.section-title,
 .contact,
 .subtask {
   font-size: var(--font-size-l);
@@ -54,18 +55,21 @@
   overflow-wrap: anywhere;
 }
 
-.detail-row {
-  display: flex;
+.details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
-.detail-label {
+.detail-label,
+.section-title {
+  font-weight: 400;
   color: var(--color-text-secondary);
 }
 
 .priority {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.5rem;
 }
@@ -74,11 +78,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-
-  h3 {
-    font-size: var(--font-size-l);
-    font-weight: 700;
-  }
 }
 
 .contacts,
@@ -86,6 +85,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+.contacts {
+  padding-left: 1rem;
+}
+
+.subtasks {
+  padding-left: 0.5rem;
 }
 
 .contact,
@@ -250,7 +257,8 @@
   }
 
   .description,
-  .detail-row,
+  .details,
+  .section-title,
   .contact,
   .subtask {
     font-size: var(--font-size-m);
