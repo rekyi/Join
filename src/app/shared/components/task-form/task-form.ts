@@ -17,7 +17,13 @@ import { AssignedToSelect } from './components/assigned-to-select/assigned-to-se
 import { CategorySelect } from './components/category-select/category-select';
 import { PrioritySelect } from './components/priority-select/priority-select';
 import { SubtaskList } from './components/subtask-list/subtask-list';
-import { NO_TASK_ERRORS, TASK_ERROR_MESSAGES, TaskErrorField } from './task-form.data';
+import {
+  NO_TASK_ERRORS,
+  TASK_ERROR_MESSAGES,
+  TASK_MAX_LENGTHS,
+  TaskErrorField,
+  TaskTextField,
+} from './task-form.data';
 
 @Component({
   imports: [
@@ -48,10 +54,11 @@ export class TaskForm {
 
   protected readonly errors = signal(NO_TASK_ERRORS);
   protected readonly today = toIsoDate(new Date());
+  protected readonly maxLengths = TASK_MAX_LENGTHS;
 
   protected readonly form = this.formBuilder.group({
-    title: ['', [requiredTrimmed]],
-    description: [''],
+    title: ['', [requiredTrimmed, Validators.maxLength(TASK_MAX_LENGTHS.title)]],
+    description: ['', [Validators.maxLength(TASK_MAX_LENGTHS.description)]],
     dueDate: ['', [requiredTrimmed, dueDateFormatValidator, notPastDateValidator]],
     priority: ['medium' as TaskPriority],
     category: this.formBuilder.control<TaskCategory | null>(null, Validators.required),
@@ -63,7 +70,10 @@ export class TaskForm {
   constructor() {
     effect(() => {
       const task = this.task();
-      if (task) this.fillForm(task);
+      if (!task) return;
+      this.fillForm(task);
+      this.updateTextError('title');
+      this.updateTextError('description');
     });
   }
 
@@ -83,6 +93,20 @@ export class TaskForm {
    */
   protected clearError(field: TaskErrorField): void {
     if (this.form.controls[field].valid) this.updateError(field);
+  }
+
+  protected handleTextInput(field: TaskTextField): void {
+    if (this.isAtMaxLength(field) || this.errors()[field]) this.updateTextError(field);
+  }
+
+  protected updateTextError(field: TaskTextField): void {
+    if (!this.isAtMaxLength(field)) return this.updateError(field);
+    const message = `Max. ${TASK_MAX_LENGTHS[field]} characters`;
+    this.errors.update((errors) => ({ ...errors, [field]: message }));
+  }
+
+  private isAtMaxLength(field: TaskTextField): boolean {
+    return this.form.controls[field].value.length >= TASK_MAX_LENGTHS[field];
   }
 
   /**
