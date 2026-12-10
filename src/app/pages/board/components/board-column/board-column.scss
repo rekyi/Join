@@ -64,11 +64,11 @@ $card-shadow-space: 0.75rem;
   }
 
   @include hover {
-    color: var(--color-accent-dark);
+    color: var(--color-interactive);
   }
 
   &:active {
-    color: var(--color-primary-dark);
+    color: var(--color-brand-active);
   }
 
   @include focus-ring;

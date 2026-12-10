@@ -43,7 +43,7 @@
   transition: background-color var(--transition);
 
   @include hover {
-    background-color: var(--color-bg-hover);
+    background-color: var(--color-surface-hover);
   }
 
   @include focus-ring;

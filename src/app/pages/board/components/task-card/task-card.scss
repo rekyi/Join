@@ -28,10 +28,10 @@ $avatar-overlap: 0.5rem;
   border-radius: var(--element-radius-s);
 
   color: var(--color-white);
-  background-color: var(--color-user-story);
+  background-color: var(--color-category-story);
 
   &.is-technical {
-    background-color: var(--color-technical-task);
+    background-color: var(--color-category-technical);
   }
 
   @include below-desktop {
@@ -74,7 +74,7 @@ $avatar-overlap: 0.5rem;
   }
 
   @include hover {
-    color: var(--color-accent-dark);
+    color: var(--color-interactive);
   }
 
   @include focus-ring;
@@ -170,7 +170,7 @@ $avatar-overlap: 0.5rem;
   border-radius: var(--element-radius-s);
   overflow: hidden;
 
-  background-color: var(--color-grey-100);
+  background-color: var(--color-progress-track);
 
   flex: 1 0 3.5rem;
 }
@@ -179,7 +179,7 @@ $avatar-overlap: 0.5rem;
   height: 100%;
   border-radius: inherit;
 
-  background-color: var(--color-progress);
+  background-color: var(--color-progress-fill);
 
   transition: width var(--transition);
 }

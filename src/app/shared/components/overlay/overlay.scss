@@ -91,7 +91,7 @@
   background: transparent;
 
   @include hover {
-    background-color: var(--color-bg-hover);
+    background-color: var(--color-surface-hover);
   }
 
   @include focus-ring;
@@ -148,7 +148,7 @@
     color: var(--color-white);
 
     @include hover {
-      background-color: var(--color-primary-hover);
+      background-color: var(--color-brand-hover);
     }
   }
 
@@ -208,7 +208,7 @@
   color: var(--color-primary);
 
   @include hover {
-    background-color: var(--color-bg-hover);
+    background-color: var(--color-surface-hover);
   }
 
   @include below-desktop {
