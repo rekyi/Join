@@ -119,6 +119,14 @@
   align-items: center;
 }
 
+.magnifier-icon {
+  width: 18px;
+  height: 18px;
+
+  background-color: var(--color-interactive);
+  mask: url('/assets/icons/board_search.svg') center / contain no-repeat;
+}
+
 :host .add-button {
   width: 10rem;
   height: 3rem;
