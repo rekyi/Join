@@ -1,14 +1,25 @@
 @use 'mixins' as *;
 
-.task-detail {
+.task-detail,
+.edit-task {
   width: 27.8125rem;
   max-width: 100%;
   max-height: calc(100dvh - 8rem);
   overflow-y: auto;
+}
 
+.task-detail {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+}
+
+.edit-task {
+  padding-top: 3.5rem;
+
+  @include below-desktop {
+    padding-top: 2.5rem;
+  }
 }
 
 .category {
