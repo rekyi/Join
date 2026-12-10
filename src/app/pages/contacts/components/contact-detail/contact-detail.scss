@@ -70,7 +70,7 @@
   padding: 0;
 
   font-size: var(--font-size-m);
-  color: var(--color-primary);
+  color: var(--color-text-strong);
   background-color: transparent;
 
   display: flex;
@@ -179,7 +179,7 @@
   height: 3.5rem;
   border-radius: 50%;
 
-  background-color: var(--color-primary);
+  background-color: var(--color-brand);
   box-shadow: var(--shadow-button);
 
   display: flex;
@@ -214,7 +214,7 @@
   border-radius: var(--element-radius-s);
 
   font-size: var(--font-size-m);
-  color: var(--color-primary);
+  color: var(--color-text-strong);
   white-space: nowrap;
   background-color: transparent;
 

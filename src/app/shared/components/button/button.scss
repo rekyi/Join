@@ -33,7 +33,7 @@ $border-width: 0.125rem;
   font-size: var(--font-size-button);
   font-weight: 700;
   color: var(--color-text-inverse);
-  background-color: var(--color-primary);
+  background-color: var(--color-brand);
 
   @include hover {
     background-color: var(--color-interactive);
@@ -47,9 +47,9 @@ $border-width: 0.125rem;
 }
 
 :host([variant='secondary']) {
-  border-color: var(--color-primary);
+  border-color: var(--color-text-strong);
   font-size: var(--font-size-button-secondary);
-  color: var(--color-primary);
+  color: var(--color-text-strong);
   background-color: var(--color-surface);
 
   @include hover {

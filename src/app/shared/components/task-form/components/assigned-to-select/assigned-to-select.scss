@@ -13,7 +13,7 @@
 }
 
 .label {
-  color: var(--color-primary);
+  color: var(--color-text-strong);
 }
 
 .select {
@@ -146,7 +146,7 @@
 
   &.is-selected {
     color: var(--color-text-inverse);
-    background-color: var(--color-primary);
+    background-color: var(--color-brand);
 
     @include hover {
       background-color: var(--color-brand-active);
@@ -182,7 +182,7 @@
   width: 16px;
   height: 16px;
   margin: 0.25rem;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--color-text-strong);
   border-radius: var(--element-radius-xs);
 
   flex-shrink: 0;
