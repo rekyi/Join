@@ -40,14 +40,50 @@
       @if (assignedContacts().length > 0) {
         <section class="section">
           <h3 class="section-title">Assigned To:</h3>
-          <ul class="contacts">
-            @for (contact of assignedContacts(); track contact.id) {
-              <li class="contact">
-                <app-avatar [name]="contact.name" [color]="contact.color" size="medium" />
-                <span>{{ contact.name }}</span>
-              </li>
+          <div #contactsSelect class="contacts-select">
+            <button
+              class="contacts-field"
+              type="button"
+              aria-label="Toggle assigned contacts"
+              aria-controls="assigned-contacts"
+              [attr.aria-expanded]="isContactsOpen()"
+              (click)="toggleContacts()"
+            >
+              <span class="field-avatars">
+                @for (contact of visibleContacts(); track contact.id) {
+                  <app-avatar
+                    class="field-avatar"
+                    [name]="contact.name"
+                    [color]="contact.color"
+                    size="small"
+                  />
+                }
+                @if (hiddenCount() > 0) {
+                  <span class="field-avatar more">+{{ hiddenCount() }}</span>
+                }
+              </span>
+              <img
+                [src]="
+                  isContactsOpen()
+                    ? '/assets/icons/task_form_arrow_up.svg'
+                    : '/assets/icons/task_form_arrow_down.svg'
+                "
+                width="24"
+                height="24"
+                alt=""
+              />
+            </button>
+            @if (isContactsOpen()) {
+              <ul id="assigned-contacts" class="contacts">
+                @for (contact of assignedContacts(); track contact.id) {
+                  <li class="contact">
+                    <app-avatar [name]="contact.name" [color]="contact.color" size="medium" />
+                    <span class="contact-name">{{ contact.name }}</span>
+                  </li>
+                }
+              </ul>
             }
-          </ul>
+          </div>
         </section>
       }
 
