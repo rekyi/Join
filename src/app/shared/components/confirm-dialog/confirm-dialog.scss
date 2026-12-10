@@ -1,0 +1,69 @@
+@use 'mixins' as *;
+
+.dialog {
+  width: min(30rem, calc(100% - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: unset;
+  border-radius: var(--element-radius-overlay);
+
+  color: var(--color-black);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-form);
+
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-black) 40%, transparent);
+  }
+}
+
+.content {
+  padding: 2.5rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @include below-tablet {
+    padding: 1.5rem;
+  }
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.text {
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+
+  @include below-tablet {
+    gap: 0.5rem;
+  }
+}
+
+.button-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.cancel-icon {
+  mask-image: url('/assets/icons/overlay_close.svg');
+}
+
+.delete-icon {
+  mask-image: url('/assets/icons/shared_delete.svg');
+}

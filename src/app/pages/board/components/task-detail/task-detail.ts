@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { ContactService } from '../../../../core/services/contact.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
+import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { Overlay } from '../../../../shared/components/overlay/overlay';
 import { TaskForm } from '../../../../shared/components/task-form/task-form';
 import { CATEGORIES, MAX_VISIBLE_AVATARS, PRIORITIES } from '../../../../shared/models/task.data';
@@ -22,7 +23,7 @@ import { TaskService } from '../../../../core/services/task.service';
     '(document:click)': 'handleDocumentClick($event)',
     '(keydown.escape)': 'handleEscape($event)',
   },
-  imports: [Avatar, Overlay, TaskForm],
+  imports: [Avatar, ConfirmDialog, Overlay, TaskForm],
   selector: 'app-task-detail',
   styleUrl: './task-detail.scss',
   templateUrl: './task-detail.html',
@@ -36,6 +37,7 @@ export class TaskDetail {
   protected readonly isSaving = this.taskService.isSaving;
   protected readonly isEditing = signal(false);
   protected readonly isContactsOpen = signal(false);
+  protected readonly isDeleteConfirmOpen = signal(false);
   private readonly contactsSelect = viewChild<ElementRef<HTMLElement>>('contactsSelect');
   private readonly contactsList = viewChild<ElementRef<HTMLElement>>('contactsList');
 
@@ -120,6 +122,7 @@ export class TaskDetail {
 
   /** Deletes the task and closes the overlay if that worked. */
   protected async deleteTask(): Promise<void> {
+    this.isDeleteConfirmOpen.set(false);
     const deleted = await this.taskService.deleteTask(this.task().id);
     if (deleted) this.closed.emit();
   }

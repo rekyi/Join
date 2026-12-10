@@ -118,7 +118,12 @@
       }
 
       <div class="task-actions">
-        <button class="action-button" type="button" [disabled]="isSaving()" (click)="deleteTask()">
+        <button
+          class="action-button"
+          type="button"
+          [disabled]="isSaving()"
+          (click)="isDeleteConfirmOpen.set(true)"
+        >
           <span class="action-icon delete-icon"></span>
           <span class="action-label" data-label="Delete">Delete</span>
         </button>
@@ -133,3 +138,12 @@
     </article>
   }
 </app-overlay>
+
+@if (isDeleteConfirmOpen()) {
+  <app-confirm-dialog
+    heading="Delete task"
+    [itemName]="task().title"
+    (confirmed)="deleteTask()"
+    (cancelled)="isDeleteConfirmOpen.set(false)"
+  />
+}
