@@ -22,9 +22,14 @@
   border-radius: var(--element-radius-overlay);
   background: var(--color-white);
   box-shadow: var(--shadow-form);
+  animation: slide-in-right 300ms ease-out;
 
   &:focus {
     outline: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 
