@@ -19,27 +19,27 @@
         <p class="description">{{ task().description }}</p>
       }
 
-      <div class="detail-row">
-        <span class="detail-label">Due date:</span>
-        <time>{{ formattedDueDate() }}</time>
-      </div>
+      <dl class="details">
+        <dt class="detail-label">Due date:</dt>
+        <dd>
+          <time [attr.datetime]="task().dueDate">{{ formattedDueDate() }}</time>
+        </dd>
 
-      <div class="detail-row">
-        <span class="detail-label">Priority:</span>
-        <span class="priority">
+        <dt class="detail-label">Priority:</dt>
+        <dd class="priority">
+          {{ priorityLabel() }}
           <img
             [src]="'/assets/icons/shared_prio_' + task().priority + '.svg'"
             alt=""
             width="20"
             height="20"
           />
-          {{ priorityLabel() }}
-        </span>
-      </div>
+        </dd>
+      </dl>
 
       @if (assignedContacts().length > 0) {
         <section class="section">
-          <h3>Assigned to</h3>
+          <h3 class="section-title">Assigned To:</h3>
           <ul class="contacts">
             @for (contact of assignedContacts(); track contact.id) {
               <li class="contact">
@@ -53,7 +53,7 @@
 
       @if (task().subtasks.length > 0) {
         <section class="section">
-          <h3>Subtasks</h3>
+          <h3 class="section-title">Subtasks</h3>
           <ul class="subtasks">
             @for (subtask of task().subtasks; track $index) {
               <li>
