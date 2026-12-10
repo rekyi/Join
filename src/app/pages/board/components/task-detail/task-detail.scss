@@ -6,6 +6,7 @@
   max-width: 100%;
   max-height: calc(100dvh - 8rem);
   overflow-y: auto;
+  scrollbar-gutter: stable;
 }
 
 .task-detail {
@@ -79,36 +80,113 @@
   gap: 0.75rem;
 }
 
-.contacts,
-.subtasks {
+.contacts-select {
+  position: relative;
+  padding-inline: 0.25rem;
+}
+
+.contacts-field {
+  width: 100%;
+  height: 3rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-grey-300);
+  border-radius: var(--element-radius-m);
+
+  background-color: var(--color-white);
+
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  transition: border-color var(--transition);
+
+  @include hover {
+    border-color: var(--color-grey-200);
+  }
+
+  &[aria-expanded='true'] {
+    border-color: var(--color-accent-dark);
+  }
+
+  @include focus-ring;
+}
+
+.contacts-field img {
+  flex-shrink: 0;
+  object-fit: none;
+}
+
+.field-avatars {
+  min-width: 0;
+  padding-right: 0.5rem;
+
+  display: flex;
+}
+
+.field-avatar {
+  margin-right: -0.5rem;
+}
+
+.more {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-white);
+  border-radius: 50%;
+
+  font-size: var(--font-size-m);
+  color: var(--color-white);
+  background-color: var(--color-grey-700);
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
 }
 
 .contacts {
-  max-height: 12rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--color-grey-300);
-  border-radius: var(--element-radius-m);
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  inset-inline: 0.25rem;
+  z-index: 1;
+  max-height: 15rem;
+  padding: 0.5rem 1rem;
   overflow-y: auto;
+  border-radius: var(--element-radius-m);
+
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-form);
   scrollbar-width: thin;
   scrollbar-color: var(--color-grey-500) transparent;
-  gap: 0.5rem;
-}
 
-.subtasks {
-  padding-inline: 0.25rem;
-
-  align-items: flex-start;
-  gap: 0.25rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .contact {
   min-height: 3.5rem;
 
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 1rem;
+}
+
+.contact-name {
+  min-width: 0;
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtasks {
+  padding-inline: 0.25rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
 }
 
 .subtask {
