@@ -31,12 +31,17 @@ export class ContactList {
   /** The contacts grouped by initial letter. */
   protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
 
+  /**
+   * Moves the focus to the list entry of a contact.
+   * @param id The id of the contact.
+   */
   focusEntry(id: number): void {
     const contacts = this.groups().flatMap((group) => group.contacts);
     const index = contacts.findIndex((contact) => contact.id === id);
     this.entries()[index]?.nativeElement.focus();
   }
 
+  /** Moves the focus to the add contact button. */
   focusAddButton(): void {
     this.addButton().nativeElement.focus();
   }

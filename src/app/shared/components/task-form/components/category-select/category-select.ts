@@ -37,7 +37,10 @@ export class CategorySelect {
     { initialValue: { value: null, hasError: false } },
   );
 
+  /** The selected category value, or `null` if none is selected. */
   protected readonly selectedValue = computed(() => this.controlState().value);
+
+  /** Whether the field was touched and is invalid. */
   protected readonly hasError = computed(() => this.controlState().hasError);
 
   /** The label of the selected category, if there is one. */
@@ -56,6 +59,10 @@ export class CategorySelect {
     this.closeList();
   }
 
+  /**
+   * Closes the open list without closing the overlay and focuses the field.
+   * @param event The Escape key event.
+   */
   protected handleEscape(event: Event): void {
     if (!this.isOpen()) {
       return;

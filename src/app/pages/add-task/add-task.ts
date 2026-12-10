@@ -16,6 +16,7 @@ export class AddTask {
   private readonly router = inject(Router);
   private readonly queryParams = toSignal(this.route.queryParamMap);
 
+  /** The status from the query parameter, or `todo` if it is missing or invalid. */
   protected readonly status = computed(() => {
     const value = this.queryParams()?.get('status');
     const isValidStatus = TASK_STATUSES.some((status) => status.value === value);

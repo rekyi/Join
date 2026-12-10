@@ -36,6 +36,7 @@ export class ContactDetail {
     this.isMenuOpen.set(false);
   }
 
+  /** Closes the open options menu and moves the focus back to the options button. */
   protected handleEscape(): void {
     if (!this.isMenuOpen()) return;
     this.closeMenu();

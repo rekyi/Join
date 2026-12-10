@@ -27,52 +27,72 @@ export class TaskCard {
 
   protected readonly isMoveMenuOpen = signal(false);
 
+  /** The display name of the task category. */
   protected readonly categoryLabel = computed(
     () => CATEGORIES.find((category) => category.value === this.task().category)?.label,
   );
 
+  /** The display name of the task priority, used as alt text of the priority icon. */
   protected readonly priorityLabel = computed(
     () =>
       PRIORITIES.find((priority) => priority.value === this.task().priority)?.label ??
       this.task().priority,
   );
 
+  /** The contacts assigned to the task. */
   protected readonly assignedContacts = computed(() =>
     this.contacts().filter((contact) => this.task().assignedTo.includes(contact.id)),
   );
 
+  /** The assigned contacts that get an avatar on the card. */
   protected readonly visibleContacts = computed(() =>
     this.assignedContacts().slice(0, MAX_VISIBLE_AVATARS),
   );
 
+  /** The number of assigned contacts behind the `+n` badge. */
   protected readonly hiddenCount = computed(() =>
     Math.max(this.assignedContacts().length - MAX_VISIBLE_AVATARS, 0),
   );
 
+  /** The number of finished subtasks. */
   protected readonly doneCount = computed(
     () => this.task().subtasks.filter((subtask) => subtask.isDone).length,
   );
 
+  /**
+   * Opens or closes the move menu without opening the task detail.
+   * @param event The click on the move button.
+   */
   protected toggleMoveMenu(event: MouseEvent): void {
     event.stopPropagation();
     this.isMoveMenuOpen.update((isOpen) => !isOpen);
   }
 
+  /**
+   * Closes the move menu and moves the task to another column.
+   * @param status The status of the target column.
+   */
   protected moveTask(status: TaskStatus): void {
     this.closeMoveMenu();
     void this.taskService.updateStatus(this.task().id, status);
   }
 
+  /** Closes the move menu. */
   protected closeMoveMenu(): void {
     this.isMoveMenuOpen.set(false);
   }
 
+  /** Closes the open move menu and moves the focus back to the move button. */
   protected handleEscape(): void {
     if (!this.isMoveMenuOpen()) return;
     this.closeMoveMenu();
     this.moveButton().nativeElement.focus();
   }
 
+  /**
+   * Closes the move menu when the pointer goes down outside the card.
+   * @param event The pointer event on the document.
+   */
   protected handleDocumentPointerDown(event: PointerEvent): void {
     if (this.elementRef.nativeElement.contains(event.target as Node)) return;
     this.closeMoveMenu();

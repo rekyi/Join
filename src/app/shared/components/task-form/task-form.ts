@@ -50,6 +50,7 @@ export class TaskForm {
   private readonly taskService = inject(TaskService);
 
   protected readonly isSaving = this.taskService.isSaving;
+  /** Whether the form edits an existing task instead of creating one. */
   protected readonly isEditMode = computed(() => !!this.task());
 
   protected readonly errors = signal(NO_TASK_ERRORS);
@@ -95,16 +96,29 @@ export class TaskForm {
     if (this.form.controls[field].valid) this.updateError(field);
   }
 
+  /**
+   * Shows the length hint while typing and clears an error as soon as it is fixed.
+   * @param field The name of the text field.
+   */
   protected handleTextInput(field: TaskTextField): void {
     if (this.isAtMaxLength(field) || this.errors()[field]) this.updateTextError(field);
   }
 
+  /**
+   * Shows the length hint if the field is full, otherwise the normal error message.
+   * @param field The name of the text field.
+   */
   protected updateTextError(field: TaskTextField): void {
     if (!this.isAtMaxLength(field)) return this.updateError(field);
     const message = `Max. ${TASK_MAX_LENGTHS[field]} characters`;
     this.errors.update((errors) => ({ ...errors, [field]: message }));
   }
 
+  /**
+   * Checks whether a text field has reached its maximum length.
+   * @param field The name of the text field.
+   * @returns `true` if no more characters fit.
+   */
   private isAtMaxLength(field: TaskTextField): boolean {
     return this.form.controls[field].value.length >= TASK_MAX_LENGTHS[field];
   }

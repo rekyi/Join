@@ -24,6 +24,7 @@ export class Board {
   private readonly tasks = inject(TaskService).tasks;
   private readonly belowDesktop = toSignal(inject(BreakpointObserver).observe(BELOW_DESKTOP));
 
+  /** Whether the viewport is narrower than the desktop breakpoint. */
   protected readonly isBelowDesktop = computed(() => this.belowDesktop()?.matches ?? false);
 
   protected readonly newTaskStatus = signal<TaskStatus | undefined>(undefined);
@@ -32,19 +33,23 @@ export class Board {
 
   protected readonly selectedTaskId = signal<number | undefined>(undefined);
 
+  /** The task shown in the detail overlay, if one is selected. */
   protected readonly selectedTask = computed(() =>
     this.tasks().find((task) => task.id === this.selectedTaskId()),
   );
-  
+
+  /** The tasks whose title or description contains the search term. */
   private readonly filteredTasks = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     return this.tasks().filter((task) => this.matchesSearch(task, term));
   });
 
+  /** Whether a search term is entered but no task matches it. */
   protected readonly hasNoResults = computed(
     () => this.searchTerm().trim() !== '' && this.filteredTasks().length === 0,
   );
 
+  /** The board columns, each with its filtered tasks. */
   protected readonly columns = computed(() =>
     TASK_STATUSES.map((status) => ({
       ...status,
@@ -52,6 +57,10 @@ export class Board {
     })),
   );
 
+  /**
+   * Opens the add task overlay, or the add task page on smaller screens.
+   * @param status The status the new task starts with.
+   */
   protected openAddTask(status: TaskStatus): void {
     if (this.isBelowDesktop()) {
       void this.router.navigate(['/add-task'], { queryParams: { status } });
@@ -60,6 +69,12 @@ export class Board {
     this.newTaskStatus.set(status);
   }
 
+  /**
+   * Checks whether the title or description of a task contains the search term.
+   * @param task The task to check.
+   * @param term The search term in lowercase.
+   * @returns `true` if the task matches.
+   */
   private matchesSearch(task: Task, term: string): boolean {
     const description = task.description ?? '';
     return task.title.toLowerCase().includes(term) || description.toLowerCase().includes(term);
