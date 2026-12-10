@@ -36,6 +36,7 @@ export class ContactDetail {
     this.isMenuOpen.set(false);
   }
 
+  /** Closes the options menu, focuses the options button and asks to delete the contact. */
   protected requestDeleteFromMenu(): void {
     this.closeMenu();
     this.optionsButton().nativeElement.focus();
