@@ -33,7 +33,7 @@
   transition: background-color var(--transition);
 
   @include hover {
-    background-color: var(--color-primary-hover);
+    background-color: var(--color-brand-hover);
   }
 
   @include focus-ring;
@@ -42,9 +42,9 @@
 .footer-link-active {
   border-radius: var(--element-radius-l);
   color: var(--color-white);
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-brand-active);
 
   @include hover {
-    background-color: var(--color-primary-dark);
+    background-color: var(--color-brand-active);
   }
 }

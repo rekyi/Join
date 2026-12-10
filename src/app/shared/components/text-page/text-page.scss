@@ -1,7 +1,7 @@
 @use 'mixins' as *;
 
 :host {
-  color: var(--color-black);
+  color: var(--color-text);
 
   display: block;
 }
@@ -51,7 +51,7 @@
   }
 
   @include hover {
-    background-color: var(--color-bg-hover);
+    background-color: var(--color-surface-hover);
   }
 
   @include focus-ring;

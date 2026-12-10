@@ -79,7 +79,7 @@
 
   @include hover {
     font-weight: 700;
-    color: var(--color-accent-dark);
+    color: var(--color-interactive);
   }
 
   @include focus-ring;
@@ -159,7 +159,7 @@
 }
 
 .email-link {
-  color: var(--color-link);
+  color: var(--color-text-link);
 }
 
 .options {
@@ -189,7 +189,7 @@
   transition: background-color var(--transition);
 
   @include hover {
-    background-color: var(--color-accent-dark);
+    background-color: var(--color-interactive);
   }
 
   @include focus-ring;
@@ -227,8 +227,8 @@
     color var(--transition);
 
   @include hover {
-    color: var(--color-accent-dark);
-    background-color: var(--color-bg-hover);
+    color: var(--color-interactive);
+    background-color: var(--color-surface-hover);
   }
 
   @include focus-ring;

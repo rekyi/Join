@@ -1,40 +1,34 @@
 :root {
   // Brand: sidebar, primary buttons, headings
   --color-primary: #2a3647;
-  // Active menu item, dark button hover
-  --color-primary-dark: #091931;
-  // Hover background of the sidebar menu items
-  --color-primary-hover: #2a3d59;
+  // Active menu item, pressed brand buttons
+  --color-brand-active: #091931;
+  // Hover background of the sidebar and footer menu items
+  --color-brand-hover: #2a3d59;
   // Light blue accent: highlights, active borders
   --color-accent: #29abe2;
-  // Dark teal: user initials in the header, contact overlay borders
-  --color-accent-dark: #124658;
+  // Hover and focus color of buttons, inputs and links, header initials
+  --color-interactive: #124658;
 
   // Text and surfaces on dark backgrounds
   --color-white: #ffffff;
-  // Legal page texts, close icons
-  --color-black: #000000;
+  // Default text: legal pages, inputs, dropdown entries
+  --color-text: #000000;
 
   // Page background
-  --color-bg: #f6f7f8;
-  // Hover background of list items and buttons
-  --color-bg-hover: #eeeeee;
-  // Hover background of the check button
-  --color-bg-hover-light: #edf2fa;
+  --color-page: #f6f7f8;
+  // Hover background of list items and icon buttons
+  --color-surface-hover: #eeeeee;
 
   // Form labels such as "Due date:" and "Priority:"
   --color-text-secondary: #42526e;
-  // Email links in the contact detail view
-  --color-link: #007cee;
+  // Email links in the contact list and detail view
+  --color-text-link: #007cee;
 
-  // Progress bar track
-  --color-grey-100: #f4f4f4;
   // Sidebar menu text and icons
   --color-grey-200: #e7e7e7;
   // Dividers and borders
   --color-grey-300: #d1d1d1;
-  // Sidebar footer links and icons
-  --color-grey-350: #cdcdcd;
   // Secondary text: task descriptions, empty column hints
   --color-grey-500: #a8a8a8;
   // Input icons and placeholders
@@ -43,24 +37,26 @@
   // Validation messages below form fields
   --color-error: #ff8190;
   // Log in and sign up errors: red field border and message
-  --color-error-dark: #e60026;
+  --color-error-strong: #e60026;
   // Input border while typing
-  --color-focus: #005dff;
+  --color-border-focus: #005dff;
 
   // Task priority "Urgent"
-  --color-urgent: #ff3d00;
+  --color-priority-urgent: #ff3d00;
   // Task priority "Medium"
-  --color-medium: #ffa800;
+  --color-priority-medium: #ffa800;
   // Task priority "Low"
-  --color-low: #7ae229;
+  --color-priority-low: #7ae229;
 
   // Task category label "User Story"
-  --color-user-story: #0038ff;
+  --color-category-story: #0038ff;
   // Task category label "Technical Task"
-  --color-technical-task: #1fd7c1;
+  --color-category-technical: #1fd7c1;
 
+  // Subtask progress bar track
+  --color-progress-track: #f4f4f4;
   // Subtask progress bar fill
-  --color-progress: #4589ff;
+  --color-progress-fill: #4589ff;
 
   // Hover background of the contact list entries
   --element-list-hover: linear-gradient(180deg, #f9f9f9, #f0f0f0);

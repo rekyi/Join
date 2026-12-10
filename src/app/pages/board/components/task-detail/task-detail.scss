@@ -30,17 +30,17 @@
   border-radius: var(--element-radius-s);
   font-size: 1.4375rem;
   color: var(--color-white);
-  background-color: var(--color-user-story);
+  background-color: var(--color-category-story);
 
   &.is-technical {
-    background-color: var(--color-technical-task);
+    background-color: var(--color-category-technical);
   }
 }
 
 .title {
   font-size: var(--font-size-h1);
   font-weight: 700;
-  color: var(--color-black);
+  color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
@@ -106,7 +106,7 @@
   }
 
   &[aria-expanded='true'] {
-    border-color: var(--color-accent-dark);
+    border-color: var(--color-interactive);
   }
 
   @include focus-ring;
@@ -240,7 +240,7 @@
   }
 
   @include hover {
-    background-color: var(--color-bg-hover);
+    background-color: var(--color-surface-hover);
 
     &::before {
       background-color: var(--color-grey-300);
@@ -278,7 +278,7 @@
 
   @include hover {
     font-weight: 700;
-    color: var(--color-accent-dark);
+    color: var(--color-interactive);
   }
 
   &:disabled {

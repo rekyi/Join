@@ -17,7 +17,7 @@
   border: unset;
   border-radius: var(--element-radius-m);
   font-size: var(--font-size-l);
-  color: var(--color-black);
+  color: var(--color-text);
   background-color: var(--color-white);
   box-shadow: var(--shadow-footer);
   cursor: pointer;
@@ -53,15 +53,15 @@
   color: var(--color-white);
 
   &.priority-urgent {
-    background-color: var(--color-urgent);
+    background-color: var(--color-priority-urgent);
   }
 
   &.priority-medium {
-    background-color: var(--color-medium);
+    background-color: var(--color-priority-medium);
   }
 
   &.priority-low {
-    background-color: var(--color-low);
+    background-color: var(--color-priority-low);
   }
 }
 

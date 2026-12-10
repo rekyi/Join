@@ -18,7 +18,7 @@ $initials-border: 0.1875rem;
 
 .header-title {
   font-size: var(--font-size-l);
-  color: var(--color-black);
+  color: var(--color-text);
 }
 
 .header-logo {
@@ -50,13 +50,13 @@ $initials-border: 0.1875rem;
   border-radius: 50%;
   font-size: var(--font-size-l);
   font-weight: 700;
-  color: var(--color-accent-dark);
+  color: var(--color-interactive);
   background-color: var(--color-white);
   cursor: pointer;
   transition: background-color var(--transition);
 
   @include hover {
-    background-color: var(--color-bg-hover);
+    background-color: var(--color-surface-hover);
   }
 
   @include focus-ring;
@@ -91,7 +91,7 @@ $initials-border: 0.1875rem;
   transition: background-color var(--transition);
 
   @include hover {
-    background-color: var(--color-primary-hover);
+    background-color: var(--color-brand-hover);
   }
 
   @include focus-ring;
