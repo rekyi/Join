@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { startWith, switchMap } from 'rxjs';
@@ -19,6 +19,7 @@ import { Avatar } from '../../../avatar/avatar';
 export class AssignedToSelect {
   private readonly contactService = inject(ContactService);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly search = viewChild.required<ElementRef<HTMLInputElement>>('search');
 
   readonly control = input.required<FormControl<number[]>>();
 
@@ -76,6 +77,7 @@ export class AssignedToSelect {
     }
     event.stopPropagation();
     this.closeList();
+    this.search().nativeElement.focus();
   }
 
   /** Opens the contact list. */

@@ -1,4 +1,13 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { ContactService } from '../../core/services/contact.service';
 import { ContactForm } from '../../shared/components/contact-form/contact-form';
 import { Overlay } from '../../shared/components/overlay/overlay';
@@ -15,6 +24,9 @@ import { ContactList } from './components/contact-list/contact-list';
 })
 export class Contacts {
   private readonly contactService = inject(ContactService);
+  private readonly injector = inject(Injector);
+  private readonly contactList = viewChild.required(ContactList);
+  private readonly backButton = viewChild<ElementRef<HTMLButtonElement>>('backButton');
 
   protected readonly contacts = this.contactService.contacts;
 
@@ -33,6 +45,28 @@ export class Contacts {
   protected readonly overlayTitle = computed(() =>
     this.editedContact() ? 'Edit contact' : 'Add contact',
   );
+
+  protected selectContact(id: number): void {
+    this.selectedId.set(id);
+    this.focusAfterRender(() => this.backButton()?.nativeElement.focus());
+  }
+
+  protected showList(): void {
+    const id = this.selectedId();
+    this.selectedId.set(undefined);
+    if (id !== undefined) this.focusAfterRender(() => this.contactList().focusEntry(id));
+  }
+
+  protected closeOverlay(): void {
+    this.isOverlayOpen.set(false);
+    this.focusAfterRender(() => this.backButton()?.nativeElement.focus());
+  }
+
+  protected handleDeleted(): void {
+    this.selectedId.set(undefined);
+    this.isOverlayOpen.set(false);
+    this.focusAfterRender(() => this.contactList().focusAddButton());
+  }
 
   /** Opens the overlay with an empty form. */
   protected openAddOverlay(): void {
@@ -55,7 +89,7 @@ export class Contacts {
    */
   protected handleSaved(contact: Contact): void {
     this.selectedId.set(contact.id);
-    this.isOverlayOpen.set(false);
+    this.closeOverlay();
   }
 
   /**
@@ -67,6 +101,11 @@ export class Contacts {
 
     if (wasDeleted && this.selectedId() === id) {
       this.selectedId.set(undefined);
+      this.focusAfterRender(() => this.contactList().focusAddButton());
     }
+  }
+
+  private focusAfterRender(focus: () => void): void {
+    afterNextRender(focus, { injector: this.injector });
   }
 }

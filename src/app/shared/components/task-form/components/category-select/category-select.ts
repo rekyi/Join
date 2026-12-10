@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { map, startWith, switchMap } from 'rxjs';
@@ -17,6 +17,7 @@ import { TaskCategory } from '../../../../models/task.model';
 })
 export class CategorySelect {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly field = viewChild.required<ElementRef<HTMLButtonElement>>('field');
 
   readonly control = input.required<FormControl<TaskCategory | null>>();
 
@@ -61,6 +62,7 @@ export class CategorySelect {
     }
     event.stopPropagation();
     this.closeList();
+    this.field().nativeElement.focus();
   }
 
   /** Opens or closes the category list. */
@@ -80,6 +82,7 @@ export class CategorySelect {
     this.control().setValue(value);
     this.control().markAsDirty();
     this.closeList();
+    this.field().nativeElement.focus();
   }
 
   /** Closes the list and marks the control as touched, so that errors become visible. */

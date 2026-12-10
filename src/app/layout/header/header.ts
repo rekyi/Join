@@ -1,10 +1,10 @@
-import { Component, ElementRef, inject, signal } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
   host: {
     '(document:click)': 'closeOnOutsideClick($event)',
-    '(document:keydown.escape)': 'closeMenu()',
+    '(document:keydown.escape)': 'handleEscape()',
   },
   imports: [RouterLink],
   selector: 'app-header',
@@ -13,6 +13,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Header {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   readonly isMenuOpen = signal(false);
 
   /** Opens or closes the user menu. */
@@ -23,6 +24,12 @@ export class Header {
   /** Closes the user menu. */
   closeMenu(): void {
     this.isMenuOpen.set(false);
+  }
+
+  handleEscape(): void {
+    if (!this.isMenuOpen()) return;
+    this.closeMenu();
+    this.menuButton().nativeElement.focus();
   }
 
   /**

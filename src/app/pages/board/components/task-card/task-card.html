@@ -4,6 +4,7 @@
   </span>
 
   <button
+    #moveButton
     class="move-button"
     type="button"
     aria-label="Move task to another column"
@@ -22,7 +23,11 @@
 }
 
 <div class="text">
-  <h3>{{ task().title }}</h3>
+  <h3>
+    <button class="open-button" type="button">
+      <span class="title">{{ task().title }}</span>
+    </button>
+  </h3>
 
   @if (task().description) {
     <p class="description">{{ task().description }}</p>

@@ -1,5 +1,6 @@
 <div class="add-bar">
   <button
+    #addButton
     appButton
     class="add-button"
     type="button"
@@ -19,6 +20,7 @@
         @for (contact of group.contacts; track contact.id) {
           <li>
             <button
+              #entry
               class="contact-entry"
               type="button"
               [class.is-active]="contact.id === selectedId()"
