@@ -60,3 +60,11 @@
     display: flex;
   }
 }
+
+.back-icon {
+  width: 32px;
+  height: 32px;
+
+  background-color: var(--color-interactive);
+  mask: url('/assets/icons/shared_arrow_back.svg') center / contain no-repeat;
+}

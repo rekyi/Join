@@ -97,6 +97,32 @@
   @include focus-ring;
 }
 
+.icon {
+  width: 24px;
+  height: 24px;
+
+  background-color: var(--color-text-strong);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.close-icon {
+  mask-image: url('/assets/icons/overlay_close.svg');
+}
+
+.check-icon {
+  mask-image: url('/assets/icons/task_form_subtask_check.svg');
+}
+
+.edit-icon {
+  mask-image: url('/assets/icons/shared_edit.svg');
+}
+
+.delete-icon {
+  mask-image: url('/assets/icons/shared_delete.svg');
+}
+
 .item-button {
   @include hover {
     background-color: var(--color-surface);

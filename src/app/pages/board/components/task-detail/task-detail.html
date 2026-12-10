@@ -69,16 +69,11 @@
                   }
                 </span>
                 <span class="field-count">{{ assignedContacts().length }} assigned</span>
-                <img
-                  [src]="
-                    isContactsOpen()
-                      ? '/assets/icons/task_form_arrow_up.svg'
-                      : '/assets/icons/task_form_arrow_down.svg'
-                  "
-                  width="24"
-                  height="24"
-                  alt=""
-                />
+                <span
+                  class="arrow-icon"
+                  aria-hidden="true"
+                  [class.is-open]="isContactsOpen()"
+                ></span>
               </button>
               @if (isContactsOpen()) {
                 <ul #contactsList id="assigned-contacts" class="contacts">
@@ -104,11 +99,15 @@
                 <button
                   class="subtask"
                   type="button"
-                  [class.is-done]="subtask.isDone"
                   [disabled]="subtask.id === undefined"
                   [attr.aria-pressed]="subtask.isDone"
                   (click)="toggleSubtask(subtask.id)"
                 >
+                  <span
+                    class="subtask-check"
+                    aria-hidden="true"
+                    [class.is-done]="subtask.isDone"
+                  ></span>
                   <span class="subtask-title">{{ subtask.title }}</span>
                 </button>
               </li>

@@ -20,7 +20,7 @@
         aria-label="Clear subtask"
         (click)="clearDraft(); subtaskInput.focus()"
       >
-        <img src="/assets/icons/overlay_close.svg" width="24" height="24" alt="" />
+        <span class="icon close-icon" aria-hidden="true"></span>
       </button>
       <span class="divider"></span>
       <button
@@ -29,7 +29,7 @@
         aria-label="Add subtask"
         (click)="addSubtask(); subtaskInput.focus()"
       >
-        <img src="/assets/icons/task_form_subtask_check.svg" width="24" height="24" alt="" />
+        <span class="icon check-icon" aria-hidden="true"></span>
       </button>
     </div>
   }
@@ -59,7 +59,7 @@
               aria-label="Delete subtask"
               (click)="deleteSubtask($index)"
             >
-              <img src="/assets/icons/shared_delete.svg" width="24" height="24" alt="" />
+              <span class="icon delete-icon" aria-hidden="true"></span>
             </button>
             <span class="divider"></span>
             <button
@@ -68,7 +68,7 @@
               aria-label="Save subtask"
               (click)="saveEdit($index)"
             >
-              <img src="/assets/icons/task_form_subtask_check.svg" width="24" height="24" alt="" />
+              <span class="icon check-icon" aria-hidden="true"></span>
             </button>
           </div>
         </li>
@@ -82,7 +82,7 @@
               aria-label="Edit subtask"
               (click)="startEdit($index)"
             >
-              <img src="/assets/icons/shared_edit.svg" width="24" height="24" alt="" />
+              <span class="icon edit-icon" aria-hidden="true"></span>
             </button>
             <span class="divider item-divider"></span>
             <button
@@ -91,7 +91,7 @@
               aria-label="Delete subtask"
               (click)="deleteSubtask($index)"
             >
-              <img src="/assets/icons/shared_delete.svg" width="24" height="24" alt="" />
+              <span class="icon delete-icon" aria-hidden="true"></span>
             </button>
           </div>
         </li>

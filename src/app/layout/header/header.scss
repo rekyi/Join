@@ -40,6 +40,13 @@ $initials-border: 0.1875rem;
   @include focus-ring;
 }
 
+.help-icon {
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-text-muted);
+  mask: url('/assets/icons/header_help.svg') center / contain no-repeat;
+}
+
 .initials-button {
   display: flex;
   align-items: center;

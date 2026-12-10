@@ -53,6 +53,14 @@
   }
 }
 
+.back-icon {
+  width: 32px;
+  height: 32px;
+
+  background-color: var(--color-interactive);
+  mask: url('/assets/icons/shared_arrow_back.svg') center / contain no-repeat;
+}
+
 .content:not(.is-detail-open) .contact-view {
   @include below-desktop {
     position: absolute;

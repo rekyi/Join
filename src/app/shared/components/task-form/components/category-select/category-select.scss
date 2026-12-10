@@ -75,9 +75,17 @@
   white-space: nowrap;
 }
 
-.arrow {
+.arrow-icon {
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
-  object-fit: none;
+
+  background-color: var(--color-text-strong);
+  mask: url('/assets/icons/task_form_arrow_down.svg') center no-repeat;
+
+  &.is-open {
+    mask-image: url('/assets/icons/task_form_arrow_up.svg');
+  }
 }
 
 .list {

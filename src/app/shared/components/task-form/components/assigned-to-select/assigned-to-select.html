@@ -27,16 +27,7 @@
         [attr.aria-expanded]="isOpen()"
         (click)="toggleList()"
       >
-        <img
-          [src]="
-            isOpen()
-              ? '/assets/icons/task_form_arrow_up.svg'
-              : '/assets/icons/task_form_arrow_down.svg'
-          "
-          width="24"
-          height="24"
-          alt=""
-        />
+        <span class="arrow-icon" aria-hidden="true" [class.is-open]="isOpen()"></span>
       </button>
     </div>
     @if (isOpen() && filteredContacts().length > 0) {

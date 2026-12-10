@@ -15,17 +15,7 @@
       (click)="toggleList()"
     >
       <span class="value">{{ selectedLabel() ?? 'Select task category' }}</span>
-      <img
-        class="arrow"
-        [src]="
-          isOpen()
-            ? '/assets/icons/task_form_arrow_up.svg'
-            : '/assets/icons/task_form_arrow_down.svg'
-        "
-        width="24"
-        height="24"
-        alt=""
-      />
+      <span class="arrow-icon" aria-hidden="true" [class.is-open]="isOpen()"></span>
     </button>
     @if (isOpen()) {
       <div id="category-list" class="list" role="listbox" aria-label="Categories">
