@@ -46,8 +46,11 @@
 
 <div class="card-footer">
   <div class="avatars">
-    @for (contact of assignedContacts(); track contact.id) {
+    @for (contact of visibleContacts(); track contact.id) {
       <app-avatar class="avatar" size="small" [name]="contact.name" [color]="contact.color" />
+    }
+    @if (hiddenCount() > 0) {
+      <span class="avatar more">+{{ hiddenCount() }}</span>
     }
   </div>
 

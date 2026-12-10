@@ -13,11 +13,9 @@ import { ContactService } from '../../../../core/services/contact.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Overlay } from '../../../../shared/components/overlay/overlay';
 import { TaskForm } from '../../../../shared/components/task-form/task-form';
-import { CATEGORIES, PRIORITIES } from '../../../../shared/models/task.data';
+import { CATEGORIES, MAX_VISIBLE_AVATARS, PRIORITIES } from '../../../../shared/models/task.data';
 import { Task } from '../../../../shared/models/task.model';
 import { TaskService } from '../../../../core/services/task.service';
-
-const MAX_VISIBLE_AVATARS = 5;
 
 @Component({
   host: {

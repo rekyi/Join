@@ -1,5 +1,7 @@
 import { TaskCategory, TaskOption, TaskPriority, TaskStatus } from './task.model';
 
+export const MAX_VISIBLE_AVATARS = 3;
+
 export const TASK_STATUSES: readonly TaskOption<TaskStatus>[] = [
   { value: 'todo', label: 'To do' },
   { value: 'in-progress', label: 'In progress' },
