@@ -1,8 +1,4 @@
-<app-overlay
-  variant="plain"
-  title="Task details"
-  (closed)="closed.emit()"
->
+<app-overlay variant="plain" title="Task details" (closed)="closed.emit()">
   <h2>{{ task().title }}</h2>
 
   @if (task().description) {
@@ -12,4 +8,12 @@
   <p>Status: {{ task().status }}</p>
   <p>Due date: {{ task().dueDate }}</p>
   <p>Priority: {{ task().priority }}</p>
+
+  <div class="task-actions">
+    <button class="edit-button" type="button">
+      <img src="/assets/icons/shared_edit.svg" alt="" width="20" height="20" />
+      Edit
+    </button>
+  </div>
+  
 </app-overlay>
