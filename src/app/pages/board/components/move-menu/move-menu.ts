@@ -12,6 +12,7 @@ export class MoveMenu {
   readonly status = input.required<TaskStatus>();
   readonly moved = output<TaskStatus>();
 
+  /** All other columns, each with the arrow direction it lies in. */
   protected readonly targets = computed(() => {
     const currentIndex = TASK_STATUSES.findIndex(({ value }) => value === this.status());
 

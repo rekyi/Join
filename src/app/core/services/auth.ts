@@ -19,10 +19,16 @@ export class AuthService {
   readonly session = signal<Session | null>(null);
   readonly isReady = signal(false);
   readonly isSaving = signal(false);
+  /** Whether a user or guest is logged in. */
   readonly isLoggedIn = computed(() => this.session() !== null);
+
+  /** Whether the current session belongs to a guest. */
   readonly isGuest = computed(() => this.session()?.user.is_anonymous ?? false);
+
+  /** The name from the user metadata, or an empty string for guests. */
   readonly userName = computed<string>(() => this.session()?.user.user_metadata['name'] ?? '');
 
+  /** Keeps the session signal in sync with Supabase Auth. */
   constructor() {
     this.auth.onAuthStateChange((_event, session) => {
       this.session.set(session);
@@ -30,16 +36,33 @@ export class AuthService {
     });
   }
 
+  /**
+   * Logs a user in with email and password.
+   * @param email The email address from the form.
+   * @param password The password from the form.
+   * @returns `true` if the login worked, otherwise `false`.
+   */
   async logIn(email: string, password: string): Promise<boolean> {
     return this.runAuth(() =>
       this.auth.signInWithPassword({ email: this.normalizeEmail(email), password }),
     );
   }
 
+  /**
+   * Logs in as a guest without an account.
+   * @returns `true` if the login worked, otherwise `false`.
+   */
   async logInAsGuest(): Promise<boolean> {
     return this.runAuth(() => this.auth.signInAnonymously());
   }
 
+  /**
+   * Creates an account and stores the name in the user metadata.
+   * @param name The full name from the form.
+   * @param email The email address from the form.
+   * @param password The password from the form.
+   * @returns `true` if the account was created, otherwise `false`.
+   */
   async signUp(name: string, email: string, password: string): Promise<boolean> {
     return this.runAuth(() =>
       this.auth.signUp({
@@ -50,10 +73,19 @@ export class AuthService {
     );
   }
 
+  /**
+   * Ends the current session.
+   * @returns `true` if the logout worked, otherwise `false`.
+   */
   async logOut(): Promise<boolean> {
     return this.runAuth(() => this.auth.signOut());
   }
 
+  /**
+   * Runs an auth request, tracks the saving state and handles errors.
+   * @param request The Supabase Auth call to run.
+   * @returns `true` if the request worked, otherwise `false`.
+   */
   private async runAuth(request: () => Promise<{ error: unknown }>): Promise<boolean> {
     this.isSaving.set(true);
     try {
@@ -68,11 +100,20 @@ export class AuthService {
     }
   }
 
+  /**
+   * Shows an error toast unless the error is expected, like wrong credentials.
+   * @param error The error thrown by the auth request.
+   */
   private handleError(error: unknown): void {
     if (isAuthApiError(error) && EXPECTED_ERROR_CODES.includes(error.code ?? '')) return;
     this.toastService.showToast('Something went wrong. Please try again.');
   }
 
+  /**
+   * Trims an email address and converts it to lowercase.
+   * @param email The email address from the form.
+   * @returns The normalized email address.
+   */
   private normalizeEmail(email: string): string {
     return email.trim().toLowerCase();
   }

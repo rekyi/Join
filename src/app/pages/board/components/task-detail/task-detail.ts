@@ -39,64 +39,86 @@ export class TaskDetail {
   private readonly contactsSelect = viewChild<ElementRef<HTMLElement>>('contactsSelect');
   private readonly contactsList = viewChild<ElementRef<HTMLElement>>('contactsList');
 
+  /** The display name of the task category. */
   protected readonly categoryLabel = computed(
     () =>
       CATEGORIES.find(({ value }) => value === this.task().category)?.label ?? this.task().category,
   );
 
+  /** The display name of the task priority. */
   protected readonly priorityLabel = computed(
     () =>
       PRIORITIES.find(({ value }) => value === this.task().priority)?.label ?? this.task().priority,
   );
 
+  /** The due date as `dd/mm/yyyy`. */
   protected readonly formattedDueDate = computed(() => {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.task().dueDate);
 
     return match ? `${match[3]}/${match[2]}/${match[1]}` : this.task().dueDate;
   });
 
+  /** The contacts assigned to the task. */
   protected readonly assignedContacts = computed(() =>
     this.contacts().filter((contact) => this.task().assignedTo.includes(contact.id)),
   );
 
+  /** The only assigned contact, or `null` if there are none or several. */
   protected readonly soleContact = computed(() => {
     const contacts = this.assignedContacts();
     return contacts.length === 1 ? contacts[0] : null;
   });
 
+  /** The assigned contacts that get an avatar in the collapsed list. */
   protected readonly visibleContacts = computed(() =>
     this.assignedContacts().slice(0, MAX_VISIBLE_AVATARS),
   );
 
+  /** The number of assigned contacts behind the `+n` badge. */
   protected readonly hiddenCount = computed(() =>
     Math.max(this.assignedContacts().length - MAX_VISIBLE_AVATARS, 0),
   );
 
+  /** Scrolls the opened contact list into view. */
   constructor() {
     effect(() => this.contactsList()?.nativeElement.scrollIntoView({ block: 'nearest' }));
   }
 
+  /** Opens or closes the list of assigned contacts. */
   protected toggleContacts(): void {
     this.isContactsOpen.update((isOpen) => !isOpen);
   }
 
+  /**
+   * Closes the contact list when the user clicks outside of it.
+   * @param event The click on the document.
+   */
   protected handleDocumentClick(event: MouseEvent): void {
     const select = this.contactsSelect()?.nativeElement;
     if (!this.isContactsOpen() || select?.contains(event.target as Node)) return;
     this.isContactsOpen.set(false);
   }
 
+  /**
+   * Closes the open contact list without closing the overlay.
+   * @param event The Escape key event.
+   */
   protected handleEscape(event: Event): void {
     if (!this.isContactsOpen()) return;
     event.stopPropagation();
     this.isContactsOpen.set(false);
   }
 
+  /**
+   * Marks a subtask as done or not done.
+   * @param subtaskId The id of the subtask, `undefined` for unsaved subtasks.
+   */
   protected toggleSubtask(subtaskId: number | undefined): void {
     if (subtaskId === undefined) return;
     void this.taskService.toggleSubtask(this.task().id, subtaskId);
   }
 
+  /** Deletes the task and closes the overlay if that worked. */
   protected async deleteTask(): Promise<void> {
     const deleted = await this.taskService.deleteTask(this.task().id);
     if (deleted) this.closed.emit();

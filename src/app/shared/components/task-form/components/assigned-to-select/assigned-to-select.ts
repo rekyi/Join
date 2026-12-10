@@ -71,6 +71,10 @@ export class AssignedToSelect {
     this.closeList();
   }
 
+  /**
+   * Closes the open list without closing the overlay and focuses the search field.
+   * @param event The Escape key event.
+   */
   protected handleEscape(event: Event): void {
     if (!this.isOpen()) {
       return;

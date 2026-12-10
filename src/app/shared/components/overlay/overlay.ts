@@ -46,6 +46,7 @@ export class Overlay {
     inject(DestroyRef).onDestroy(() => this.restoreFocus());
   }
 
+  /** Moves the focus back to the element that opened the overlay. */
   private restoreFocus(): void {
     if (this.previousFocus instanceof HTMLElement) this.previousFocus.focus();
   }

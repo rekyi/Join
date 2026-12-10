@@ -26,6 +26,7 @@ export class Header {
     this.isMenuOpen.set(false);
   }
 
+  /** Closes the open user menu and moves the focus back to the initials button. */
   handleEscape(): void {
     if (!this.isMenuOpen()) return;
     this.closeMenu();

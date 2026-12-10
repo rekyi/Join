@@ -23,15 +23,26 @@ export class BoardColumn {
   readonly taskSelected = output<number>();
   protected readonly dragDelay = DRAG_DELAY;
 
+  /** The sort position of every task, used as CSS `order` of its card. */
   protected readonly taskOrder = computed(() => {
     const sorted = [...this.taskService.tasks()].sort((a, b) => this.compareTasks(a, b));
     return new Map(sorted.map((task, index) => [task.id, index]));
   });
 
+  /**
+   * Moves a dropped task into this column.
+   * @param event The drop event with the dragged task.
+   */
   protected moveTask({ item }: CdkDragDrop<unknown, unknown, Task>): void {
     void this.taskService.updateStatus(item.data.id, this.column().value);
   }
 
+  /**
+   * Sorts tasks by due date, then by priority, then by id.
+   * @param a The first task.
+   * @param b The second task.
+   * @returns A negative number if `a` comes first, a positive number if `b` comes first.
+   */
   private compareTasks(a: Task, b: Task): number {
     return (
       a.dueDate.localeCompare(b.dueDate) ||
@@ -40,6 +51,11 @@ export class BoardColumn {
     );
   }
 
+  /**
+   * Returns the position of the task priority, with urgent first.
+   * @param task The task to rank.
+   * @returns The index of the priority in `PRIORITIES`.
+   */
   private getPriorityRank(task: Task): number {
     return PRIORITIES.findIndex(({ value }) => value === task.priority);
   }

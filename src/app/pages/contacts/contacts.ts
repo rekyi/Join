@@ -46,22 +46,29 @@ export class Contacts {
     this.editedContact() ? 'Edit contact' : 'Add contact',
   );
 
+  /**
+   * Shows the details of a contact and focuses the back button on mobile.
+   * @param id The id of the selected contact.
+   */
   protected selectContact(id: number): void {
     this.selectedId.set(id);
     this.focusAfterRender(() => this.backButton()?.nativeElement.focus());
   }
 
+  /** Goes back to the contact list on mobile and focuses the contact shown before. */
   protected showList(): void {
     const id = this.selectedId();
     this.selectedId.set(undefined);
     if (id !== undefined) this.focusAfterRender(() => this.contactList().focusEntry(id));
   }
 
+  /** Closes the overlay and focuses the back button on mobile. */
   protected closeOverlay(): void {
     this.isOverlayOpen.set(false);
     this.focusAfterRender(() => this.backButton()?.nativeElement.focus());
   }
 
+  /** Clears the selection after the contact was deleted in the overlay. */
   protected handleDeleted(): void {
     this.selectedId.set(undefined);
     this.isOverlayOpen.set(false);
@@ -105,6 +112,10 @@ export class Contacts {
     }
   }
 
+  /**
+   * Runs a focus call after the next render, when the target element exists.
+   * @param focus The function that moves the focus.
+   */
   private focusAfterRender(focus: () => void): void {
     afterNextRender(focus, { injector: this.injector });
   }
