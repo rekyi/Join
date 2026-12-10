@@ -102,6 +102,10 @@ export class Contacts {
     this.closeOverlay();
   }
 
+  /**
+   * Closes the delete dialog and deletes the contact.
+   * @param id The id of the contact to delete.
+   */
   protected confirmDelete(id: number): void {
     this.contactToDelete.set(undefined);
     void this.deleteContact(id);

@@ -37,6 +37,7 @@ export class Header {
   private readonly themeInputs = viewChildren<ElementRef<HTMLInputElement>>('themeInput');
   protected readonly theme = inject(ThemeService);
   protected readonly themeOptions = THEME_OPTIONS;
+  /** The logo that fits the active theme. */
   protected readonly logoSrc = computed(() => HEADER_LOGOS[this.theme.activeTheme()]);
   protected readonly isAppearanceOpen = signal(false);
   readonly isMenuOpen = signal(false);
@@ -51,11 +52,13 @@ export class Header {
     this.isMenuOpen.set(true);
   }
 
+  /** Shows the appearance view and moves the focus to the selected theme. */
   protected openAppearance(): void {
     this.isAppearanceOpen.set(true);
     afterNextRender(() => this.focusCheckedTheme(), { injector: this.injector });
   }
 
+  /** Goes back to the main menu and moves the focus to the appearance button. */
   protected closeAppearance(): void {
     this.isAppearanceOpen.set(false);
     afterNextRender(() => this.appearanceButton()?.nativeElement.focus(), {
@@ -63,6 +66,7 @@ export class Header {
     });
   }
 
+  /** Moves the focus to the radio button of the selected theme. */
   private focusCheckedTheme(): void {
     const checkedInput = this.themeInputs().find((input) => input.nativeElement.checked);
     checkedInput?.nativeElement.focus();
