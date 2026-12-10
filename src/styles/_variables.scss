@@ -172,9 +172,14 @@
   --footer-height: 5rem;
 
   // Hover and click transitions (course rule: 75–125 ms), off for reduced motion
+  // and while ThemeService switches the theme
   --transition: 100ms ease-in-out;
 
   @media (prefers-reduced-motion: reduce) {
+    --transition: 0ms;
+  }
+
+  &.is-theme-switching {
     --transition: 0ms;
   }
 }
