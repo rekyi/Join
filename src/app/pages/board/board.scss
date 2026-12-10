@@ -165,14 +165,21 @@
 .add-task {
   width: 64.75rem;
   max-width: 100%;
-  padding: 1.25rem 1.875rem 0;
+  height: min(48.375rem, calc(100dvh - 8rem));
+  padding: 1.25rem 1.625rem 1rem 2.125rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+
+  scrollbar-color: var(--color-grey-500) transparent;
 
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
+  gap: 2rem;
 
   @include below-desktop {
+    height: auto;
     padding: 0;
+    overflow-y: visible;
 
     gap: 1.5rem;
   }

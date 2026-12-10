@@ -46,11 +46,12 @@
     </div>
   }
 </div>
-@if (newTaskStatus()) {
+
+@if (newTaskStatus(); as status) {
   <app-overlay variant="plain" title="Add Task" (closed)="newTaskStatus.set(undefined)">
     <div class="add-task">
       <h2>Add Task</h2>
-      <app-task-form />
+      <app-task-form [status]="status" (saved)="newTaskStatus.set(undefined)" />
     </div>
   </app-overlay>
 }

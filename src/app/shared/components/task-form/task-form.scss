@@ -1,12 +1,28 @@
 @use 'mixins' as *;
 
-.task-form {
+:host {
   display: flex;
   flex-direction: column;
+  flex-grow: 1;
+}
+
+.task-form {
+  max-width: 61rem;
+  min-height: 37.5rem;
+
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
   gap: 1.5rem;
 }
 
+:host-context(app-overlay) .task-form {
+  min-height: auto;
+}
+
 .form-columns {
+  min-height: 26.5rem;
+
   display: flex;
   gap: 3rem;
 }
@@ -22,6 +38,8 @@
 .form-column-side {
   padding-left: 3rem;
   border-left: 1px solid var(--color-grey-700);
+
+  flex-basis: calc(30.5rem + 1px);
 }
 
 .form-field {
@@ -117,6 +135,8 @@
 }
 
 .form-actions {
+  margin-top: auto;
+
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
@@ -137,7 +157,13 @@
 }
 
 @include below-desktop {
+  .task-form {
+    min-height: 0;
+  }
+
   .form-columns {
+    min-height: 0;
+
     flex-direction: column;
     gap: 1.5rem;
   }
