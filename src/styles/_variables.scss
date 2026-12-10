@@ -31,8 +31,10 @@
   // Email links in the contact list and detail view
   --color-text-link: #007cee;
 
-  // Menu text and icons on the brand fill: sidebar, mobile footer, user menu
+  // Menu text and icons on the brand fill: sidebar, mobile footer
   --color-text-nav: #e7e7e7;
+  // Link text in the user menu on the brand fill
+  --color-text-menu: #cdcdcd;
   // Muted text: placeholders, task descriptions, field icons, "+N" avatar
   --color-text-muted: #686868;
   // Faint text: subtask input placeholder
@@ -45,9 +47,9 @@
   --color-border: #d1d1d1;
   // Hover border of the search field, inputs and selects
   --color-border-subtle: #e7e7e7;
-  // Contact form inputs, subtask dividers, drag placeholder outline
+  // Subtask dividers, drag placeholder outline
   --color-border-muted: #a8a8a8;
-  // Search field, empty column hint, form column divider, mobile contact inputs
+  // Search field, empty column hint, form column divider, contact form inputs
   --color-border-strong: #686868;
 
   // Scrollbar thumb
