@@ -37,7 +37,7 @@
   width: 100%;
   min-height: 3.125rem;
   padding: 0.75rem 3.5rem 0.75rem 1.3125rem;
-  border: 1px solid var(--color-border-muted);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--element-radius-m);
   font-size: var(--font-size-l);
   line-height: 1.2;
@@ -139,7 +139,6 @@
   .form-field input {
     min-height: 2.5625rem;
     padding-block: 0.4375rem;
-    border-color: var(--color-border-strong);
   }
 
   .form-actions {

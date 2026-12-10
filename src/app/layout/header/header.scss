@@ -87,7 +87,7 @@ $initials-border: 0.1875rem;
   border-radius: var(--element-radius-s);
   font-size: var(--font-size-m);
   white-space: nowrap;
-  color: var(--color-text-nav);
+  color: var(--color-text-menu);
   transition: background-color var(--transition);
 
   @include hover {
