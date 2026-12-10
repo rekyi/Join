@@ -86,7 +86,7 @@ $card-shadow-space: 0.75rem;
   overflow: hidden auto;
   scrollbar-width: thin;
 
-  scrollbar-color: var(--color-grey-500) transparent;
+  scrollbar-color: var(--color-scrollbar) transparent;
 
   display: flex;
   flex-direction: column;
@@ -110,7 +110,7 @@ $card-shadow-space: 0.75rem;
 
   &.cdk-drag-placeholder {
     border-radius: var(--element-radius-overlay);
-    outline: 1px dashed var(--color-grey-500);
+    outline: 1px dashed var(--color-border-muted);
     outline-offset: -1px;
   }
 
@@ -136,14 +136,14 @@ $card-shadow-space: 0.75rem;
 .empty-hint {
   min-height: 3rem;
   padding: 0.5rem 1rem;
-  border: 1px dashed var(--color-grey-700);
+  border: 1px dashed var(--color-border-strong);
   border-radius: var(--element-radius-m);
 
   font-family: var(--font-secondary);
   font-size: var(--font-size-m);
   text-align: center;
-  color: var(--color-grey-700);
-  background-color: var(--color-grey-200);
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-muted);
   box-shadow: var(--shadow-soft);
 
   display: grid;

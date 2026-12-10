@@ -29,7 +29,7 @@
   font-size: clamp(var(--font-size-s), 0.35rem + 2.63vw, var(--font-size-m));
   text-align: center;
   white-space: nowrap;
-  color: var(--color-grey-200);
+  color: var(--color-text-nav);
   transition: background-color var(--transition);
 
   @include hover {

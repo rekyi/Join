@@ -23,20 +23,35 @@
   --color-page: #f6f7f8;
   // Hover background of list items and icon buttons
   --color-surface-hover: #eeeeee;
+  // Dimmed page behind overlays and dialogs (black, 40 %)
+  --color-backdrop: #00000066;
 
   // Form labels such as "Due date:" and "Priority:"
   --color-text-secondary: #42526e;
   // Email links in the contact list and detail view
   --color-text-link: #007cee;
 
-  // Sidebar menu text and icons
-  --color-grey-200: #e7e7e7;
-  // Dividers and borders
-  --color-grey-300: #d1d1d1;
-  // Secondary text: task descriptions, empty column hints
-  --color-grey-500: #a8a8a8;
-  // Input icons and placeholders
-  --color-grey-700: #686868;
+  // Menu text and icons on the brand fill: sidebar, mobile footer, user menu
+  --color-text-nav: #e7e7e7;
+  // Muted text: placeholders, task descriptions, field icons, "+N" avatar
+  --color-text-muted: #686868;
+  // Faint text: subtask input placeholder
+  --color-text-faint: #d1d1d1;
+
+  // Background of the empty column hint
+  --color-surface-muted: #e7e7e7;
+
+  // Default border: inputs, selects, dividers, avatar placeholder
+  --color-border: #d1d1d1;
+  // Hover border of the search field, inputs and selects
+  --color-border-subtle: #e7e7e7;
+  // Contact form inputs, subtask dividers, drag placeholder outline
+  --color-border-muted: #a8a8a8;
+  // Search field, empty column hint, form column divider, mobile contact inputs
+  --color-border-strong: #686868;
+
+  // Scrollbar thumb
+  --color-scrollbar: #a8a8a8;
 
   // Validation messages below form fields
   --color-error: #ff8190;

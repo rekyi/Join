@@ -44,7 +44,7 @@
   width: 100%;
   height: 3rem;
   padding-inline: 1rem;
-  border: 1px solid var(--color-grey-300);
+  border: 1px solid var(--color-border);
   border-radius: var(--element-radius-m);
 
   color: var(--color-text);
@@ -57,7 +57,7 @@
   gap: 1rem;
 
   @include hover {
-    border-color: var(--color-grey-200);
+    border-color: var(--color-border-subtle);
   }
 
   @include focus-ring;

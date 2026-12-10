@@ -144,7 +144,7 @@ $avatar-overlap: 0.5rem;
 .description {
   overflow: hidden;
 
-  color: var(--color-grey-700);
+  color: var(--color-text-muted);
 
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -238,7 +238,7 @@ $avatar-overlap: 0.5rem;
 
   font-size: var(--font-size-m);
   color: var(--color-text-inverse);
-  background-color: var(--color-grey-700);
+  background-color: var(--color-text-muted);
 
   display: flex;
   flex-shrink: 0;
