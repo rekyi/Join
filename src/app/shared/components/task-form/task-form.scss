@@ -192,6 +192,14 @@
 }
 
 @include below-desktop {
+  :host-context(app-add-task) .form-actions {
+    position: sticky;
+    bottom: 0;
+    margin-inline: -1rem;
+    padding: 1rem;
+    background-color: var(--color-bg);
+  }
+
   .task-form {
     min-height: 0;
   }

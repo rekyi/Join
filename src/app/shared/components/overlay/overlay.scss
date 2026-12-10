@@ -163,7 +163,7 @@
 }
 
 .plain .close-button {
-  right: 2.5rem;
+  right: 4.5rem;
 
   color: var(--color-primary);
 
@@ -172,8 +172,8 @@
   }
 
   @include below-desktop {
-    top: 2rem;
-    right: 1.5rem;
+    top: 3rem;
+    right: 2rem;
   }
 }
 
