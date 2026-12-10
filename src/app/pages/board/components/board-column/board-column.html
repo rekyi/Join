@@ -23,7 +23,7 @@
       cdkDrag
       [cdkDragData]="task"
       [cdkDragStartDelay]="dragDelay"
-      [style.order]="task.id"
+      [style.order]="taskOrder().get(task.id)"
     >
       <app-task-card class="card" [task]="task" (click)="taskSelected.emit(task.id)" />
     </li>
