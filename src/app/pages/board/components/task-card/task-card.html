@@ -13,10 +13,12 @@
 </div>
 
 @if (isMoveMenuOpen()) {
- <app-move-menu
-  [status]="task().status"
-  (moved)="moveTask($event)"
-/>
+  <app-move-menu
+    class="move-menu"
+    [status]="task().status"
+    (moved)="moveTask($event)"
+    (click)="$event.stopPropagation()"
+  />
 }
 
 <div class="text">
