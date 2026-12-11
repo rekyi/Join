@@ -7,12 +7,13 @@
     height="120"
   />
   <ul class="menu-list">
-    @for (item of navigationItems; track item.path) {
+    @for (item of navigationItems(); track item.path) {
       <li>
         <a
           class="menu-link"
           [routerLink]="item.path"
           routerLinkActive="menu-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
           ariaCurrentWhenActive="page"
         >
           <img class="menu-icon" [src]="item.icon" alt="" width="30" height="30" />
