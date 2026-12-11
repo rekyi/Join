@@ -11,3 +11,9 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   { label: 'Board', path: '/board', icon: '/assets/icons/navbar_board.svg' },
   { label: 'Contacts', path: '/contacts', icon: '/assets/icons/navbar_contacts.svg' },
 ];
+
+export const LOG_IN_ITEM: NavigationItem = {
+  label: 'Log In',
+  path: '/',
+  icon: '/assets/icons/navbar_log_in.svg',
+};

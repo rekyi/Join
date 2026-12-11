@@ -23,6 +23,7 @@ export class AuthService {
   readonly isFreshLogin = signal(false);
   /** Whether a user or guest is logged in. */
   readonly isLoggedIn = computed(() => this.session() !== null);
+  readonly isLoggedOut = computed(() => this.isReady() && !this.isLoggedIn());
 
   /** Whether the current session belongs to a guest. */
   readonly isGuest = computed(() => this.session()?.user.is_anonymous ?? false);

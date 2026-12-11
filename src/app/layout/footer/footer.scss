@@ -5,23 +5,27 @@
   padding-inline: clamp(0.5rem, -1.6rem + 10.53vw, 1rem);
   background-color: var(--color-brand);
   box-shadow: var(--shadow-footer);
+  display: flex;
+  align-items: center;
 }
 
 .footer-list {
   display: flex;
-  align-items: center;
-  height: 100%;
+  flex: 1;
 }
 
 .footer-item {
   flex: 1;
   min-width: 0;
+  display: flex;
 }
 
 .footer-link {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.25rem;
   padding-block: 0.5rem;
   border-radius: var(--element-radius-s);

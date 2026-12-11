@@ -33,9 +33,9 @@ const HEADER_LOGOS: Record<Theme, string> = {
 export class Header {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
-  private readonly authService = inject(AuthService);
+  protected readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly appearanceButton = viewChild<ElementRef<HTMLButtonElement>>('appearanceButton');
   private readonly themeInputs = viewChildren<ElementRef<HTMLInputElement>>('themeInput');
   protected readonly theme = inject(ThemeService);
@@ -95,7 +95,7 @@ export class Header {
   handleEscape(): void {
     if (!this.isMenuOpen()) return;
     this.closeMenu();
-    this.menuButton().nativeElement.focus();
+    this.menuButton()?.nativeElement.focus();
   }
 
   /**
