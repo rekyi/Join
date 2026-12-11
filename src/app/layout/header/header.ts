@@ -9,7 +9,8 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth';
 import { ThemeService } from '../../core/services/theme';
 import { THEME_OPTIONS } from '../../shared/models/theme.data';
 import { Theme } from '../../shared/models/theme.model';
@@ -32,6 +33,8 @@ const HEADER_LOGOS: Record<Theme, string> = {
 export class Header {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly appearanceButton = viewChild<ElementRef<HTMLButtonElement>>('appearanceButton');
   private readonly themeInputs = viewChildren<ElementRef<HTMLInputElement>>('themeInput');
@@ -75,6 +78,12 @@ export class Header {
   /** Closes the user menu. */
   closeMenu(): void {
     this.isMenuOpen.set(false);
+  }
+
+  protected async logOut(): Promise<void> {
+    this.closeMenu();
+    const isLoggedOut = await this.authService.logOut();
+    if (isLoggedOut) await this.router.navigateByUrl('/');
   }
 
   /** Closes the open user menu and moves the focus back to the initials button. */

@@ -53,6 +53,11 @@
               <span class="chevron-icon" aria-hidden="true"></span>
             </button>
           </li>
+          <li>
+            <button class="user-menu-link menu-row" type="button" (click)="logOut()">
+              Log out
+            </button>
+          </li>
         </ul>
         <div class="menu-view" [class.is-hidden]="!isAppearanceOpen()">
           <button class="user-menu-link menu-row" type="button" (click)="closeAppearance()">
