@@ -19,7 +19,7 @@
       [attr.aria-expanded]="isMenuOpen()"
       (click)="toggleMenu()"
     >
-      G
+      {{ initials() }}
     </button>
     @if (isMenuOpen()) {
       <nav

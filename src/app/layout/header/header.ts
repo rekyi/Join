@@ -43,6 +43,11 @@ export class Header {
   /** The logo that fits the active theme. */
   protected readonly logoSrc = computed(() => HEADER_LOGOS[this.theme.activeTheme()]);
   protected readonly isAppearanceOpen = signal(false);
+  protected readonly initials = computed(() => {
+    const [first = '', ...rest] = this.authService.userName().trim().split(/\s+/);
+    if (this.authService.isGuest() || !first) return 'G';
+    return (first.charAt(0) + (rest.at(-1) ?? '').charAt(0)).toUpperCase();
+  });
   readonly isMenuOpen = signal(false);
 
   /** Opens or closes the user menu. */
