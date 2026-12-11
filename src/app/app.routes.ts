@@ -2,7 +2,17 @@ import { Routes } from '@angular/router';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'board', pathMatch: 'full' },
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./pages/login/login').then((m) => m.Login),
+    title: 'Join | Log in',
+  },
+  {
+    path: 'sign-up',
+    loadComponent: () => import('./pages/sign-up/sign-up').then((m) => m.SignUp),
+    title: 'Join | Sign up',
+  },
   {
     path: '',
     component: MainLayout,
@@ -45,5 +55,5 @@ export const routes: Routes = [
       },
     ],
   },
-  { path: '**', redirectTo: 'board' },
+  { path: '**', redirectTo: '' },
 ];
