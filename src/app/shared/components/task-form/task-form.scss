@@ -96,6 +96,31 @@
   }
 }
 
+.field-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.field-error {
+  flex-grow: 1;
+}
+
+.char-count {
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+
+  flex-shrink: 0;
+
+  &.is-over {
+    color: var(--color-error);
+  }
+}
+
 .input-wrapper {
   position: relative;
 }
