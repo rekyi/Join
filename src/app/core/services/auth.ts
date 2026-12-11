@@ -19,6 +19,8 @@ export class AuthService {
   readonly session = signal<Session | null>(null);
   readonly isReady = signal(false);
   readonly isSaving = signal(false);
+  readonly errorCode = signal<string | null>(null);
+  readonly isFreshLogin = signal(false);
   /** Whether a user or guest is logged in. */
   readonly isLoggedIn = computed(() => this.session() !== null);
 
@@ -43,7 +45,7 @@ export class AuthService {
    * @returns `true` if the login worked, otherwise `false`.
    */
   async logIn(email: string, password: string): Promise<boolean> {
-    return this.runAuth(() =>
+    return this.runLogIn(() =>
       this.auth.signInWithPassword({ email: this.normalizeEmail(email), password }),
     );
   }
@@ -53,7 +55,7 @@ export class AuthService {
    * @returns `true` if the login worked, otherwise `false`.
    */
   async logInAsGuest(): Promise<boolean> {
-    return this.runAuth(() => this.auth.signInAnonymously());
+    return this.runLogIn(() => this.auth.signInAnonymously());
   }
 
   /**
@@ -78,7 +80,19 @@ export class AuthService {
    * @returns `true` if the logout worked, otherwise `false`.
    */
   async logOut(): Promise<boolean> {
-    return this.runAuth(() => this.auth.signOut());
+    const isLoggedOut = await this.runAuth(() => this.auth.signOut());
+    if (isLoggedOut) this.clearFreshLogin();
+    return isLoggedOut;
+  }
+
+  clearFreshLogin(): void {
+    this.isFreshLogin.set(false);
+  }
+
+  private async runLogIn(request: () => Promise<{ error: unknown }>): Promise<boolean> {
+    const isLoggedIn = await this.runAuth(request);
+    if (isLoggedIn) this.isFreshLogin.set(true);
+    return isLoggedIn;
   }
 
   /**
@@ -88,6 +102,7 @@ export class AuthService {
    */
   private async runAuth(request: () => Promise<{ error: unknown }>): Promise<boolean> {
     this.isSaving.set(true);
+    this.errorCode.set(null);
     try {
       const { error } = await request();
       if (error) throw error;
@@ -105,7 +120,9 @@ export class AuthService {
    * @param error The error thrown by the auth request.
    */
   private handleError(error: unknown): void {
-    if (isAuthApiError(error) && EXPECTED_ERROR_CODES.includes(error.code ?? '')) return;
+    const code = isAuthApiError(error) ? (error.code ?? null) : null;
+    this.errorCode.set(code);
+    if (code && EXPECTED_ERROR_CODES.includes(code)) return;
     this.toastService.showToast('Something went wrong. Please try again.');
   }
 
