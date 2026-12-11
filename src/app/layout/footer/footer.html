@@ -1,16 +1,37 @@
 <nav class="footer-bar" aria-label="Mobile navigation">
   <ul class="footer-list">
-    @for (item of navigationItems; track item.path) {
+    @for (item of navigationItems(); track item.path) {
       <li class="footer-item">
         <a
           class="footer-link"
           [routerLink]="item.path"
           routerLinkActive="footer-link-active"
+          [routerLinkActiveOptions]="{ exact: true }"
           ariaCurrentWhenActive="page"
         >
           <img class="footer-icon" [src]="item.icon" alt="" width="30" height="30" />
           {{ item.label }}
         </a>
+      </li>
+    }
+    @if (authService.isLoggedOut()) {
+      <li class="footer-item">
+        <a
+          class="footer-link"
+          routerLink="/privacy-policy"
+          routerLinkActive="footer-link-active"
+          ariaCurrentWhenActive="page"
+          >Privacy Policy</a
+        >
+      </li>
+      <li class="footer-item">
+        <a
+          class="footer-link"
+          routerLink="/legal-notice"
+          routerLinkActive="footer-link-active"
+          ariaCurrentWhenActive="page"
+          >Legal Notice</a
+        >
       </li>
     }
   </ul>
