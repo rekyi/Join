@@ -14,13 +14,20 @@
           autocomplete="off"
           placeholder="Enter a title"
           aria-required="true"
-          [attr.maxlength]="maxLengths.title"
           [attr.aria-invalid]="!!errors().title"
-          aria-describedby="title-error"
-          (input)="handleTextInput('title')"
-          (blur)="updateTextError('title')"
+          aria-describedby="title-error title-count"
+          (input)="clearError('title')"
+          (blur)="updateError('title')"
         />
-        <app-form-error id="title-error" [message]="errors().title" />
+        <div class="field-footer">
+          <app-form-error class="field-error" id="title-error" [message]="errors().title" />
+          @if (counters().title; as counter) {
+            <span class="char-count" id="title-count" [class.is-over]="counter.isOver">
+              {{ counter.length }}/{{ counter.maxLength }}
+              <span class="visually-hidden">characters</span>
+            </span>
+          }
+        </div>
       </div>
 
       <div class="form-field">
@@ -32,13 +39,24 @@
           formControlName="description"
           autocomplete="off"
           placeholder="Enter a Description"
-          [attr.maxlength]="maxLengths.description"
           [attr.aria-invalid]="!!errors().description"
-          aria-describedby="description-error"
-          (input)="handleTextInput('description')"
-          (blur)="updateTextError('description')"
+          aria-describedby="description-error description-count"
+          (input)="clearError('description')"
+          (blur)="updateError('description')"
         ></textarea>
-        <app-form-error id="description-error" [message]="errors().description" />
+        <div class="field-footer">
+          <app-form-error
+            class="field-error"
+            id="description-error"
+            [message]="errors().description"
+          />
+          @if (counters().description; as counter) {
+            <span class="char-count" id="description-count" [class.is-over]="counter.isOver">
+              {{ counter.length }}/{{ counter.maxLength }}
+              <span class="visually-hidden">characters</span>
+            </span>
+          }
+        </div>
       </div>
 
       <div class="form-field">

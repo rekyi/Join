@@ -1,6 +1,6 @@
 export const TASK_MAX_LENGTHS = { title: 40, description: 250 };
 
-export type TaskTextField = keyof typeof TASK_MAX_LENGTHS;
+export const COUNTER_THRESHOLD = 0.8;
 
 export const TASK_ERROR_MESSAGES: Record<string, string> = {
   required: 'This field is required',

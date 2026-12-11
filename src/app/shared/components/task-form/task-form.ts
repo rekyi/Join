@@ -1,5 +1,14 @@
-import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, ValidatorFn, Validators } from '@angular/forms';
+import { Component, Signal, computed, effect, inject, input, output, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import {
+  FormBuilder,
+  FormControl,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
+import { map } from 'rxjs';
 import { TaskService } from '../../../core/services/task.service';
 import { Subtask } from '../../models/subtask.model';
 import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../models/task.model';
@@ -18,11 +27,11 @@ import { CategorySelect } from './components/category-select/category-select';
 import { PrioritySelect } from './components/priority-select/priority-select';
 import { SubtaskList } from './components/subtask-list/subtask-list';
 import {
+  COUNTER_THRESHOLD,
   NO_TASK_ERRORS,
   TASK_ERROR_MESSAGES,
   TASK_MAX_LENGTHS,
   TaskErrorField,
-  TaskTextField,
 } from './task-form.data';
 
 @Component({
@@ -55,7 +64,6 @@ export class TaskForm {
 
   protected readonly errors = signal(NO_TASK_ERRORS);
   protected readonly today = toIsoDate(new Date());
-  protected readonly maxLengths = TASK_MAX_LENGTHS;
 
   protected readonly form = this.formBuilder.group({
     title: ['', [requiredTrimmed, Validators.maxLength(TASK_MAX_LENGTHS.title)]],
@@ -67,14 +75,20 @@ export class TaskForm {
     subtasks: [[] as Subtask[]],
   });
 
+  private readonly titleLength = this.watchLength(this.form.controls.title);
+  private readonly descriptionLength = this.watchLength(this.form.controls.description);
+
+  /** The character counters of the text fields, shown once the text gets close to the limit. */
+  protected readonly counters = computed(() => ({
+    title: this.buildCounter(this.titleLength(), TASK_MAX_LENGTHS.title),
+    description: this.buildCounter(this.descriptionLength(), TASK_MAX_LENGTHS.description),
+  }));
+
   /** Fills the form as soon as a task to edit is passed in. */
   constructor() {
     effect(() => {
       const task = this.task();
-      if (!task) return;
-      this.fillForm(task);
-      this.updateTextError('title');
-      this.updateTextError('description');
+      if (task) this.fillForm(task);
     });
   }
 
@@ -83,9 +97,20 @@ export class TaskForm {
    * @param field The name of the form field.
    */
   protected updateError(field: TaskErrorField): void {
-    const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
-    const message = errorKey ? TASK_ERROR_MESSAGES[errorKey] : '';
+    const message = this.getErrorMessage(this.form.controls[field].errors);
     this.errors.update((errors) => ({ ...errors, [field]: message }));
+  }
+
+  /**
+   * Returns the message for the first error of a field.
+   * @param errors The errors of the form control.
+   * @returns The message, or an empty string if the field is valid.
+   */
+  private getErrorMessage(errors: ValidationErrors | null): string {
+    if (!errors) return '';
+    const [errorKey] = Object.keys(errors);
+    if (errorKey === 'maxlength') return `Max. ${errors['maxlength'].requiredLength} characters`;
+    return TASK_ERROR_MESSAGES[errorKey] ?? '';
   }
 
   /**
@@ -97,30 +122,26 @@ export class TaskForm {
   }
 
   /**
-   * Shows the length hint while typing and clears an error as soon as it is fixed.
-   * @param field The name of the text field.
+   * Tracks the number of characters in a text field.
+   * @param control The form control of the text field.
+   * @returns A signal with the current length.
    */
-  protected handleTextInput(field: TaskTextField): void {
-    if (this.isAtMaxLength(field) || this.errors()[field]) this.updateTextError(field);
+  private watchLength(control: FormControl<string>): Signal<number> {
+    return toSignal(control.valueChanges.pipe(map((value) => value.length)), { initialValue: 0 });
   }
 
   /**
-   * Shows the length hint if the field is full, otherwise the normal error message.
-   * @param field The name of the text field.
+   * Builds the counter of a text field once the text reaches 80 % of the limit.
+   * @param length The current number of characters.
+   * @param maxLength The maximum number of characters.
+   * @returns The counter, or `null` while the text is far below the limit.
    */
-  protected updateTextError(field: TaskTextField): void {
-    if (!this.isAtMaxLength(field)) return this.updateError(field);
-    const message = `Max. ${TASK_MAX_LENGTHS[field]} characters`;
-    this.errors.update((errors) => ({ ...errors, [field]: message }));
-  }
-
-  /**
-   * Checks whether a text field has reached its maximum length.
-   * @param field The name of the text field.
-   * @returns `true` if no more characters fit.
-   */
-  private isAtMaxLength(field: TaskTextField): boolean {
-    return this.form.controls[field].value.length >= TASK_MAX_LENGTHS[field];
+  private buildCounter(
+    length: number,
+    maxLength: number,
+  ): { length: number; maxLength: number; isOver: boolean } | null {
+    if (length < maxLength * COUNTER_THRESHOLD) return null;
+    return { length, maxLength, isOver: length > maxLength };
   }
 
   /**
