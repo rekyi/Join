@@ -20,7 +20,7 @@
 
 </div>
 
-Join is a group project from the web development course at the Developer Akademie: three people, three sprints, Angular and Supabase. You create tasks, assign them to contacts and move them from "To do" to "Done". Everyone works on the same data, guests included.
+Join started as a group project in the web development course at the Developer Akademie: three people, three sprints, Angular and Supabase. Since December 2026 I maintain and develop it on my own. You create tasks, assign them to contacts and move them from "To do" to "Done". Everyone works on the same data, guests included.
 
 ## Features
 
@@ -86,7 +86,7 @@ Moving a card or checking off a subtask is easy to undo, so Join shows it right 
 
 <br>
 
-Our colors are named after their job, not their look: `--color-surface` instead of `--white`. The dark theme gives 34 color and shadow variables new values, and every component follows. Only the logos in the header and on the login and sign-up pages are swapped. A small script in `index.html` sets the theme before the first paint, so the page does not flash white.
+The colors are named after their job, not their look: `--color-surface` instead of `--white`. The dark theme gives 34 color and shadow variables new values, and every component follows. Only the logos in the header and on the login and sign-up pages are swapped. A small script in `index.html` sets the theme before the first paint, so the page does not flash white.
 
 </details>
 
@@ -95,7 +95,7 @@ Our colors are named after their job, not their look: `--color-surface` instead 
 
 <br>
 
-The design is a given Figma file, and we wanted to learn how to build it. Every button, overlay, dropdown and toast is our own component. Only the Angular CDK helps with drag and drop, with keeping the focus inside dialogs and with breakpoints.
+The design is a given Figma file, and learning how to build it was the point of the project. Every button, overlay, dropdown and toast is a custom component. Only the Angular CDK helps with drag and drop, with keeping the focus inside dialogs and with breakpoints.
 
 </details>
 
@@ -162,17 +162,19 @@ src/
 
 To follow one feature through the code, start at [`task.service.ts`](src/app/core/services/task.service.ts). It holds the tasks as a signal, and the board, the summary and the task details all read from it.
 
-## How we work
+## Working rules
 
 - Every change gets its own branch and reaches `main` through a pull request.
 - A function does one job in about 14 lines, a file has at most 400.
 - Components never talk to Supabase, only services do.
 - Colors, shadows and breakpoints come from `src/styles/`, never from a single component.
 
-## Team
+## Who built it
 
-| <img src="https://github.com/rekyi.png?size=96" width="64" alt=""><br>[rekyi](https://github.com/rekyi) | <img src="https://github.com/onuronanmis.png?size=96" width="64" alt=""><br>[onuronanmis](https://github.com/onuronanmis) | <img src="https://github.com/neelimabhupati.png?size=96" width="64" alt=""><br>[neelimabhupati](https://github.com/neelimabhupati) |
-| :-----------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------: |
-|                           Board, Contacts, auth, routes, live updates, themes                           |                                    Log in, Sign up, Add Task form, header, navigation                                     |                                      Summary, task details, overlays, toasts, contact service                                      |
+I'm [rekyi](https://github.com/rekyi). I have run Join on my own since December 2026. The first version was a group project, and these were our parts:
+
+- **[rekyi](https://github.com/rekyi):** Board, Contacts, auth, routes, live updates, themes
+- **[onuronanmis](https://github.com/onuronanmis):** Log in, Sign up, Add Task form, header, navigation
+- **[neelimabhupati](https://github.com/neelimabhupati):** Summary, task details, overlays, toasts, contact service
 
 The design was provided by the [Developer Akademie](https://developerakademie.com).

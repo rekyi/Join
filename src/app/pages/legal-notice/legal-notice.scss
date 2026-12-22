@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 .sections {
   display: flex;
   flex-direction: column;
@@ -29,4 +31,15 @@ p + p {
 
 .highlight {
   color: var(--color-accent);
+}
+
+.text-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+
+  @include hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @include focus-ring;
 }
